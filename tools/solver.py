@@ -15,7 +15,10 @@ from tools.validate import check_schedule
 
 SLACK_PENALTY = 10_000
 CHANGE_PENALTY = 10  # keep the new schedule close to the current one
-FAIRNESS_PENALTY = 3  # spread night shifts
+# Fairness: minimize (max - min) night shifts among employees who can work nights. On a
+# re-solve, moving one night costs at least 2 changes (20 > 3), so fairness only breaks ties
+# there; it shapes the schedule when building a week from scratch.
+FAIRNESS_PENALTY = 3
 
 
 def _diff(old: list[dict], new: list[dict]) -> dict:
@@ -46,11 +49,13 @@ def _explain_gap(state: SchedulingState, day: str, shift: str, skill: str,
 
 
 def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | None = None,
-                   time_limit_s: float = 10.0) -> dict:
+                   time_limit_s: float = 10.0, fairness_weight: int = FAIRNESS_PENALTY) -> dict:
     """Build a schedule for the week.
 
     pins: optional list of {"employee_id", "date", "shift"} that must be in the schedule
           (e.g. "put Moshe on Tuesday morning").
+    fairness_weight: weight of the night-spread term; 0 turns it off (experiments only, not
+          exposed to the agent).
     """
     if week_start not in state.dataset.weeks:
         return {"error": f"no data for week {week_start}. Known weeks: {state.dataset.weeks}"}
@@ -119,7 +124,7 @@ def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | N
         m.add(max_n == 0)
         m.add(min_n == 0)
     m.minimize(SLACK_PENALTY * sum(slack.values()) + CHANGE_PENALTY * changes
-               + FAIRNESS_PENALTY * (max_n - min_n))
+               + fairness_weight * (max_n - min_n))
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = time_limit_s

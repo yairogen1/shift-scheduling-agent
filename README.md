@@ -28,6 +28,11 @@ The model only decides which tool to call, with which arguments, and how to expl
 3. No morning shift right after a night shift.
 4. An employee is scheduled only when available.
 
+Soft goals (solver objective, in priority order): cover every requirement; change as little
+as possible from the current schedule; spread night shifts fairly (minimize max − min nights
+among employees who can work nights). The fairness effect is measured by
+`python -m scripts.fairness_experiment` → `eval/results/fairness.md`.
+
 ## Run locally
 
 ```bash

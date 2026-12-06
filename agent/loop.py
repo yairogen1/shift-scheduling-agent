@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -58,11 +59,13 @@ def _parse_args(raw: str | None) -> dict | str:
 
 def run_agent(client: Any, model: str, state: SchedulingState, system_prompt: str,
               history: list[dict], user_message: str, *, max_steps: int = 8,
-              temperature: float = 0.0) -> tuple[AgentResult, list[dict]]:
+              temperature: float = 0.0,
+              on_step: Callable[[ToolStep], None] | None = None) -> tuple[AgentResult, list[dict]]:
     """Answer one user message. Returns the result and the updated chat history.
 
     `history` holds only user/assistant text turns (no tool traffic), which keeps every
     request small; the tools re-read the current state when needed.
+    `on_step` is called after each tool call, so a UI can show steps while the agent runs.
     """
     messages: list[dict] = [{"role": "system", "content": system_prompt}, *history,
                             {"role": "user", "content": user_message}]
@@ -101,7 +104,10 @@ def run_agent(client: Any, model: str, state: SchedulingState, system_prompt: st
         })
         for c in calls:
             out = call_tool(state, c.function.name, c.function.arguments or "{}")
-            result.steps.append(ToolStep(c.function.name, _parse_args(c.function.arguments), out))
+            step = ToolStep(c.function.name, _parse_args(c.function.arguments), out)
+            result.steps.append(step)
+            if on_step:
+                on_step(step)
             messages.append({"role": "tool", "tool_call_id": c.id,
                              "content": json.dumps(out, ensure_ascii=False)})
 

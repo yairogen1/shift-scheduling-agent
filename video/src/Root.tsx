@@ -3,6 +3,7 @@ import { slide } from "@remotion/transitions/slide";
 import { fade } from "@remotion/transitions/fade";
 import { Composition, Folder } from "remotion";
 import { Agent } from "./scenes/Agent";
+import { Demo, demoShots } from "./scenes/Demo";
 import { Intro } from "./scenes/Intro";
 import { Rules } from "./scenes/Rules";
 import introVoice from "./data/voice/intro.json";
@@ -18,8 +19,9 @@ const SCENES = {
   intro: sceneFrames(introVoice.endMs),
   rules: sceneFrames(rulesVoice.endMs) + T,
   agent: sceneFrames(agentVoice.endMs) + T,
+  demo: demoShots(FPS).total + T,
 };
-const TOTAL = SCENES.intro + SCENES.rules + SCENES.agent - 2 * T;
+const TOTAL = SCENES.intro + SCENES.rules + SCENES.agent + SCENES.demo - 3 * T;
 
 export const Main: React.FC = () => (
   <TransitionSeries>
@@ -37,6 +39,10 @@ export const Main: React.FC = () => (
     <TransitionSeries.Sequence name="Agent" durationInFrames={SCENES.agent}>
       <Agent />
     </TransitionSeries.Sequence>
+    <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: T })} />
+    <TransitionSeries.Sequence name="Demo" durationInFrames={SCENES.demo}>
+      <Demo />
+    </TransitionSeries.Sequence>
   </TransitionSeries>
 );
 
@@ -48,6 +54,7 @@ export const RemotionRoot: React.FC = () => {
         <Composition id="Intro" component={Intro} durationInFrames={SCENES.intro} fps={FPS} width={1920} height={1080} />
         <Composition id="Rules" component={Rules} durationInFrames={SCENES.rules} fps={FPS} width={1920} height={1080} />
         <Composition id="Agent" component={Agent} durationInFrames={SCENES.agent} fps={FPS} width={1920} height={1080} />
+        <Composition id="Demo" component={Demo} durationInFrames={SCENES.demo - T} fps={FPS} width={1920} height={1080} />
       </Folder>
     </>
   );

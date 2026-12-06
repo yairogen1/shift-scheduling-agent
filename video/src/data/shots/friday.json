@@ -1,0 +1,55 @@
+{
+ "take": "friday",
+ "request": "תבטל את דנה ביום שישי ותבנה סידור מחדש.",
+ "typeStart": 1.817,
+ "typeEnd": 4.039,
+ "submit": 4.544,
+ "steps": [
+  {
+   "t": 6.293,
+   "label": "קריאת סידור וזמינות",
+   "ok": true
+  },
+  {
+   "t": 9.132,
+   "label": "עדכון זמינות: E01 2027-01-08",
+   "ok": true
+  },
+  {
+   "t": 10.549,
+   "label": "בניית סידור בפותר: אין פתרון חוקי",
+   "ok": false
+  }
+ ],
+ "answer": 19.704,
+ "result": 22.209,
+ "confirm": null,
+ "end": 23.222,
+ "summary": {
+  "steps": 3,
+  "seconds": 15,
+  "requests": 4
+ },
+ "changedCells": 0,
+ "chatBox": {
+  "x": 1140.078125,
+  "y": 222.328125,
+  "width": 400.171875,
+  "height": 25.875
+ },
+ "boardBox": {
+  "x": 74.984375,
+  "y": 354.265625,
+  "width": 951.59375,
+  "height": 588.84375
+ },
+ "confirmBox": null,
+ "changedBoxes": [],
+ "stills": {
+  "start": 0.3,
+  "typed": 4.544,
+  "answer": 20.304000000000002,
+  "result": 22.209,
+  "end": 23.122
+ }
+}

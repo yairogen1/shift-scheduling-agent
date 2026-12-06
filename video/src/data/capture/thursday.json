@@ -4,7 +4,7 @@
  "scale": 2,
  "events": [
   {
-   "t": 1.779,
+   "t": 1.794,
    "kind": "chat_box",
    "box": {
     "x": 1140.078125,
@@ -14,63 +14,58 @@
    }
   },
   {
-   "t": 1.812,
+   "t": 1.831,
    "kind": "type_start"
   },
   {
-   "t": 4.722,
+   "t": 4.742,
    "kind": "type_end"
   },
   {
-   "t": 5.226,
+   "t": 5.249,
    "kind": "submit"
   },
   {
-   "t": 5.228,
+   "t": 5.251,
    "kind": "assistant",
    "text": ""
   },
   {
-   "t": 5.383,
+   "t": 5.412,
    "kind": "assistant",
    "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down"
   },
   {
-   "t": 7.128,
+   "t": 7.638,
    "kind": "assistant",
-   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nקריאת סידור וזמינות\n\n— complete"
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nעדכון זמינות: דנה כהן 2027-01-07\n\n— complete"
   },
   {
-   "t": 11.543,
+   "t": 9.057,
    "kind": "assistant",
-   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nקריאת סידור וזמינות\n\n— complete\ncheck_circle\n\nעדכון זמינות: E01 2027-01-07\n\n— complete"
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nעדכון זמינות: דנה כהן 2027-01-07\n\n— complete\ncheck_circle\n\nבניית סידור בפותר: 94 שיבוצים, 2 חדשים\n\n— complete"
   },
   {
-   "t": 13.132,
+   "t": 10.159,
    "kind": "assistant",
-   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nקריאת סידור וזמינות\n\n— complete\ncheck_circle\n\nעדכון זמינות: E01 2027-01-07\n\n— complete\ncheck_circle\n\nבניית סידור בפותר: 94 שיבוצים, 2 חדשים\n\n— complete"
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nעדכון זמינות: דנה כהן 2027-01-07\n\n— complete\ncheck_circle\n\nבניית סידור בפותר: 94 שיבוצים, 2 חדשים\n\n— complete\ncheck_circle\n\nבדיקת חוקים: תקין\n\n— complete"
   },
   {
-   "t": 13.921,
+   "t": 12.532,
    "kind": "assistant",
-   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nקריאת סידור וזמינות\n\n— complete\ncheck_circle\n\nעדכון זמינות: E01 2027-01-07\n\n— complete\ncheck_circle\n\nבניית סידור בפותר: 94 שיבוצים, 2 חדשים\n\n— complete\ncheck_circle\n\nבדיקת חוקים: תקין\n\n— complete"
+   "text": "smart_toy\ncheck\n\n3 צעדים · 7 שניות · 4 בקשות למודל\n\nchevron_right"
   },
   {
-   "t": 16.283,
-   "kind": "assistant",
-   "text": "smart_toy\ncheck\n\n4 צעדים · 11 שניות · 5 בקשות למודל\n\nchevron_right"
-  },
-  {
-   "t": 16.288,
+   "t": 12.534,
    "kind": "answer"
   },
   {
-   "t": 18.791,
+   "t": 15.04,
    "kind": "answer_text",
-   "text": "smart_toy\ncheck\n\n4 צעדים · 11 שניות · 5 בקשות למודל\n\nchevron_right\n\nעדכנתי את דנה כהן כלא זמינה לכל המשמרות ביום חמישי (2027-01-07). הסידור נבנה מחדש ואומת בהצלחה (ללא הפרות).\n\nמה השתנה בחמישי:\n\nדנה כהן הוסרה ממשמרת ערב (מלגזן)\nרועי בן דוד עבר מבוקר לערב (מלגזן)\nשירה גולן נוספה לבוקר (מלקטת)"
+   "text": "smart_toy\ncheck\n\n3 צעדים · 7 שניות · 4 בקשות למודל\n\nchevron_right\n\nעדכנתי את דנה כהן (E01) כלא זמינה לכל המשמרות ביום חמישי 2027-01-07, ובניתי מחדש את הסידור לשבוע הזה.\n\nמה השתנה בחמישי 2027-01-07:\n\nהוסרה דנה כהן ממשמרת ערב (מלגזן)\nהוסר E16 ממשמרת בוקר (מלקט)\nנוסף E16 למשמרת ערב (מלגזן) במקומה של דנה\nנוסף E11 למשמרת בוקר (מלקט)\n\nבדיקת אימות עברה בהצלחה — אין הפרות חוקים בסידור."
   },
   {
-   "t": 18.802,
+   "t": 15.051,
    "kind": "changed_cells",
    "count": 2,
    "boxes": [
@@ -89,7 +84,7 @@
    ]
   },
   {
-   "t": 18.81,
+   "t": 15.063,
    "kind": "board_box",
    "box": {
     "x": 74.984375,
@@ -99,7 +94,7 @@
    }
   },
   {
-   "t": 18.83,
+   "t": 15.083,
    "kind": "confirm_box",
    "box": {
     "x": 558.28125,
@@ -109,11 +104,11 @@
    }
   },
   {
-   "t": 19.806,
+   "t": 16.057,
    "kind": "confirm"
   },
   {
-   "t": 23.808,
+   "t": 20.061,
    "kind": "end"
   }
  ]

@@ -149,7 +149,7 @@ def write_video(take: str, frames: list, frames_dir: Path, t0: float, events: li
     lines = []
     for i, (ts, path) in enumerate(frames):
         nxt = frames[i + 1][0] if i + 1 < len(frames) else end
-        lines += [f"file '{path}'", f"duration {max(nxt - ts, 1 / 30):.4f}"]
+        lines += [f"file '{path}'", f"duration {max(nxt - ts, 0.001):.4f}"]
     lines.append(f"file '{frames[-1][1]}'")
     (frames_dir / "list.txt").write_text("\n".join(lines))
     out = VIDEO / "public" / "capture" / f"{take}.mp4"

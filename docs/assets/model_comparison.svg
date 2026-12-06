@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="188" viewBox="0 0 690 188" font-family="Helvetica, Arial, sans-serif" font-size="13" role="img" aria-label="Success rate per model with Wilson 95% interval">
+<rect width="690" height="188" fill="#fcfcfb"/>
+<text x="250" y="24" font-size="14" font-weight="600" fill="#0b0b0b">Success rate per model (dot = c/R, line = Wilson 95%)</text>
+<line x1="250.0" x2="250.0" y1="44" y2="144" stroke="#e4e3df"/><text x="250.0" y="162" text-anchor="middle" fill="#52514e">50%</text>
+<line x1="330.0" x2="330.0" y1="44" y2="144" stroke="#e4e3df"/><text x="330.0" y="162" text-anchor="middle" fill="#52514e">60%</text>
+<line x1="410.0" x2="410.0" y1="44" y2="144" stroke="#e4e3df"/><text x="410.0" y="162" text-anchor="middle" fill="#52514e">70%</text>
+<line x1="490.0" x2="490.0" y1="44" y2="144" stroke="#e4e3df"/><text x="490.0" y="162" text-anchor="middle" fill="#52514e">80%</text>
+<line x1="570.0" x2="570.0" y1="44" y2="144" stroke="#e4e3df"/><text x="570.0" y="162" text-anchor="middle" fill="#52514e">90%</text>
+<line x1="650.0" x2="650.0" y1="44" y2="144" stroke="#e4e3df"/><text x="650.0" y="162" text-anchor="middle" fill="#52514e">100%</text>
+<text x="236" y="80.0" text-anchor="end" fill="#0b0b0b">Nemotron 3 Ultra</text>
+<line x1="527.0" x2="634.5" y1="75.0" y2="75.0" stroke="#2a78d6" stroke-width="3" stroke-linecap="round"/>
+<line x1="527.0" x2="527.0" y1="68.0" y2="82.0" stroke="#2a78d6" stroke-width="2"/>
+<line x1="634.5" x2="634.5" y1="68.0" y2="82.0" stroke="#2a78d6" stroke-width="2"/>
+<circle cx="604.7" cy="75.0" r="6" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3 Ultra (OpenRouter free): 50/53 = 94% (95% CI 85%–98%)</title></circle><text x="604.7" y="63.0" text-anchor="middle" fill="#52514e" font-size="12">50/53</text>
+<text x="236" y="126.0" text-anchor="end" fill="#0b0b0b" font-weight="600">Nemotron 3.5 Super (chosen)</text>
+<line x1="548.0" x2="641.7" y1="121.0" y2="121.0" stroke="#eb6834" stroke-width="3" stroke-linecap="round"/>
+<line x1="548.0" x2="548.0" y1="114.0" y2="128.0" stroke="#eb6834" stroke-width="2"/>
+<line x1="641.7" x2="641.7" y1="114.0" y2="128.0" stroke="#eb6834" stroke-width="2"/>
+<circle cx="619.8" cy="121.0" r="6" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free): 51/53 = 96% (95% CI 87%–99%)</title></circle><text x="619.8" y="109.0" text-anchor="middle" fill="#52514e" font-size="12">51/53</text>
+<text x="250" y="182" fill="#8a8984" font-size="11">x axis starts at 50%</text>
+</svg>

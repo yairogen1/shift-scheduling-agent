@@ -3,12 +3,22 @@
 from __future__ import annotations
 
 from tools.data import SHIFTS, week_dates, week_start_of
-from tools.state import SchedulingState
+from tools.state import AUTO_MATCH_MARGIN, AUTO_MATCH_MIN, SchedulingState
 
 
 def _resolve(state: SchedulingState, employee: str) -> dict:
+    """One employee, or {"error": ...}. A clear typo is resolved and flagged with
+    `resolved_from`; an unclear one returns `did_you_mean` so the agent asks the user."""
     found = state.find_employees(employee)
     if not found:
+        close = state.close_matches(employee)
+        if close:
+            best, runner_up = close[0][0], close[1][0] if len(close) > 1 else 0.0
+            if best >= AUTO_MATCH_MIN and best - runner_up >= AUTO_MATCH_MARGIN:
+                return {**close[0][1], "resolved_from": employee}
+            return {"error": "unknown_name", "message": f"no employee is called '{employee}'",
+                    "did_you_mean": [{"employee_id": e["employee_id"], "name": e["name"]}
+                                     for _, e in close[:3]]}
         return {"error": f"no employee matches '{employee}'"}
     if len(found) > 1:
         return {"error": "ambiguous_name", "message": f"'{employee}' matches several employees",
@@ -33,6 +43,7 @@ def get_week(state: SchedulingState, week_start: str, employee: str | None = Non
         if "error" in e:
             return e
         emp_ids = [e["employee_id"]]
+        resolved_from = e.get("resolved_from")
 
     names = dict(zip(state.dataset.employees.employee_id, state.dataset.employees["name"],
                      strict=True))
@@ -52,6 +63,8 @@ def get_week(state: SchedulingState, week_start: str, employee: str | None = Non
            "slots": slots}
     if employee:
         out["employee"] = state.employee(emp_ids[0])
+        if resolved_from:
+            out["name_note"] = _typo_note(resolved_from, out["employee"]["name"])
     return out
 
 
@@ -75,4 +88,10 @@ def update_availability(state: SchedulingState, employee: str, date: str, availa
     return {"updated": True, "employee_id": e["employee_id"], "name": e["name"], "date": date,
             "shifts": shifts, "available": bool(available),
             "currently_scheduled_in_these_slots": affected,
-            "next_step": "run solve_schedule to rebuild the week" if affected else None}
+            "next_step": "run solve_schedule to rebuild the week" if affected else None,
+            **({"name_note": _typo_note(e["resolved_from"], e["name"])}
+               if "resolved_from" in e else {})}
+
+
+def _typo_note(query: str, name: str) -> str:
+    return f"'{query}' was read as '{name}' (closest name). Tell the user which name you used."

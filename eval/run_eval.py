@@ -16,6 +16,7 @@ they say nothing about the model's ability and are reported separately.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -70,13 +71,14 @@ def run_question(client, choice: ModelChoice, cfg: AppConfig, question: dict) ->
             break
     return {"state": state, "steps": steps, "answers": answers, "requests": requests,
             "error_kind": error_kind, "error_message": error_message,
+            "prompt_sha": hashlib.sha1(prompt.encode()).hexdigest()[:10],
             "seconds": round(time.monotonic() - started, 1)}
 
 
 def to_record(question: dict, run: int, choice: ModelChoice, raw: dict) -> dict:
     rec = {
         "id": question["id"], "category": question["category"], "run": run,
-        "model": choice.model, "label": choice.label,
+        "model": choice.model, "label": choice.label, "prompt_sha": raw["prompt_sha"],
         "time": datetime.now().isoformat(timespec="seconds"),
         "requests": raw["requests"], "seconds": raw["seconds"],
         "error_kind": raw["error_kind"], "error_message": raw["error_message"],

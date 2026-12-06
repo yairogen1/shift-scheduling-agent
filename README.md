@@ -36,8 +36,14 @@ source .venv/bin/activate
 pip install -r requirements-dev.txt
 cp .env.example .env        # then put your API key in .env
 python data/generate.py     # regenerates the synthetic data (fixed seed)
-pytest                      # runs the tests
+pytest                      # runs the tests (no API key needed: the model is faked)
+python scripts/smoke_tool_calling.py   # first tool-calling check per model in config.toml
+python -m agent.cli         # chat with the agent in the terminal
 ```
+
+### Choosing the model
+Providers and models are listed in `config.toml`. Switching model is a config change, not a
+code change. The agent talks to any OpenAI-compatible chat-completions endpoint.
 
 ### Environment variables
 
@@ -53,6 +59,8 @@ Values go in `.env` locally and in the hosting platform's Secrets for the live d
 ```
 data/          generate.py (seeded synthetic data) and the generated CSVs
 tools/         the agent's four tools
+agent/         system prompt, agent loop (tool calling), config loading, terminal CLI
+scripts/       smoke_tool_calling.py
 tests/         pytest tests for the tools
 CLAUDE.md      instructions for the AI coding assistant used to build this project
 ```

@@ -1,0 +1,58 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "ומה קורה כשאין פתרון? נבקש לבטל את דנה ביום שישי.",
+ "words": [
+  {
+   "text": "ומה",
+   "startMs": 101,
+   "endMs": 440
+  },
+  {
+   "text": "קורה",
+   "startMs": 440,
+   "endMs": 804
+  },
+  {
+   "text": "כשאין",
+   "startMs": 804,
+   "endMs": 1169
+  },
+  {
+   "text": "פתרון",
+   "startMs": 1169,
+   "endMs": 1989
+  },
+  {
+   "text": "נבקש",
+   "startMs": 2864,
+   "endMs": 3436
+  },
+  {
+   "text": "לבטל",
+   "startMs": 3436,
+   "endMs": 3918
+  },
+  {
+   "text": "את",
+   "startMs": 3918,
+   "endMs": 4101
+  },
+  {
+   "text": "דנה",
+   "startMs": 4101,
+   "endMs": 4556
+  },
+  {
+   "text": "ביום",
+   "startMs": 4556,
+   "endMs": 4895
+  },
+  {
+   "text": "שישי",
+   "startMs": 4895,
+   "endMs": 5494
+  }
+ ],
+ "endMs": 5494
+}

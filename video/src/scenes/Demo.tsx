@@ -1,5 +1,4 @@
 import { Audio } from "@remotion/media";
-import { loadFont as loadMono } from "@remotion/google-fonts/JetBrainsMono";
 import React from "react";
 import {
   AbsoluteFill,
@@ -14,15 +13,15 @@ import {
 import { Camera, FULL, type Rect } from "../components/Camera";
 import { Captions } from "../components/Captions";
 import { Clip } from "../components/Clip";
+import { LiveBadge, ToolTrace } from "../components/Overlays";
 import shots from "../data/shots/thursday.json";
 import vType from "../data/voice/demo_type.json";
 import vAgent from "../data/voice/demo_agent.json";
 import vResult from "../data/voice/demo_result.json";
 import vConfirm from "../data/voice/demo_confirm.json";
-import { clamp, makeCue } from "../lib/cues";
+import { makeCue } from "../lib/cues";
 import { colors, fonts, msToFrame } from "../theme";
 
-const mono = loadMono("normal", { weights: ["600"], subsets: ["latin"] }).fontFamily;
 const TAKE = "thursday";
 
 // Regions of the recorded page (CSS px). Logged boxes come from capture_demo.py; the rest were
@@ -39,14 +38,6 @@ const R = {
 const METRIC_VIOLATIONS = { x: 75, y: 247, width: 291, height: 92 };
 const METRIC_CHANGED = { x: 381, y: 247, width: 291, height: 92 };
 
-const TOOL_OF: [string, string][] = [
-  ["קריאת", "get_week"],
-  ["עדכון", "update_availability"],
-  ["בניית", "solve_schedule"],
-  ["בדיקת", "validate_schedule"],
-];
-const toolOf = (label: string) => TOOL_OF.find(([p]) => label.startsWith(p))?.[1] ?? "?";
-
 const TAIL = 12;
 export const demoShots = (fps: number) => {
   const sec = (s: number) => Math.round(s * fps);
@@ -57,29 +48,6 @@ export const demoShots = (fps: number) => {
   const d = Math.max(sec(shots.end - shots.result), msToFrame(vConfirm.endMs, fps) + TAIL);
   return { typeAt, a, b, c, d, total: a + b + c + d };
 };
-
-const LiveBadge: React.FC = () => (
-  <div
-    dir="rtl"
-    style={{
-      position: "absolute",
-      top: 40,
-      left: 48,
-      padding: "10px 20px",
-      borderRadius: 999,
-      background: "rgba(22,24,27,0.88)",
-      color: colors.paper,
-      fontFamily: fonts.body,
-      fontSize: 26,
-      display: "flex",
-      alignItems: "center",
-      gap: 12,
-    }}
-  >
-    <div style={{ width: 14, height: 14, borderRadius: 7, background: "#e5484d" }} />
-    הקלטה אמיתית של האפליקציה
-  </div>
-);
 
 // Amber frame drawn in page coordinates, inside the camera.
 const Highlight: React.FC<{ box: { x: number; y: number; width: number; height: number }; at: number }> = ({
@@ -135,103 +103,6 @@ const Note: React.FC<{ text: string; x: number; y: number; at: number }> = ({ te
   );
 };
 
-// The agent's tool calls as they happened, timed from the recording.
-const ToolTrace: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const elapsed = Math.min(frame / fps, shots.answer - shots.submit);
-  const panelIn = spring({ frame, fps, config: { damping: 200 } });
-  return (
-    <div
-      dir="rtl"
-      style={{
-        position: "absolute",
-        left: 60,
-        top: 150,
-        width: 700,
-        padding: "28px 32px",
-        borderRadius: 22,
-        background: "rgba(22,24,27,0.93)",
-        border: `1px solid ${colors.panelEdge}`,
-        boxShadow: "0 30px 80px rgba(0,0,0,0.45)",
-        fontFamily: fonts.body,
-        color: colors.paper,
-        opacity: panelIn,
-        translate: `${interpolate(panelIn, [0, 1], [-40, 0])}px 0px`,
-      }}
-    >
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-        <div style={{ fontFamily: fonts.heading, fontSize: 40 }}>הסוכן עובד</div>
-        <div style={{ fontFamily: mono, fontSize: 30, color: colors.amber, direction: "ltr" }}>
-          {elapsed.toFixed(1)}s
-        </div>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 22 }}>
-        {shots.steps.map((st, i) => {
-          const at = Math.round((st.t - shots.submit) * fps);
-          const s = spring({ frame: frame - at, fps, config: { damping: 14 } });
-          const fresh = frame >= at && frame < at + 25;
-          if (frame < at) return null; // rows take space only once the step happened
-          return (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 18,
-                padding: "14px 18px",
-                borderRadius: 14,
-                background: fresh ? "rgba(242,181,68,0.14)" : "rgba(255,255,255,0.04)",
-                border: `1px solid ${fresh ? colors.amber : colors.panelEdge}`,
-                opacity: s,
-                translate: `0px ${interpolate(s, [0, 1], [18, 0])}px`,
-              }}
-            >
-              <div
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: 20,
-                  flexShrink: 0,
-                  background: st.ok ? "#2F6B3A" : colors.red,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 24,
-                  fontWeight: 700,
-                }}
-              >
-                {st.ok ? "✓" : "✕"}
-              </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontFamily: mono, fontSize: 26, color: colors.amber, direction: "ltr", textAlign: "right" }}>
-                  {toolOf(st.label)}
-                </div>
-                <div style={{ fontSize: 25, color: colors.paperDim }}>{st.label}</div>
-              </div>
-              <div style={{ fontFamily: mono, fontSize: 22, color: colors.paperDim, direction: "ltr" }}>
-                +{(st.t - shots.submit).toFixed(1)}s
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      {shots.summary && (
-        <div
-          style={{
-            marginTop: 20,
-            fontSize: 26,
-            color: colors.paperDim,
-            opacity: interpolate(frame, [Math.round((shots.answer - shots.submit) * fps), Math.round((shots.answer - shots.submit) * fps) + 10], [0, 1], clamp),
-          }}
-        >
-          {shots.summary.steps} צעדים · {shots.summary.requests} בקשות למודל · {shots.summary.seconds} שניות
-        </div>
-      )}
-    </div>
-  );
-};
-
 const ShotType: React.FC<{ typeAt: number }> = ({ typeAt }) => {
   const { fps } = useVideoConfig();
   const sec = (s: number) => Math.round(s * fps);
@@ -262,7 +133,7 @@ const ShotAgent: React.FC = () => {
       <Camera keys={[{ at: 0, rect: R.typing }, { at: 24, rect: R.steps }, { at: len - 10, rect: R.answer }]}>
         <Clip take={TAKE} srcFrom={shots.submit} srcTo={shots.answer + 0.6} at={0} stillBefore="typed" stillAfter="answer" />
       </Camera>
-      <ToolTrace />
+      <ToolTrace s={shots} />
       <Captions words={vAgent.words} />
       <Audio src={staticFile("voice/demo_agent.mp3")} />
     </>

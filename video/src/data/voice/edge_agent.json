@@ -1,0 +1,53 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "הפותר לא מוצא סידור חוקי. והסוכן לא ממציא אחד.",
+ "words": [
+  {
+   "text": "הפותר",
+   "startMs": 101,
+   "endMs": 843
+  },
+  {
+   "text": "לא",
+   "startMs": 843,
+   "endMs": 1078
+  },
+  {
+   "text": "מוצא",
+   "startMs": 1078,
+   "endMs": 1390
+  },
+  {
+   "text": "סידור",
+   "startMs": 1390,
+   "endMs": 1794
+  },
+  {
+   "text": "חוקי",
+   "startMs": 1794,
+   "endMs": 2406
+  },
+  {
+   "text": "והסוכן",
+   "startMs": 3280,
+   "endMs": 4153
+  },
+  {
+   "text": "לא",
+   "startMs": 4153,
+   "endMs": 4374
+  },
+  {
+   "text": "ממציא",
+   "startMs": 4374,
+   "endMs": 4778
+  },
+  {
+   "text": "אחד",
+   "startMs": 4778,
+   "endMs": 5364
+  }
+ ],
+ "endMs": 5364
+}

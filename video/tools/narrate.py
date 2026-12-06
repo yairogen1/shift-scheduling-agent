@@ -43,11 +43,28 @@ async def narrate(scene_id: str, text: str) -> None:
     print(f"{scene_id}: {len(words)} words, {timing['endMs'] / 1000:.1f}s")
 
 
+def eval_text(variants: dict) -> str:
+    """Fill the evaluation narration from src/data/eval.json (written by export_eval.py)."""
+    ev = json.loads((VIDEO / "src" / "data" / "eval.json").read_text(encoding="utf-8"))
+    chosen = next(m for m in ev["models"] if m["short"] == ev["chosen"])
+    other = next(m for m in ev["models"] if m["short"] != ev["chosen"])
+    runs = ev["runs_per_question"]
+    ctx = {
+        "n_questions": ev["n_questions"],
+        "runs_text": "כל שאלה פעם אחת" if runs == 1 else f"כל שאלה {runs} פעמים",
+        "chosen": chosen["spoken"], "chosen_c": chosen["c"], "chosen_n": chosen["n"],
+        "other": other["spoken"], "other_c": other["c"], "other_n": other["n"],
+        "speedup": ev["speedup"],
+    }
+    return variants["overlap" if ev["overlap"] else "clear"].format(**ctx)
+
+
 async def main() -> None:
     scenes = json.loads((VIDEO / "narration.json").read_text(encoding="utf-8"))
     wanted = sys.argv[1:] or list(scenes)
     for scene_id in wanted:
-        await narrate(scene_id, scenes[scene_id])
+        text = scenes[scene_id]
+        await narrate(scene_id, eval_text(text) if isinstance(text, dict) else text)
 
 
 if __name__ == "__main__":

@@ -11,13 +11,17 @@ when the app or the evaluation numbers change.
 
 ```bash
 # from the repo root
-.venv/bin/python video/tools/export_board.py           # real schedule -> src/data/board.json
+.venv/bin/python video/tools/export_board.py           # real schedule + config values -> src/data/
+.venv/bin/python video/tools/export_eval.py            # eval numbers (same code as the report) -> src/data/eval.json
 python3 -m venv video/.venv-video && video/.venv-video/bin/pip install edge-tts==7.4.2 playwright==1.55.0 && video/.venv-video/bin/playwright install chromium
-video/.venv-video/bin/python video/tools/narrate.py       # narration.json -> public/voice/*.mp3 + timings
+video/.venv-video/bin/python video/tools/capture_demo.py   # records the real app (needs the API key, ~4 requests per take)
+video/.venv-video/bin/python video/tools/plan_shots.py     # capture logs -> shot timings + still frames
+video/.venv-video/bin/python video/tools/narrate.py        # narration.json -> public/voice/*.mp3 + timings
 
 cd video && npm ci
 npx remotion studio                                     # preview
-npx remotion render Intro out/intro.mp4                 # render one scene
+npx remotion render Main out/video.mp4                  # the full video (one scene: use its id)
 ```
 
-`out/` (rendered MP4s) is not committed.
+`out/` (rendered MP4s) and `public/capture/` (recordings) are not committed.
+After a new evaluation run (e.g. R=3): `export_eval.py`, then `narrate.py eval`, then render.

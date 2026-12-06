@@ -1,0 +1,16 @@
+{
+ "max_steps": 8,
+ "today": "2027-01-03",
+ "models": [
+  {
+   "label": "Nemotron 3.5 Super (OpenRouter free)",
+   "provider": "openrouter",
+   "model": "nvidia/nemotron-3.5-super-vl:free"
+  },
+  {
+   "label": "Nemotron 3 Ultra (OpenRouter free)",
+   "provider": "openrouter",
+   "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+  }
+ ]
+}

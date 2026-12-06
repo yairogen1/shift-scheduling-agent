@@ -1,4 +1,4 @@
-"""Export the real baseline schedule as JSON for the video.
+"""Export the real baseline schedule (and a few config values) as JSON for the video.
 
 The intro scene fills the board with the actual week from data/, so the names, skills and
 cell counts on screen are the project's data, not invented. Run from the repo root:
@@ -7,6 +7,7 @@ cell counts on screen are the project's data, not invented. Run from the repo ro
 
 import csv
 import json
+import tomllib
 from collections import defaultdict
 from pathlib import Path
 
@@ -39,6 +40,15 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(board, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"wrote {OUT.relative_to(ROOT)}: {len(dates)} days, {len(names)} employees")
+
+    # Config values the architecture scene shows (max_steps, the model entries it swaps).
+    cfg = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
+    by_label = {m["label"]: m for m in cfg["models"]}
+    compared = [cfg["models"][0], by_label["Nemotron 3 Ultra (OpenRouter free)"]]
+    config = {"max_steps": cfg["app"]["max_steps"], "today": cfg["app"]["today"],
+              "models": [{k: m[k] for k in ("label", "provider", "model")} for m in compared]}
+    (OUT.parent / "config.json").write_text(
+        json.dumps(config, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":

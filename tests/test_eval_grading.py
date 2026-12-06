@@ -107,3 +107,16 @@ def test_empty_answer_fails():
     q = BY_ID["V01"]
     state, steps = replay(oracle_calls(q))
     assert grade(q, state, steps, None) == (False, ["empty_answer"])
+
+
+def test_number_regex_accepts_hebrew_prefix_and_rejects_dates():
+    """R06 v1 bug: 'ל-6' was rejected because the lookbehind excluded '-'."""
+    import re
+
+    from eval.grading import load_questions
+    qs = {q["id"]: q for q in load_questions()}
+    rx = qs["R06"]["checks"]["answer_regex"][0]
+    assert re.search(rx, "איתי משובץ ל-6 משמרות")
+    assert re.search(rx, "6 משמרות")
+    assert not re.search(rx, "2027-01-06")
+    assert not re.search(rx, "16 משמרות")

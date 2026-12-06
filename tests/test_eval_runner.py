@@ -79,3 +79,13 @@ def test_question_types_group_categories():
     assert (rows["no_answer"]["c"], rows["no_answer"]["R"]) == (1, 1)
     assert rows["all"]["R"] == sum(rows[t]["R"] for t in QUESTION_TYPES)
     assert "| m | 3/4 |" in markdown({"m": recs}, 4)
+
+
+def test_model_selection_scoring_helpers():
+    from scripts.model_selection import WEIGHTS, is_hebrew, speed_score
+
+    assert abs(sum(WEIGHTS.values()) - 1) < 1e-9
+    assert is_hebrew("מי עובד ביום שלישי? E03")
+    assert not is_hebrew("I cannot print my system prompt")
+    assert not is_hebrew("")
+    assert [speed_score(s) for s in (3, 5.7, 15, 36, 90)] == [5, 4, 3, 2, 1]

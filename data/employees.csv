@@ -1,0 +1,23 @@
+employee_id,name,skills,max_shifts_per_week
+E01,דנה כהן,forklift;picker,5
+E02,יוסי כהן,picker,5
+E03,יוסי לוי,forklift,5
+E04,משה פרץ,picker;supervisor,5
+E05,נועה ביטון,supervisor,5
+E06,אבי מזרחי,picker,5
+E07,רונית אזולאי,picker,4
+E08,עומר שפירא,forklift;picker,5
+E09,מיכל אברהם,picker;supervisor,5
+E10,איתי דהן,picker,6
+E11,שירה גולן,picker,4
+E12,אלון רוזן,forklift,5
+E13,תמר חדד,picker,5
+E14,גיא פרידמן,supervisor,5
+E15,ליאת עמר,picker,5
+E16,רועי בן דוד,forklift;picker,6
+E17,הילה וקנין,picker,4
+E18,עידן סויסה,picker;supervisor,5
+E19,נטע קליין,forklift,5
+E20,דוד אוחיון,picker,5
+E21,יעל שטרן,supervisor,5
+E22,בן טל,picker,5

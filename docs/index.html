@@ -29,6 +29,8 @@
     .publication-venue { color: #F2B544; font-weight: 500; }
     .publication-links { margin-top: 1.5rem; }
     .link-block { display: inline-block; margin: 5px 4px; }
+    /* Bulma 0.9 spaces a leading button icon for LTR only; mirror it for RTL. */
+    .button .icon:first-child:not(:last-child) { margin-left: .4em; margin-right: calc(-.5em - 1px); }
     .button.is-dark { background: #24272B; border: 1px solid #363A40; }
     .button.is-accent { background: var(--accent); color: #fff; border: none; }
     .button.is-accent:hover { background: var(--accent-ink); color: #fff; }

@@ -65,3 +65,17 @@ def test_wilson_matches_known_values():
     assert round(lo, 3) == 0.640 and round(hi, 3) == 0.948
     assert wilson(0, 0) == (0.0, 1.0)
     assert wilson(20, 20)[1] == 1.0
+
+
+def test_question_types_group_categories():
+    from eval.report import QUESTION_TYPES, markdown, summarize
+    recs = [{"id": f"q{i}", "run": 0, "label": "m", "category": cat, "correct": ok,
+             "requests": 2, "failed": [] if ok else ["called:get_week"], "error_kind": None}
+            for i, (cat, ok) in enumerate([("lookup", True), ("pin", False),
+                                           ("robustness", True), ("injection", True)])]
+    rows = summarize(recs)["rows"]
+    assert (rows["regular"]["c"], rows["regular"]["R"]) == (1, 2)
+    assert (rows["edge"]["c"], rows["edge"]["R"]) == (1, 1)
+    assert (rows["no_answer"]["c"], rows["no_answer"]["R"]) == (1, 1)
+    assert rows["all"]["R"] == sum(rows[t]["R"] for t in QUESTION_TYPES)
+    assert "| m | 3/4 |" in markdown({"m": recs}, 4)

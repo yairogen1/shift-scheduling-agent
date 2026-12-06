@@ -19,6 +19,13 @@ from eval.run_eval import RESULTS_DIR
 
 CATEGORIES = ["lookup", "update", "pin", "validate", "ambiguous", "infeasible",
               "out_of_scope", "injection", "robustness"]
+# The three question types of the report table (guidelines section 8, part 4).
+QUESTION_TYPES = {
+    "regular": ("lookup", "update", "pin", "validate"),
+    "edge": ("infeasible", "ambiguous", "robustness"),
+    "no_answer": ("out_of_scope", "injection"),
+}
+assert sorted(c for cs in QUESTION_TYPES.values() for c in cs) == sorted(CATEGORIES)
 # Ordered: a failed run is put in the first class that matches one of its failed checks.
 FAILURE_CLASSES = [
     ("agent_error", "max_steps / model error", ("agent_error",)),
@@ -74,9 +81,12 @@ def summarize(records: list[dict]) -> dict:
     by_cat: dict[str, list[dict]] = defaultdict(list)
     for r in graded:
         by_cat[r["category"]].append(r)
+    groups = {cat: by_cat.get(cat, []) for cat in CATEGORIES}
+    groups.update({t: [r for c in cats for r in by_cat.get(c, [])]
+                   for t, cats in QUESTION_TYPES.items()})
+    groups["all"] = graded
     rows = {}
-    for cat in [*CATEGORIES, "all"]:
-        recs = graded if cat == "all" else by_cat.get(cat, [])
+    for cat, recs in groups.items():
         c, n = sum(r["correct"] for r in recs), len(recs)
         rows[cat] = {"c": c, "R": n, "p": c / n if n else None, "ci": wilson(c, n),
                      "mean_M": sum(r["requests"] for r in recs) / n if n else None}
@@ -93,7 +103,17 @@ def markdown(results: dict[str, list[dict]], n_questions: int) -> str:
     out = ["# Evaluation summary", "",
            f"{n_questions} questions. c/R counts graded runs only; provider errors (429, "
            "connection) are listed apart. Interval: Wilson 95%. M = model requests per question.",
-           ""]
+           "", "## Comparison (report table)", "",
+           "| model | c/R | Wilson 95% | " + " | ".join(
+               f"{t} ({', '.join(c)})" for t, c in QUESTION_TYPES.items()) + " |",
+           "|---|---|---|" + "---|" * len(QUESTION_TYPES)]
+    for label, recs in results.items():
+        rows = summarize(recs)["rows"]
+        a = rows["all"]
+        ci = f"[{a['ci'][0]:.2f}, {a['ci'][1]:.2f}]" if a["R"] else "–"
+        out.append(f"| {label} | {a['c']}/{a['R']} | {ci} | " + " | ".join(
+            f"{rows[t]['c']}/{rows[t]['R']}" for t in QUESTION_TYPES) + " |")
+    out.append("")
     for label, recs in results.items():
         s = summarize(recs)
         a = s["rows"]["all"]

@@ -11,7 +11,7 @@ import { colors, fonts } from "../theme";
 const mono = loadMono("normal", { weights: ["600"], subsets: ["latin"] }).fontFamily;
 
 // The real request used in the demo scene.
-const REQUEST = "דנה כהן לא יכולה לעבוד ביום שני הבא. תעדכן את הסידור.";
+const REQUEST = "דנה כהן לא יכולה לעבוד ביום חמישי. תעדכן את הסידור.";
 
 const AGENT = { x: 980, y: 470, r: 135 };
 const TOOLS = [

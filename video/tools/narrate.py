@@ -5,8 +5,8 @@ Reads video/narration.json ({scene_id: text}) and writes, per scene:
   src/data/voice/<scene_id>.json       word timings (ms) for captions and scene timing
 
 edge-tts is a video-only tool, so it lives in its own venv and not in requirements.txt:
-    python3 -m venv video/.venv-tts && video/.venv-tts/bin/pip install edge-tts==7.4.2
-    video/.venv-tts/bin/python video/tools/narrate.py [scene_id ...]
+    python3 -m venv video/.venv-video && video/.venv-video/bin/pip install edge-tts==7.4.2
+    video/.venv-video/bin/python video/tools/narrate.py [scene_id ...]
 """
 
 import asyncio

@@ -12,8 +12,8 @@ when the app or the evaluation numbers change.
 ```bash
 # from the repo root
 .venv/bin/python video/tools/export_board.py           # real schedule -> src/data/board.json
-python3 -m venv video/.venv-tts && video/.venv-tts/bin/pip install edge-tts==7.4.2
-video/.venv-tts/bin/python video/tools/narrate.py       # narration.json -> public/voice/*.mp3 + timings
+python3 -m venv video/.venv-video && video/.venv-video/bin/pip install edge-tts==7.4.2 playwright==1.55.0 && video/.venv-video/bin/playwright install chromium
+video/.venv-video/bin/python video/tools/narrate.py       # narration.json -> public/voice/*.mp3 + timings
 
 cd video && npm ci
 npx remotion studio                                     # preview

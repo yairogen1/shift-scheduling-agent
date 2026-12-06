@@ -1,0 +1,120 @@
+{
+ "take": "thursday",
+ "request": "דנה כהן לא יכולה לעבוד ביום חמישי. תעדכן את הסידור.",
+ "scale": 2,
+ "events": [
+  {
+   "t": 1.779,
+   "kind": "chat_box",
+   "box": {
+    "x": 1140.078125,
+    "y": 222.328125,
+    "width": 400.171875,
+    "height": 25.875
+   }
+  },
+  {
+   "t": 1.812,
+   "kind": "type_start"
+  },
+  {
+   "t": 4.722,
+   "kind": "type_end"
+  },
+  {
+   "t": 5.226,
+   "kind": "submit"
+  },
+  {
+   "t": 5.228,
+   "kind": "assistant",
+   "text": ""
+  },
+  {
+   "t": 5.383,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down"
+  },
+  {
+   "t": 7.128,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nקריאת סידור וזמינות\n\n— complete"
+  },
+  {
+   "t": 11.543,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nקריאת סידור וזמינות\n\n— complete\ncheck_circle\n\nעדכון זמינות: E01 2027-01-07\n\n— complete"
+  },
+  {
+   "t": 13.132,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nקריאת סידור וזמינות\n\n— complete\ncheck_circle\n\nעדכון זמינות: E01 2027-01-07\n\n— complete\ncheck_circle\n\nבניית סידור בפותר: 94 שיבוצים, 2 חדשים\n\n— complete"
+  },
+  {
+   "t": 13.921,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nקריאת סידור וזמינות\n\n— complete\ncheck_circle\n\nעדכון זמינות: E01 2027-01-07\n\n— complete\ncheck_circle\n\nבניית סידור בפותר: 94 שיבוצים, 2 חדשים\n\n— complete\ncheck_circle\n\nבדיקת חוקים: תקין\n\n— complete"
+  },
+  {
+   "t": 16.283,
+   "kind": "assistant",
+   "text": "smart_toy\ncheck\n\n4 צעדים · 11 שניות · 5 בקשות למודל\n\nchevron_right"
+  },
+  {
+   "t": 16.288,
+   "kind": "answer"
+  },
+  {
+   "t": 18.791,
+   "kind": "answer_text",
+   "text": "smart_toy\ncheck\n\n4 צעדים · 11 שניות · 5 בקשות למודל\n\nchevron_right\n\nעדכנתי את דנה כהן כלא זמינה לכל המשמרות ביום חמישי (2027-01-07). הסידור נבנה מחדש ואומת בהצלחה (ללא הפרות).\n\nמה השתנה בחמישי:\n\nדנה כהן הוסרה ממשמרת ערב (מלגזן)\nרועי בן דוד עבר מבוקר לערב (מלגזן)\nשירה גולן נוספה לבוקר (מלקטת)"
+  },
+  {
+   "t": 18.802,
+   "kind": "changed_cells",
+   "count": 2,
+   "boxes": [
+    {
+     "x": 315.1875,
+     "y": 463.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "x": 315.1875,
+     "y": 604.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    }
+   ]
+  },
+  {
+   "t": 18.81,
+   "kind": "board_box",
+   "box": {
+    "x": 74.984375,
+    "y": 354.265625,
+    "width": 951.59375,
+    "height": 588.84375
+   }
+  },
+  {
+   "t": 18.83,
+   "kind": "confirm_box",
+   "box": {
+    "x": 558.28125,
+    "y": 987.609375,
+    "width": 468.296875,
+    "height": 37.5
+   }
+  },
+  {
+   "t": 19.806,
+   "kind": "confirm"
+  },
+  {
+   "t": 23.808,
+   "kind": "end"
+  }
+ ]
+}

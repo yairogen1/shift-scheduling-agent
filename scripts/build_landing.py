@@ -29,7 +29,7 @@ TEMPLATE = Path(__file__).resolve().parent / "landing_template.html"
 # Links. Empty VIDEO_ID / REPORT_URL render a "coming soon" placeholder instead of a dead link.
 REPO_URL = "https://github.com/yairogen1/shift-scheduling-agent"
 DEMO_URL = "https://shift-scheduling-agent.streamlit.app"
-VIDEO_ID = ""  # YouTube video id, e.g. "dQw4w9WgXcQ"
+VIDEO_ID = "tmJHUp013ew"  # unlisted demo video, https://youtu.be/tmJHUp013ew
 REPORT_URL = ""  # e.g. "report.pdf" once docs/report.pdf exists
 
 TYPE_NAMES = {"regular": "רגילות", "edge": "מקרי קצה", "no_answer": "בלי תשובה"}

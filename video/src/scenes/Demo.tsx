@@ -25,7 +25,7 @@ import { colors, fonts, msToFrame } from "../theme";
 const TAKE = "thursday";
 
 // Regions of the recorded page (CSS px). Logged boxes come from capture_demo.py; the rest were
-// measured on the recorded frames.
+// measured on the recorded frames (metric cards: edge scan of thursday-result.jpg).
 const R = {
   typing: { x: 980, y: 170, w: 760, h: 428 },
   // shifted so the chat sits to the right of the tool-trace panel
@@ -36,7 +36,7 @@ const R = {
   confirm: { x: 380, y: 640, w: 900, h: 506 },
 } satisfies Record<string, Rect>;
 const METRIC_VIOLATIONS = { x: 75, y: 247, width: 291, height: 92 };
-const METRIC_CHANGED = { x: 381, y: 247, width: 291, height: 92 };
+const METRIC_CHANGED = { x: 381, y: 247, width: 333, height: 92 };
 
 const TAIL = 12;
 export const demoShots = (fps: number) => {

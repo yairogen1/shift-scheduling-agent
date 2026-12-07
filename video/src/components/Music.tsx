@@ -3,14 +3,18 @@ import React from "react";
 import { interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { clamp } from "../lib/cues";
 
-// Background music: "Business Technology No Copyright" by MiroMaxMusic (Pixabay Content
-// License). Not committed: the license forbids redistributing the file on its own. Download:
-// https://pixabay.com/music/corporate-business-technology-no-copyright-636611/
-// into public/music/business-technology.mp3 (see README).
-const SRC = staticFile("music/business-technology.mp3");
+// Background music: "Corporate Ambient" by AtlasAudio (Pixabay Content License, not registered
+// with YouTube Content ID). Calmer than the first pick, chosen by the team. Not committed: the
+// license forbids redistributing the file on its own. Download:
+// https://pixabay.com/music/corporate-corporate-ambient-625699/
+// into public/music/corporate-ambient.mp3 (see README).
+const SRC = staticFile("music/corporate-ambient.mp3");
 
-const SPEECH = 0.07; // under the narration
-const GAP = 0.2; // between sentences and on visual-only moments
+// The track is mastered ~9 dB quieter (-18 dBFS RMS) than the previous one (-8.7); x2 (+6 dB)
+// keeps it about as present as before while staying a little softer.
+const TRACK_GAIN = 2;
+const SPEECH = 0.07 * TRACK_GAIN; // under the narration
+const GAP = 0.2 * TRACK_GAIN; // between sentences and on visual-only moments
 const RAMP = 10; // frames to duck in / out
 
 export type Interval = [number, number]; // [from, to) in frames of the full video

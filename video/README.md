@@ -5,7 +5,7 @@ when the app or the evaluation numbers change.
 
 - **Animation and editing:** [Remotion](https://www.remotion.dev) (free license: team of 3).
 - **Narration:** `edge-tts`, voice `he-IL-AvriNeural`, with word timings for burned-in captions.
-- **Music:** "Business Technology No Copyright" by MiroMaxMusic, [Pixabay Content License](https://pixabay.com/service/license-summary/), not registered with YouTube Content ID. Not committed (the license forbids redistributing the file on its own): download it from https://pixabay.com/music/corporate-business-technology-no-copyright-636611/ to `public/music/business-technology.mp3`. It is ducked under the narration and restarts at the architecture chapter.
+- **Music:** "Corporate Ambient" by AtlasAudio, [Pixabay Content License](https://pixabay.com/service/license-summary/), not registered with YouTube Content ID. Not committed (the license forbids redistributing the file on its own): download it from https://pixabay.com/music/corporate-corporate-ambient-625699/ to `public/music/corporate-ambient.mp3`. It is ducked under the narration and restarts at the architecture chapter.
 - **Data on screen:** read from the repo (`data/`, `eval/results/`), never typed by hand.
 
 ## Rebuild

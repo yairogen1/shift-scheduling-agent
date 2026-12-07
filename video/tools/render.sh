@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 OUT="${1:-out/video.mp4}"
 RAW="out/.raw-$(basename "$OUT")"
 
-test -f public/music/business-technology.mp3 || { echo "missing music, see README" >&2; exit 1; }
+test -f public/music/corporate-ambient.mp3 || { echo "missing music, see README" >&2; exit 1; }
 npx remotion render Main "$RAW" --log=error
 npx remotion ffmpeg -y -loglevel error -i "$RAW" -c:v copy \
   -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -c:a aac -b:a 192k "$OUT"

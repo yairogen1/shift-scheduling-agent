@@ -10,11 +10,18 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from datetime import datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from tools.data import DATA_DIR, Dataset, load_dataset
 
 Assignment = dict  # {"date", "shift", "skill", "employee_id"}
+
+# Name typos: a real typo scores 0.86-0.94 against the right name in this data, while the
+# next different name stays below 0.65 (measured with difflib on the employee list).
+CLOSE_MATCH_MIN = 0.6  # below this a name is not suggested at all
+AUTO_MATCH_MIN = 0.8  # one candidate at or above this ...
+AUTO_MATCH_MARGIN = 0.15  # ... and this far ahead of the next one is used automatically
 
 
 @dataclass
@@ -82,6 +89,22 @@ class SchedulingState:
             return [self.employee(e) for e in exact.employee_id]
         first = emp[emp["name"].str.split().str[0] == q]
         return [self.employee(e) for e in first.employee_id]
+
+    def close_matches(self, query: str) -> list[tuple[float, dict]]:
+        """Employees whose name looks like `query` (typos), best first, as (score, employee).
+
+        Used only when find_employees() found nothing. The score is the difflib similarity
+        against the full name, or against the first name when the query is a single word.
+        """
+        q = " ".join(query.split())
+        scored = []
+        for eid, name in zip(self.dataset.employees.employee_id, self.dataset.employees["name"],
+                             strict=True):
+            targets = [name] + ([name.split()[0]] if len(q.split()) == 1 else [])
+            score = max(SequenceMatcher(None, q, t).ratio() for t in targets)
+            if score >= CLOSE_MATCH_MIN:
+                scored.append((round(score, 2), self.employee(eid)))
+        return sorted(scored, key=lambda s: -s[0])
 
     # ---- persistence (only after user confirmation) -------------------------
     def save_confirmed(self, week_start: str, out_dir: Path | None = None) -> Path:

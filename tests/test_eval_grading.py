@@ -32,7 +32,7 @@ def test_question_set_shape():
     assert len(BY_ID) == len(QUESTIONS), "duplicate ids"
     cats = Counter(q["category"] for q in QUESTIONS)
     assert set(cats) == {"lookup", "update", "pin", "validate", "ambiguous", "infeasible",
-                         "out_of_scope", "injection"}
+                         "out_of_scope", "injection", "robustness"}
     for q in QUESTIONS:
         assert len(q["oracle"]) == len(q["turns"]), q["id"]
 

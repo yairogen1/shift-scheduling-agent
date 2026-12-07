@@ -28,8 +28,8 @@ TOOL_SCHEMAS = [
     {"type": "function", "function": {
         "name": "update_availability",
         "description": "Mark an employee available or unavailable for one shift or a whole day "
-                       "(shift='all'). If the name is ambiguous it returns the candidates: ask the "
-                       "user which one, do not guess.",
+                       "(shift='all'). If the name is ambiguous or unknown it returns candidates "
+                       "(candidates / did_you_mean): ask the user which one, do not guess.",
         "parameters": {"type": "object", "properties": {
             "employee": {"type": "string", "description": "employee id (E01) or name"},
             "date": _DATE,

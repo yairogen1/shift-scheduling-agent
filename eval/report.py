@@ -18,7 +18,7 @@ from eval.grading import load_questions
 from eval.run_eval import RESULTS_DIR
 
 CATEGORIES = ["lookup", "update", "pin", "validate", "ambiguous", "infeasible",
-              "out_of_scope", "injection"]
+              "out_of_scope", "injection", "robustness"]
 # Ordered: a failed run is put in the first class that matches one of its failed checks.
 FAILURE_CLASSES = [
     ("agent_error", "max_steps / model error", ("agent_error",)),

@@ -101,3 +101,35 @@ def test_registry_never_raises(state):
     assert "error" in call_tool(state, "solve_schedule", "{not json")
     assert "error" in call_tool(state, "solve_schedule", {"wrong_arg": 1})
     assert call_tool(state, "validate_schedule", '{"week_start": "2027-01-03"}')["valid"]
+
+
+@pytest.mark.parametrize("typo, eid", [("דנה כהנ", "E01"), ("איתי דאהן", "E10"),
+                                       ("נטע קלין", "E19"), ("יוסי לווי", "E03")])
+def test_clear_typo_is_resolved_and_flagged(state, typo, eid):
+    result = update_availability(state, typo, "2027-01-06", False, "morning")
+    assert result["employee_id"] == eid and typo in result["name_note"]
+    assert state.overrides[(eid, "2027-01-06", "morning")] is False
+    week = get_week(state, WEEK, employee=typo)
+    assert week["employee"]["employee_id"] == eid and "name_note" in week
+
+
+def test_unclear_typo_asks_instead_of_guessing(state):
+    # "יוסי כהנ" is close to יוסי כהן but also to יוסי לוי: must not be auto-picked
+    # unless it clearly wins; either way it must never pick יוסי לוי.
+    result = update_availability(state, "יוסי כהנ", "2027-01-06", False)
+    assert result.get("employee_id") in (None, "E02")
+    state.overrides.clear()
+    # a weak match (0.67) only suggests, and writes nothing
+    result = update_availability(state, "דני", "2027-01-06", False)
+    assert result["error"] == "unknown_name"
+    assert "E01" in {c["employee_id"] for c in result["did_you_mean"]}
+    assert not state.overrides
+
+
+def test_first_name_typo_is_resolved(state):
+    assert update_availability(state, "נעה", "2027-01-06", False)["employee_id"] == "E05"
+
+
+def test_no_suggestion_for_unrelated_text(state):
+    result = update_availability(state, "ברצלונה", "2027-01-06", False)
+    assert result == {"error": "no employee matches 'ברצלונה'"}

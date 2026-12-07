@@ -11,8 +11,8 @@ import { colors, fonts } from "../theme";
 
 const mono = loadMono("normal", { weights: ["400", "600"], subsets: ["latin"] }).fontFamily;
 
-// Team names for the closing card; left empty until the team list is final (report part 5).
-const TEAM: string[] = [];
+// Team names for the closing card (same as the landing page and the report).
+const TEAM: string[] = ["מעוז גולדברג", "הראל צפריר", "יאיר עוגן"];
 
 const strip = (url: string) => url.replace(/^https:\/\//, "").replace(/\/$/, "");
 

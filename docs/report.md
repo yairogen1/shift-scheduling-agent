@@ -7,7 +7,7 @@ Export to PDF at the end (keep it within 3 pages).
 
 # סוכן לשיבוץ משמרות במחסן
 
-**חברי הקבוצה:** TODO · **רעיון מנספח א':** 5, שיבוץ משמרות
+**חברי הקבוצה:** מעוז גולדברג, הראל צפריר, יאיר עוגן · **רעיון מנספח א':** 5, שיבוץ משמרות
 **קישורים:** [עמוד נחיתה](TODO) · [אפליקציה](https://shift-scheduling-agent.streamlit.app) · [ריפו](https://github.com/yairogen1/shift-scheduling-agent)
 
 ## 1. הבעיה, הפתרון והנתונים

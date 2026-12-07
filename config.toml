@@ -33,7 +33,14 @@ label = "Qwen3 32B (Groq)"
 provider = "groq"
 model = "qwen/qwen3-32b"
 
+# OpenRouter free tier, checked 2026-12-06 with scripts/smoke_tool_calling.py
+# (meta-llama/llama-3.3-70b-instruct:free was withdrawn: it now returns 404).
 [[models]]
-label = "Llama 3.3 70B (OpenRouter free)"
+label = "Nemotron 3 Ultra (OpenRouter free)"
 provider = "openrouter"
-model = "meta-llama/llama-3.3-70b-instruct:free"
+model = "nvidia/nemotron-3-ultra-550b-a55b:free"
+
+[[models]]
+label = "Nemotron 3.5 Super (OpenRouter free)"
+provider = "openrouter"
+model = "nvidia/nemotron-3.5-super-vl:free"

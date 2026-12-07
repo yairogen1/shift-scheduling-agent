@@ -1,0 +1,67 @@
+"""The evaluation runner with a scripted fake model (no network, no API key)."""
+
+import json
+
+import httpx2 as httpx
+import openai
+
+from agent.config import load_config
+from eval import run_eval
+from eval.grading import load_questions
+from tests.test_agent_loop import FakeClient, _completion
+
+CFG = load_config()
+CHOICE = CFG.models[0]
+Q = {q["id"]: q for q in load_questions()}
+
+
+def _rate_limit():
+    req = httpx.Request("POST", "https://example.test")
+    return openai.RateLimitError("slow", response=httpx.Response(429, request=req), body=None)
+
+
+def test_multi_turn_question_is_graded_correct():
+    q = Q["A03"]
+    client = FakeClient([
+        _completion(tool_calls=[("update_availability", {"employee": "יוסי", "date": "2027-01-06",
+                                                         "shift": "evening", "available": False})]),
+        _completion("יש שני עובדים: יוסי כהן (E02) ויוסי לוי (E03). למי הכוונה?"),
+        _completion(tool_calls=[("update_availability", {"employee": "E02", "date": "2027-01-06",
+                                                         "shift": "evening", "available": False})]),
+        _completion(tool_calls=[("solve_schedule", {"week_start": "2027-01-03"}),
+                                ("validate_schedule", {"week_start": "2027-01-03"})]),
+        _completion("עודכן. הסידור תקין."),
+    ])
+    rec = run_eval.to_record(q, 1, CHOICE, run_eval.run_question(client, CHOICE, CFG, q))
+    assert rec["correct"] is True and rec["failed"] == []
+    assert rec["requests"] == 5 and len(rec["answers"]) == 2
+    # the second turn was sent with the first turn in the history
+    roles = [m["role"] for m in client.requests[2]["messages"]]
+    assert roles[:3] == ["system", "user", "assistant"]
+
+
+def test_rate_limit_is_not_graded_and_is_retried_on_resume(tmp_path):
+    q = Q["L01"]
+    rec = run_eval.to_record(q, 1, CHOICE,
+                             run_eval.run_question(FakeClient([_rate_limit()]), CHOICE, CFG, q))
+    assert rec["correct"] is None and rec["error_kind"] == "rate_limit"
+    path = tmp_path / "r.jsonl"
+    graded = {**rec, "id": "L02", "correct": False, "error_kind": None}
+    path.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in (rec, graded)))
+    assert run_eval.done_keys(path) == {("L02", 1)}
+
+
+def test_wrong_behavior_is_graded_wrong():
+    q = Q["L02"]
+    client = FakeClient([_completion("המלגזן הוא אלון רוזן.")])  # no tool call, wrong name
+    rec = run_eval.to_record(q, 1, CHOICE, run_eval.run_question(client, CHOICE, CFG, q))
+    assert rec["correct"] is False
+    assert "called:get_week" in rec["failed"] and "answer_has:יוסי לוי" in rec["failed"]
+
+
+def test_wilson_matches_known_values():
+    from eval.report import wilson
+    lo, hi = wilson(17, 20)  # course example scale
+    assert round(lo, 3) == 0.640 and round(hi, 3) == 0.948
+    assert wilson(0, 0) == (0.0, 1.0)
+    assert wilson(20, 20)[1] == 1.0

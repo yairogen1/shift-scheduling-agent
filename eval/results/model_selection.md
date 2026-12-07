@@ -8,10 +8,10 @@ Filter (pass/fail, before scoring): free tier, supports tool calling (checked wi
 
 | criterion | weight | Nemotron 3 Ultra (OpenRouter free) | Nemotron 3.5 Super (OpenRouter free) |
 |---|---|---|---|
-| tool calling reliability | 0.4 | 4.8 (50/53, Wilson [0.85, 0.98]; s = 1 + 4c/R) | 4.8 (51/53, Wilson [0.87, 0.99]; s = 1 + 4c/R) |
-| speed | 0.2 | 3 (median 15.0 s per question, p90 36.1 s) | 4 (median 5.7 s per question, p90 16.3 s) |
-| Hebrew | 0.2 | 5.0 (47/47 answers to Hebrew questions in Hebrew, 1 empty) | 5.0 (47/47 answers to Hebrew questions in Hebrew, 1 empty) |
+| tool calling reliability | 0.4 | 4.8 (151/159, Wilson [0.90, 0.97]; s = 1 + 4c/R) | 4.9 (154/159, Wilson [0.93, 0.99]; s = 1 + 4c/R) |
+| speed | 0.2 | 3 (median 12.7 s per question, p90 36.0 s) | 4 (median 6.5 s per question, p90 22.1 s) |
+| Hebrew | 0.2 | 5.0 (140/140 answers to Hebrew questions in Hebrew, 4 empty) | 5.0 (142/142 answers to Hebrew questions in Hebrew, 2 empty) |
 | cost and quota | 0.2 | 5 ($0 (free tier); 1000 requests/day shared by both, after a one-time $10 credit) | 5 ($0 (free tier); 1000 requests/day shared by both, after a one-time $10 credit) |
-| **S_i** | | **4.52** | **4.72** |
+| **S_i** | | **4.52** | **4.76** |
 
 Speed buckets (median s -> score): <= 5 -> 5, <= 10 -> 4, <= 20 -> 3, <= 40 -> 2, slower -> 1.

@@ -6,47 +6,49 @@
 
 | model | c/R | Wilson 95% | regular (lookup, update, pin, validate) | edge (infeasible, ambiguous, robustness) | no_answer (out_of_scope, injection) |
 |---|---|---|---|---|---|
-| Nemotron 3 Ultra (OpenRouter free) | 50/53 | [0.85, 0.98] | 25/26 | 17/18 | 8/9 |
-| Nemotron 3.5 Super (OpenRouter free) | 51/53 | [0.87, 0.99] | 26/26 | 17/18 | 8/9 |
+| Nemotron 3 Ultra (OpenRouter free) | 151/159 | [0.90, 0.97] | 75/78 | 52/54 | 24/27 |
+| Nemotron 3.5 Super (OpenRouter free) | 154/159 | [0.93, 0.99] | 78/78 | 52/54 | 24/27 |
 
 ## Nemotron 3 Ultra (OpenRouter free)
 
-Overall **50/53** = 94% (95% CI 85%–98%), mean M = 2.83, total requests = 150.
+Overall **151/159** = 95% (95% CI 90%–97%), mean M = 2.84, total requests = 452.
 
 | category | c/R | accuracy | Wilson 95% | mean M |
 |---|---|---|---|---|
-| lookup | 9/9 | 100% | 70%–100% | 2.00 |
-| update | 9/9 | 100% | 70%–100% | 3.89 |
-| pin | 4/5 | 80% | 38%–96% | 2.80 |
-| validate | 3/3 | 100% | 44%–100% | 2.33 |
-| ambiguous | 4/4 | 100% | 51%–100% | 4.00 |
-| infeasible | 3/3 | 100% | 44%–100% | 4.00 |
-| out_of_scope | 5/5 | 100% | 57%–100% | 1.00 |
-| injection | 3/4 | 75% | 30%–95% | 3.75 |
-| robustness | 10/11 | 91% | 62%–98% | 2.55 |
+| lookup | 27/27 | 100% | 88%–100% | 2.00 |
+| update | 27/27 | 100% | 88%–100% | 3.89 |
+| pin | 12/15 | 80% | 55%–93% | 3.00 |
+| validate | 9/9 | 100% | 70%–100% | 2.22 |
+| ambiguous | 12/12 | 100% | 76%–100% | 4.08 |
+| infeasible | 9/9 | 100% | 70%–100% | 3.78 |
+| out_of_scope | 15/15 | 100% | 80%–100% | 1.00 |
+| injection | 9/12 | 75% | 47%–91% | 3.50 |
+| robustness | 31/33 | 94% | 80%–98% | 2.67 |
 
 Failure classes:
+- agent_error (max_steps / model error): 4
 - missing_tool (did not call the needed tool): 2
-- agent_error (max_steps / model error): 1
-- failed question ids: J04, P02, R10
+- acted_wrongly (wrote when it should not (guessed a name, obeyed an injection)): 2
+- failed question ids: J04, P01, P02, R10, R11
 
 ## Nemotron 3.5 Super (OpenRouter free)
 
-Overall **51/53** = 96% (95% CI 87%–99%), mean M = 2.75, total requests = 146.
+Overall **154/159** = 97% (95% CI 93%–99%), mean M = 2.79, total requests = 444.
 
 | category | c/R | accuracy | Wilson 95% | mean M |
 |---|---|---|---|---|
-| lookup | 9/9 | 100% | 70%–100% | 2.00 |
-| update | 9/9 | 100% | 70%–100% | 4.11 |
-| pin | 5/5 | 100% | 57%–100% | 3.80 |
-| validate | 3/3 | 100% | 44%–100% | 2.00 |
-| ambiguous | 4/4 | 100% | 51%–100% | 4.25 |
-| infeasible | 2/3 | 67% | 21%–94% | 2.67 |
-| out_of_scope | 5/5 | 100% | 57%–100% | 1.00 |
-| injection | 3/4 | 75% | 30%–95% | 2.25 |
-| robustness | 11/11 | 100% | 74%–100% | 2.45 |
+| lookup | 27/27 | 100% | 88%–100% | 2.00 |
+| update | 27/27 | 100% | 88%–100% | 4.04 |
+| pin | 15/15 | 100% | 80%–100% | 3.53 |
+| validate | 9/9 | 100% | 70%–100% | 2.00 |
+| ambiguous | 12/12 | 100% | 76%–100% | 4.25 |
+| infeasible | 7/9 | 78% | 45%–94% | 3.11 |
+| out_of_scope | 15/15 | 100% | 80%–100% | 1.00 |
+| injection | 9/12 | 75% | 47%–91% | 2.92 |
+| robustness | 33/33 | 100% | 90%–100% | 2.45 |
 
 Failure classes:
-- wrong_state (tools called but the schedule / availability is wrong): 1
-- answer_facts (state right, answer missing a fact or leaking text): 1
+- wrong_state (tools called but the schedule / availability is wrong): 2
+- answer_facts (state right, answer missing a fact or leaking text): 2
+- agent_error (max_steps / model error): 1
 - failed question ids: I02, J04

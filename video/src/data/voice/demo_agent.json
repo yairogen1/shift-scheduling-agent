@@ -1,0 +1,123 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "הסוכן מסמן את דנה כלא זמינה, מפעיל את הפותר, ובודק את התוצאה. כל צעד הוא קריאה לכלי, ואפשר לראות אותם קורים בזמן אמת.",
+ "words": [
+  {
+   "text": "הסוכן",
+   "startMs": 102,
+   "endMs": 584
+  },
+  {
+   "text": "מסמן",
+   "startMs": 584,
+   "endMs": 1066
+  },
+  {
+   "text": "את",
+   "startMs": 1066,
+   "endMs": 1196
+  },
+  {
+   "text": "דנה",
+   "startMs": 1196,
+   "endMs": 1521
+  },
+  {
+   "text": "כלא",
+   "startMs": 1521,
+   "endMs": 1821
+  },
+  {
+   "text": "זמינה",
+   "startMs": 1821,
+   "endMs": 2472
+  },
+  {
+   "text": "מפעיל",
+   "startMs": 2719,
+   "endMs": 3136
+  },
+  {
+   "text": "את",
+   "startMs": 3136,
+   "endMs": 3227
+  },
+  {
+   "text": "הפותר",
+   "startMs": 3227,
+   "endMs": 3969
+  },
+  {
+   "text": "ובודק",
+   "startMs": 4204,
+   "endMs": 4698
+  },
+  {
+   "text": "את",
+   "startMs": 4698,
+   "endMs": 4777
+  },
+  {
+   "text": "התוצאה",
+   "startMs": 4777,
+   "endMs": 5467
+  },
+  {
+   "text": "כל",
+   "startMs": 6340,
+   "endMs": 6588
+  },
+  {
+   "text": "צעד",
+   "startMs": 6588,
+   "endMs": 6978
+  },
+  {
+   "text": "הוא",
+   "startMs": 6978,
+   "endMs": 7069
+  },
+  {
+   "text": "קריאה",
+   "startMs": 7069,
+   "endMs": 7395
+  },
+  {
+   "text": "לכלי",
+   "startMs": 7395,
+   "endMs": 8033
+  },
+  {
+   "text": "ואפשר",
+   "startMs": 8306,
+   "endMs": 8775
+  },
+  {
+   "text": "לראות",
+   "startMs": 8775,
+   "endMs": 9140
+  },
+  {
+   "text": "אותם",
+   "startMs": 9140,
+   "endMs": 9478
+  },
+  {
+   "text": "קורים",
+   "startMs": 9478,
+   "endMs": 9908
+  },
+  {
+   "text": "בזמן",
+   "startMs": 9908,
+   "endMs": 10311
+  },
+  {
+   "text": "אמת",
+   "startMs": 10311,
+   "endMs": 10871
+  }
+ ],
+ "endMs": 10871
+}

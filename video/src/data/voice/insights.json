@@ -1,0 +1,293 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "שני דברים שלמדנו בדרך. ראשון: תיקון ב-prompt סגר כשל אחד ופתח אחר. אסרנו על המודל לפתוח זמינות כדי לשבץ מישהו, והוא נהיה זהיר מדי, עד שהמציא אילוץ שלא קיים. שני: ניסינו להשתלט על הסוכן עם prompt injection. מה שעצר את הנזק לא היה ה-prompt, אלא הקוד: שום דבר לא נשמר בלי אישור, ויש תקרה על מספר הסבבים.",
+ "words": [
+  {
+   "text": "שני",
+   "startMs": 101,
+   "endMs": 466
+  },
+  {
+   "text": "דברים",
+   "startMs": 466,
+   "endMs": 895
+  },
+  {
+   "text": "שלמדנו",
+   "startMs": 895,
+   "endMs": 1481
+  },
+  {
+   "text": "בדרך",
+   "startMs": 1481,
+   "endMs": 2302
+  },
+  {
+   "text": "ראשון",
+   "startMs": 3176,
+   "endMs": 3970
+  },
+  {
+   "text": "תיקון",
+   "startMs": 4231,
+   "endMs": 4647
+  },
+  {
+   "text": "ב-prompt",
+   "startMs": 4647,
+   "endMs": 5468
+  },
+  {
+   "text": "סגר",
+   "startMs": 5468,
+   "endMs": 5923
+  },
+  {
+   "text": "כשל",
+   "startMs": 5923,
+   "endMs": 6275
+  },
+  {
+   "text": "אחד",
+   "startMs": 6275,
+   "endMs": 6666
+  },
+  {
+   "text": "ופתח",
+   "startMs": 6666,
+   "endMs": 7069
+  },
+  {
+   "text": "אחר",
+   "startMs": 7069,
+   "endMs": 7616
+  },
+  {
+   "text": "אסרנו",
+   "startMs": 8489,
+   "endMs": 8931
+  },
+  {
+   "text": "על",
+   "startMs": 8931,
+   "endMs": 8983
+  },
+  {
+   "text": "המודל",
+   "startMs": 8983,
+   "endMs": 9400
+  },
+  {
+   "text": "לפתוח",
+   "startMs": 9400,
+   "endMs": 9791
+  },
+  {
+   "text": "זמינות",
+   "startMs": 9791,
+   "endMs": 10272
+  },
+  {
+   "text": "כדי",
+   "startMs": 10272,
+   "endMs": 10481
+  },
+  {
+   "text": "לשבץ",
+   "startMs": 10481,
+   "endMs": 10950
+  },
+  {
+   "text": "מישהו",
+   "startMs": 10950,
+   "endMs": 11548
+  },
+  {
+   "text": "והוא",
+   "startMs": 11835,
+   "endMs": 12134
+  },
+  {
+   "text": "נהיה",
+   "startMs": 12134,
+   "endMs": 12343
+  },
+  {
+   "text": "זהיר",
+   "startMs": 12343,
+   "endMs": 12681
+  },
+  {
+   "text": "מדי",
+   "startMs": 12681,
+   "endMs": 13358
+  },
+  {
+   "text": "עד",
+   "startMs": 13606,
+   "endMs": 13775
+  },
+  {
+   "text": "שהמציא",
+   "startMs": 13775,
+   "endMs": 14348
+  },
+  {
+   "text": "אילוץ",
+   "startMs": 14348,
+   "endMs": 14817
+  },
+  {
+   "text": "שלא",
+   "startMs": 14817,
+   "endMs": 15181
+  },
+  {
+   "text": "קיים",
+   "startMs": 15181,
+   "endMs": 15741
+  },
+  {
+   "text": "שני",
+   "startMs": 16614,
+   "endMs": 17356
+  },
+  {
+   "text": "ניסינו",
+   "startMs": 17629,
+   "endMs": 18085
+  },
+  {
+   "text": "להשתלט",
+   "startMs": 18085,
+   "endMs": 18606
+  },
+  {
+   "text": "על",
+   "startMs": 18606,
+   "endMs": 18658
+  },
+  {
+   "text": "הסוכן",
+   "startMs": 18658,
+   "endMs": 19270
+  },
+  {
+   "text": "עם",
+   "startMs": 19270,
+   "endMs": 19400
+  },
+  {
+   "text": "prompt",
+   "startMs": 19400,
+   "endMs": 19791
+  },
+  {
+   "text": "injection",
+   "startMs": 19791,
+   "endMs": 20585
+  },
+  {
+   "text": "מה",
+   "startMs": 21457,
+   "endMs": 21679
+  },
+  {
+   "text": "שעצר",
+   "startMs": 21679,
+   "endMs": 22095
+  },
+  {
+   "text": "את",
+   "startMs": 22095,
+   "endMs": 22173
+  },
+  {
+   "text": "הנזק",
+   "startMs": 22173,
+   "endMs": 22642
+  },
+  {
+   "text": "לא",
+   "startMs": 22642,
+   "endMs": 22785
+  },
+  {
+   "text": "היה",
+   "startMs": 22785,
+   "endMs": 22955
+  },
+  {
+   "text": "ה-prompt",
+   "startMs": 22955,
+   "endMs": 24127
+  },
+  {
+   "text": "אלא",
+   "startMs": 24361,
+   "endMs": 24569
+  },
+  {
+   "text": "הקוד",
+   "startMs": 24569,
+   "endMs": 25194
+  },
+  {
+   "text": "שום",
+   "startMs": 25403,
+   "endMs": 25702
+  },
+  {
+   "text": "דבר",
+   "startMs": 25702,
+   "endMs": 26041
+  },
+  {
+   "text": "לא",
+   "startMs": 26041,
+   "endMs": 26171
+  },
+  {
+   "text": "נשמר",
+   "startMs": 26171,
+   "endMs": 26535
+  },
+  {
+   "text": "בלי",
+   "startMs": 26535,
+   "endMs": 26757
+  },
+  {
+   "text": "אישור",
+   "startMs": 26757,
+   "endMs": 27395
+  },
+  {
+   "text": "ויש",
+   "startMs": 27629,
+   "endMs": 28033
+  },
+  {
+   "text": "תקרה",
+   "startMs": 28033,
+   "endMs": 28423
+  },
+  {
+   "text": "על",
+   "startMs": 28423,
+   "endMs": 28515
+  },
+  {
+   "text": "מספר",
+   "startMs": 28515,
+   "endMs": 28866
+  },
+  {
+   "text": "הסבבים",
+   "startMs": 28866,
+   "endMs": 29608
+  }
+ ],
+ "endMs": 29608
+}

@@ -1,0 +1,63 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "זה הסוכן לשיבוץ משמרות. הדמו החי, הקוד והדוח נמצאים בעמוד הפרויקט.",
+ "words": [
+  {
+   "text": "זה",
+   "startMs": 101,
+   "endMs": 335
+  },
+  {
+   "text": "הסוכן",
+   "startMs": 335,
+   "endMs": 921
+  },
+  {
+   "text": "לשיבוץ",
+   "startMs": 921,
+   "endMs": 1481
+  },
+  {
+   "text": "משמרות",
+   "startMs": 1481,
+   "endMs": 2302
+  },
+  {
+   "text": "הדמו",
+   "startMs": 3177,
+   "endMs": 3594
+  },
+  {
+   "text": "החי",
+   "startMs": 3594,
+   "endMs": 4193
+  },
+  {
+   "text": "הקוד",
+   "startMs": 4388,
+   "endMs": 4831
+  },
+  {
+   "text": "והדוח",
+   "startMs": 4831,
+   "endMs": 5326
+  },
+  {
+   "text": "נמצאים",
+   "startMs": 5326,
+   "endMs": 5885
+  },
+  {
+   "text": "בעמוד",
+   "startMs": 5885,
+   "endMs": 6198
+  },
+  {
+   "text": "הפרויקט",
+   "startMs": 6198,
+   "endMs": 7044
+  }
+ ],
+ "endMs": 7044
+}

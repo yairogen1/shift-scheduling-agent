@@ -1,0 +1,133 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "הוא מסביר בדיוק מה חסר: מלגזן בבוקר יום שישי. הוא עובר על כל המועמדים ואומר למה כל אחד מהם לא מתאים, ומציע מה אפשר לעשות.",
+ "words": [
+  {
+   "text": "הוא",
+   "startMs": 102,
+   "endMs": 206
+  },
+  {
+   "text": "מסביר",
+   "startMs": 206,
+   "endMs": 597
+  },
+  {
+   "text": "בדיוק",
+   "startMs": 597,
+   "endMs": 1066
+  },
+  {
+   "text": "מה",
+   "startMs": 1066,
+   "endMs": 1196
+  },
+  {
+   "text": "חסר",
+   "startMs": 1196,
+   "endMs": 1912
+  },
+  {
+   "text": "מלגזן",
+   "startMs": 2172,
+   "endMs": 2823
+  },
+  {
+   "text": "בבוקר",
+   "startMs": 2823,
+   "endMs": 3318
+  },
+  {
+   "text": "יום",
+   "startMs": 3318,
+   "endMs": 3540
+  },
+  {
+   "text": "שישי",
+   "startMs": 3540,
+   "endMs": 4139
+  },
+  {
+   "text": "הוא",
+   "startMs": 5052,
+   "endMs": 5143
+  },
+  {
+   "text": "עובר",
+   "startMs": 5143,
+   "endMs": 5443
+  },
+  {
+   "text": "על",
+   "startMs": 5443,
+   "endMs": 5534
+  },
+  {
+   "text": "כל",
+   "startMs": 5534,
+   "endMs": 5729
+  },
+  {
+   "text": "המועמדים",
+   "startMs": 5729,
+   "endMs": 6315
+  },
+  {
+   "text": "ואומר",
+   "startMs": 6315,
+   "endMs": 6758
+  },
+  {
+   "text": "למה",
+   "startMs": 6758,
+   "endMs": 7096
+  },
+  {
+   "text": "כל",
+   "startMs": 7096,
+   "endMs": 7292
+  },
+  {
+   "text": "אחד",
+   "startMs": 7292,
+   "endMs": 7578
+  },
+  {
+   "text": "מהם",
+   "startMs": 7578,
+   "endMs": 7812
+  },
+  {
+   "text": "לא",
+   "startMs": 7812,
+   "endMs": 7969
+  },
+  {
+   "text": "מתאים",
+   "startMs": 7969,
+   "endMs": 8633
+  },
+  {
+   "text": "ומציע",
+   "startMs": 8893,
+   "endMs": 9531
+  },
+  {
+   "text": "מה",
+   "startMs": 9531,
+   "endMs": 9727
+  },
+  {
+   "text": "אפשר",
+   "startMs": 9727,
+   "endMs": 10065
+  },
+  {
+   "text": "לעשות",
+   "startMs": 10065,
+   "endMs": 10755
+  }
+ ],
+ "endMs": 10755
+}

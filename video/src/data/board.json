@@ -1,0 +1,546 @@
+{
+ "week_start": "2027-01-03",
+ "employees": 22,
+ "dates": [
+  "2027-01-03",
+  "2027-01-04",
+  "2027-01-05",
+  "2027-01-06",
+  "2027-01-07",
+  "2027-01-08",
+  "2027-01-09"
+ ],
+ "shifts": [
+  "morning",
+  "evening",
+  "night"
+ ],
+ "cells": [
+  [
+   [
+    {
+     "id": "E14",
+     "name": "גיא פרידמן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E19",
+     "name": "נטע קליין",
+     "skill": "forklift"
+    },
+    {
+     "id": "E02",
+     "name": "יוסי כהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E04",
+     "name": "משה פרץ",
+     "skill": "picker"
+    },
+    {
+     "id": "E17",
+     "name": "הילה וקנין",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E21",
+     "name": "יעל שטרן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E08",
+     "name": "עומר שפירא",
+     "skill": "forklift"
+    },
+    {
+     "id": "E06",
+     "name": "אבי מזרחי",
+     "skill": "picker"
+    },
+    {
+     "id": "E09",
+     "name": "מיכל אברהם",
+     "skill": "picker"
+    },
+    {
+     "id": "E15",
+     "name": "ליאת עמר",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E05",
+     "name": "נועה ביטון",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E12",
+     "name": "אלון רוזן",
+     "skill": "forklift"
+    },
+    {
+     "id": "E13",
+     "name": "תמר חדד",
+     "skill": "picker"
+    },
+    {
+     "id": "E20",
+     "name": "דוד אוחיון",
+     "skill": "picker"
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "E21",
+     "name": "יעל שטרן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E08",
+     "name": "עומר שפירא",
+     "skill": "forklift"
+    },
+    {
+     "id": "E10",
+     "name": "איתי דהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E18",
+     "name": "עידן סויסה",
+     "skill": "picker"
+    },
+    {
+     "id": "E22",
+     "name": "בן טל",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E05",
+     "name": "נועה ביטון",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E12",
+     "name": "אלון רוזן",
+     "skill": "forklift"
+    },
+    {
+     "id": "E11",
+     "name": "שירה גולן",
+     "skill": "picker"
+    },
+    {
+     "id": "E15",
+     "name": "ליאת עמר",
+     "skill": "picker"
+    },
+    {
+     "id": "E20",
+     "name": "דוד אוחיון",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E14",
+     "name": "גיא פרידמן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E01",
+     "name": "דנה כהן",
+     "skill": "forklift"
+    },
+    {
+     "id": "E06",
+     "name": "אבי מזרחי",
+     "skill": "picker"
+    },
+    {
+     "id": "E09",
+     "name": "מיכל אברהם",
+     "skill": "picker"
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "E21",
+     "name": "יעל שטרן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E03",
+     "name": "יוסי לוי",
+     "skill": "forklift"
+    },
+    {
+     "id": "E10",
+     "name": "איתי דהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E18",
+     "name": "עידן סויסה",
+     "skill": "picker"
+    },
+    {
+     "id": "E20",
+     "name": "דוד אוחיון",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E09",
+     "name": "מיכל אברהם",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E19",
+     "name": "נטע קליין",
+     "skill": "forklift"
+    },
+    {
+     "id": "E08",
+     "name": "עומר שפירא",
+     "skill": "picker"
+    },
+    {
+     "id": "E13",
+     "name": "תמר חדד",
+     "skill": "picker"
+    },
+    {
+     "id": "E16",
+     "name": "רועי בן דוד",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E14",
+     "name": "גיא פרידמן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E12",
+     "name": "אלון רוזן",
+     "skill": "forklift"
+    },
+    {
+     "id": "E15",
+     "name": "ליאת עמר",
+     "skill": "picker"
+    },
+    {
+     "id": "E22",
+     "name": "בן טל",
+     "skill": "picker"
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "E05",
+     "name": "נועה ביטון",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E19",
+     "name": "נטע קליין",
+     "skill": "forklift"
+    },
+    {
+     "id": "E01",
+     "name": "דנה כהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E06",
+     "name": "אבי מזרחי",
+     "skill": "picker"
+    },
+    {
+     "id": "E11",
+     "name": "שירה גולן",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E04",
+     "name": "משה פרץ",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E16",
+     "name": "רועי בן דוד",
+     "skill": "forklift"
+    },
+    {
+     "id": "E02",
+     "name": "יוסי כהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E18",
+     "name": "עידן סויסה",
+     "skill": "picker"
+    },
+    {
+     "id": "E22",
+     "name": "בן טל",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E21",
+     "name": "יעל שטרן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E03",
+     "name": "יוסי לוי",
+     "skill": "forklift"
+    },
+    {
+     "id": "E10",
+     "name": "איתי דהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E15",
+     "name": "ליאת עמר",
+     "skill": "picker"
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "E05",
+     "name": "נועה ביטון",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E19",
+     "name": "נטע קליין",
+     "skill": "forklift"
+    },
+    {
+     "id": "E16",
+     "name": "רועי בן דוד",
+     "skill": "picker"
+    },
+    {
+     "id": "E18",
+     "name": "עידן סויסה",
+     "skill": "picker"
+    },
+    {
+     "id": "E20",
+     "name": "דוד אוחיון",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E14",
+     "name": "גיא פרידמן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E01",
+     "name": "דנה כהן",
+     "skill": "forklift"
+    },
+    {
+     "id": "E02",
+     "name": "יוסי כהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E10",
+     "name": "איתי דהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E22",
+     "name": "בן טל",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E09",
+     "name": "מיכל אברהם",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E03",
+     "name": "יוסי לוי",
+     "skill": "forklift"
+    },
+    {
+     "id": "E06",
+     "name": "אבי מזרחי",
+     "skill": "picker"
+    },
+    {
+     "id": "E13",
+     "name": "תמר חדד",
+     "skill": "picker"
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "E21",
+     "name": "יעל שטרן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E01",
+     "name": "דנה כהן",
+     "skill": "forklift"
+    },
+    {
+     "id": "E08",
+     "name": "עומר שפירא",
+     "skill": "forklift"
+    },
+    {
+     "id": "E10",
+     "name": "איתי דהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E20",
+     "name": "דוד אוחיון",
+     "skill": "picker"
+    },
+    {
+     "id": "E22",
+     "name": "בן טל",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E14",
+     "name": "גיא פרידמן",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E03",
+     "name": "יוסי לוי",
+     "skill": "forklift"
+    },
+    {
+     "id": "E09",
+     "name": "מיכל אברהם",
+     "skill": "picker"
+    },
+    {
+     "id": "E13",
+     "name": "תמר חדד",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E04",
+     "name": "משה פרץ",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E16",
+     "name": "רועי בן דוד",
+     "skill": "forklift"
+    },
+    {
+     "id": "E02",
+     "name": "יוסי כהן",
+     "skill": "picker"
+    }
+   ]
+  ],
+  [
+   [
+    {
+     "id": "E05",
+     "name": "נועה ביטון",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E12",
+     "name": "אלון רוזן",
+     "skill": "forklift"
+    },
+    {
+     "id": "E06",
+     "name": "אבי מזרחי",
+     "skill": "picker"
+    },
+    {
+     "id": "E10",
+     "name": "איתי דהן",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E04",
+     "name": "משה פרץ",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E03",
+     "name": "יוסי לוי",
+     "skill": "forklift"
+    },
+    {
+     "id": "E01",
+     "name": "דנה כהן",
+     "skill": "picker"
+    },
+    {
+     "id": "E02",
+     "name": "יוסי כהן",
+     "skill": "picker"
+    }
+   ],
+   [
+    {
+     "id": "E18",
+     "name": "עידן סויסה",
+     "skill": "supervisor"
+    },
+    {
+     "id": "E19",
+     "name": "נטע קליין",
+     "skill": "forklift"
+    },
+    {
+     "id": "E08",
+     "name": "עומר שפירא",
+     "skill": "picker"
+    }
+   ]
+  ]
+ ]
+}

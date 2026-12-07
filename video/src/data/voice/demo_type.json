@@ -1,0 +1,83 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "עכשיו באפליקציה האמיתית, מול מודל אמיתי. המנהל כותב: דנה כהן לא יכולה לעבוד ביום חמישי.",
+ "words": [
+  {
+   "text": "עכשיו",
+   "startMs": 101,
+   "endMs": 557
+  },
+  {
+   "text": "באפליקציה",
+   "startMs": 557,
+   "endMs": 1234
+  },
+  {
+   "text": "האמיתית",
+   "startMs": 1234,
+   "endMs": 2041
+  },
+  {
+   "text": "מול",
+   "startMs": 2276,
+   "endMs": 2575
+  },
+  {
+   "text": "מודל",
+   "startMs": 2575,
+   "endMs": 2914
+  },
+  {
+   "text": "אמיתי",
+   "startMs": 2914,
+   "endMs": 3473
+  },
+  {
+   "text": "המנהל",
+   "startMs": 4349,
+   "endMs": 4831
+  },
+  {
+   "text": "כותב",
+   "startMs": 4831,
+   "endMs": 5534
+  },
+  {
+   "text": "דנה",
+   "startMs": 5781,
+   "endMs": 6159
+  },
+  {
+   "text": "כהן",
+   "startMs": 6159,
+   "endMs": 6602
+  },
+  {
+   "text": "לא",
+   "startMs": 6602,
+   "endMs": 6797
+  },
+  {
+   "text": "יכולה",
+   "startMs": 6797,
+   "endMs": 7266
+  },
+  {
+   "text": "לעבוד",
+   "startMs": 7266,
+   "endMs": 7708
+  },
+  {
+   "text": "ביום",
+   "startMs": 7708,
+   "endMs": 8008
+  },
+  {
+   "text": "חמישי",
+   "startMs": 8008,
+   "endMs": 8672
+  }
+ ],
+ "endMs": 8672
+}

@@ -1,0 +1,168 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "כל סידור חייב לעמוד בארבעה כללים: משבצים רק מי שזמין. כל משמרת מקבלת את הכישורים שהיא צריכה, כמו מלגזן. כל עובד במשמרת אחת ביום לכל היותר. ואף פעם לא בוקר אחרי לילה.",
+ "words": [
+  {
+   "text": "כל",
+   "startMs": 101,
+   "endMs": 348
+  },
+  {
+   "text": "סידור",
+   "startMs": 348,
+   "endMs": 804
+  },
+  {
+   "text": "חייב",
+   "startMs": 804,
+   "endMs": 1234
+  },
+  {
+   "text": "לעמוד",
+   "startMs": 1234,
+   "endMs": 1559
+  },
+  {
+   "text": "בארבעה",
+   "startMs": 1559,
+   "endMs": 1976
+  },
+  {
+   "text": "כללים",
+   "startMs": 1976,
+   "endMs": 2601
+  },
+  {
+   "text": "משבצים",
+   "startMs": 2874,
+   "endMs": 3630
+  },
+  {
+   "text": "רק",
+   "startMs": 3630,
+   "endMs": 3955
+  },
+  {
+   "text": "מי",
+   "startMs": 3955,
+   "endMs": 4072
+  },
+  {
+   "text": "שזמין",
+   "startMs": 4072,
+   "endMs": 4802
+  },
+  {
+   "text": "כל",
+   "startMs": 5676,
+   "endMs": 5871
+  },
+  {
+   "text": "משמרת",
+   "startMs": 5871,
+   "endMs": 6431
+  },
+  {
+   "text": "מקבלת",
+   "startMs": 6431,
+   "endMs": 6939
+  },
+  {
+   "text": "את",
+   "startMs": 6939,
+   "endMs": 7017
+  },
+  {
+   "text": "הכישורים",
+   "startMs": 7017,
+   "endMs": 7551
+  },
+  {
+   "text": "שהיא",
+   "startMs": 7551,
+   "endMs": 7746
+  },
+  {
+   "text": "צריכה",
+   "startMs": 7746,
+   "endMs": 8476
+  },
+  {
+   "text": "כמו",
+   "startMs": 8710,
+   "endMs": 8996
+  },
+  {
+   "text": "מלגזן",
+   "startMs": 8996,
+   "endMs": 9882
+  },
+  {
+   "text": "כל",
+   "startMs": 10755,
+   "endMs": 10964
+  },
+  {
+   "text": "עובד",
+   "startMs": 10964,
+   "endMs": 11341
+  },
+  {
+   "text": "במשמרת",
+   "startMs": 11341,
+   "endMs": 11927
+  },
+  {
+   "text": "אחת",
+   "startMs": 11927,
+   "endMs": 12396
+  },
+  {
+   "text": "ביום",
+   "startMs": 12396,
+   "endMs": 12812
+  },
+  {
+   "text": "לכל",
+   "startMs": 12812,
+   "endMs": 13086
+  },
+  {
+   "text": "היותר",
+   "startMs": 13086,
+   "endMs": 13776
+  },
+  {
+   "text": "ואף",
+   "startMs": 14647,
+   "endMs": 15129
+  },
+  {
+   "text": "פעם",
+   "startMs": 15129,
+   "endMs": 15507
+  },
+  {
+   "text": "לא",
+   "startMs": 15507,
+   "endMs": 15663
+  },
+  {
+   "text": "בוקר",
+   "startMs": 15663,
+   "endMs": 16028
+  },
+  {
+   "text": "אחרי",
+   "startMs": 16028,
+   "endMs": 16431
+  },
+  {
+   "text": "לילה",
+   "startMs": 16431,
+   "endMs": 16991
+  }
+ ],
+ "endMs": 16991
+}

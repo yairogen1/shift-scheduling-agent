@@ -1,0 +1,43 @@
+{
+ "voice": "he-IL-AvriNeural",
+ "rate": "-4%",
+ "text": "ורק כשהמנהל לוחץ על אישור, הסידור נשמר.",
+ "words": [
+  {
+   "text": "ורק",
+   "startMs": 101,
+   "endMs": 622
+  },
+  {
+   "text": "כשהמנהל",
+   "startMs": 622,
+   "endMs": 1234
+  },
+  {
+   "text": "לוחץ",
+   "startMs": 1234,
+   "endMs": 1598
+  },
+  {
+   "text": "על",
+   "startMs": 1598,
+   "endMs": 1690
+  },
+  {
+   "text": "אישור",
+   "startMs": 1690,
+   "endMs": 2302
+  },
+  {
+   "text": "הסידור",
+   "startMs": 2523,
+   "endMs": 3018
+  },
+  {
+   "text": "נשמר",
+   "startMs": 3018,
+   "endMs": 3695
+  }
+ ],
+ "endMs": 3695
+}

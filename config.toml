@@ -17,7 +17,13 @@ api_key_env = "GROQ_API_KEY"
 base_url = "https://openrouter.ai/api/v1"
 api_key_env = "OPENROUTER_API_KEY"
 
-# Candidates for the comparison. The first entry is the app default.
+# Candidates for the comparison. The first entry is the app default: Nemotron 3.5 Super,
+# chosen in the report (part 3, scripts/model_selection.py). Checked 2026-12-06.
+[[models]]
+label = "Nemotron 3.5 Super (OpenRouter free)"
+provider = "openrouter"
+model = "nvidia/nemotron-3.5-super-vl:free"
+
 [[models]]
 label = "Llama 3.3 70B (Groq)"
 provider = "groq"
@@ -39,8 +45,3 @@ model = "qwen/qwen3-32b"
 label = "Nemotron 3 Ultra (OpenRouter free)"
 provider = "openrouter"
 model = "nvidia/nemotron-3-ultra-550b-a55b:free"
-
-[[models]]
-label = "Nemotron 3.5 Super (OpenRouter free)"
-provider = "openrouter"
-model = "nvidia/nemotron-3.5-super-vl:free"

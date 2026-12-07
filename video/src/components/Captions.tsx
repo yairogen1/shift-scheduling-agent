@@ -1,6 +1,6 @@
 import React from "react";
 import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { colors, fonts, msToFrame } from "../theme";
+import { captions, fonts, msToFrame } from "../theme";
 
 export type Word = { text: string; startMs: number; endMs: number };
 
@@ -27,7 +27,12 @@ export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
   const current = lines.find(
     (l, i) =>
       frame >= msToFrame(l[0].startMs, fps) - 4 &&
-      frame < msToFrame((lines[i + 1]?.[0].startMs ?? l[l.length - 1].endMs + 900), fps) - 4,
+      frame <
+        msToFrame(
+          lines[i + 1]?.[0].startMs ?? l[l.length - 1].endMs + 900,
+          fps,
+        ) -
+          4,
   );
   if (!current) return null;
   const lineStart = msToFrame(current[0].startMs, fps) - 4;
@@ -53,16 +58,22 @@ export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
           lineHeight: 1.25,
           padding: "14px 34px",
           borderRadius: 14,
-          background: "rgba(22,24,27,0.82)",
-          border: `1px solid ${colors.panelEdge}`,
+          background: captions.panel,
+          border: `1px solid ${captions.border}`,
+          boxShadow: captions.shadow,
           opacity: interpolate(frame, [lineStart, lineStart + 5], [0, 1], {
             extrapolateLeft: "clamp",
             extrapolateRight: "clamp",
           }),
-          translate: `0px ${interpolate(frame, [lineStart, lineStart + 6], [14, 0], {
-            extrapolateLeft: "clamp",
-            extrapolateRight: "clamp",
-          })}px`,
+          translate: `0px ${interpolate(
+            frame,
+            [lineStart, lineStart + 6],
+            [14, 0],
+            {
+              extrapolateLeft: "clamp",
+              extrapolateRight: "clamp",
+            },
+          )}px`,
         }}
       >
         {current.map((w, i) => {
@@ -74,8 +85,20 @@ export const Captions: React.FC<{ words: Word[] }> = ({ words }) => {
               key={i}
               style={{
                 display: "inline-block",
-                marginInlineEnd: 14,
-                color: active ? colors.amber : spoken ? colors.paper : "rgba(243,241,236,0.38)",
+                // padding leaves room for the marker; the margins keep the 14px word gap
+                marginInlineStart: -6,
+                marginInlineEnd: 8,
+                padding: "0 6px",
+                color: active
+                  ? captions.active
+                  : spoken
+                    ? captions.spoken
+                    : captions.upcoming,
+                background:
+                  active && captions.activeBg
+                    ? captions.activeBg
+                    : "transparent",
+                borderRadius: 8,
                 scale: active ? "1.06" : "1",
               }}
             >

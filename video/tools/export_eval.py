@@ -20,7 +20,8 @@ from scripts.build_landing import DEMO_URL, REPO_URL, overlap, short_name  # noq
 from scripts.model_selection import hebrew_question_ids, score_model  # noqa: E402
 
 OUT = ROOT / "video" / "src" / "data" / "eval.json"
-SPOKEN = {"Nemotron 3.5 Super": "נמוטרון סופר", "Nemotron 3 Ultra": "נמוטרון אולטרה"}
+# "[spoken|shown]" pronunciation markup, see narrate.py ("סופר" alone is read as "sofer").
+SPOKEN = {"Nemotron 3.5 Super": "נמוטרון [סוּפֶּר|סופר]", "Nemotron 3 Ultra": "נמוטרון אולטרה"}
 
 
 def pages_url(repo: str) -> str:

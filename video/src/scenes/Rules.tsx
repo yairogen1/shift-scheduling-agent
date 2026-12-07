@@ -172,7 +172,7 @@ export const Rules: React.FC = () => {
           </Chip>
           <Mark ok={false} at={c1 + 26} />
         </RuleCard>
-        <RuleCard n={2} title="כל כישור מכוסה" at={c2} activeUntil={c3}>
+        <RuleCard n={2} title="הכישורים לכל משמרת" at={c2} activeUntil={c3}>
           {(["forklift", "picker", "supervisor"] as const).map((s, i) => (
             <React.Fragment key={s}>
               <Chip skill={s}>{skillColors[s].label}</Chip>

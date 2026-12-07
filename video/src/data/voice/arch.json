@@ -2,6 +2,7 @@
  "voice": "he-IL-AvriNeural",
  "rate": "-4%",
  "text": "מאחורי הקלעים: ממשק Streamlit, ולולאת סוכן ששולחת למודל את ההנחיות, את השיחה ואת הגדרות הכלים. כשהמודל מבקש כלי, הלולאה מריצה אותו ומחזירה לו את התוצאה. היא נעצרת כשהמודל עונה, או אחרי שמונה סבבים. והמודל עצמו? שורה אחת בקובץ ההגדרות. החלפת מודל לא נוגעת בקוד.",
+ "spoken": "מאחורי הקלעים: מִמְשָׁק Streamlit, וּלְלוּלָאַת סוכן ששולחת למודל את ההנחיות, את השיחה ואת הגדרות הכלים. כשהמודל מבקש כלי, הלולאה מריצה אותו ומחזירה לו את התוצאה. היא נעצרת כשהמודל עוֹנֶה, או אחרי שמונה סבבים. והמודל עצמו? שורה אחת בקובץ ההגדרות. החלפת מודל לא נוגעת בקוד.",
  "words": [
   {
    "text": "מאחורי",
@@ -16,213 +17,213 @@
   {
    "text": "ממשק",
    "startMs": 1546,
-   "endMs": 2015
+   "endMs": 2028
   },
   {
    "text": "Streamlit",
-   "startMs": 2015,
-   "endMs": 2822
+   "startMs": 2028,
+   "endMs": 2835
   },
   {
    "text": "ולולאת",
-   "startMs": 3031,
-   "endMs": 3486
+   "startMs": 3044,
+   "endMs": 3591
   },
   {
    "text": "סוכן",
-   "startMs": 3486,
-   "endMs": 3838
+   "startMs": 3591,
+   "endMs": 3968
   },
   {
    "text": "ששולחת",
-   "startMs": 3838,
-   "endMs": 4385
+   "startMs": 3968,
+   "endMs": 4515
   },
   {
    "text": "למודל",
-   "startMs": 4385,
-   "endMs": 4749
+   "startMs": 4515,
+   "endMs": 4880
   },
   {
    "text": "את",
-   "startMs": 4750,
-   "endMs": 4841
+   "startMs": 4880,
+   "endMs": 4971
   },
   {
    "text": "ההנחיות",
-   "startMs": 4841,
-   "endMs": 5661
+   "startMs": 4971,
+   "endMs": 5791
   },
   {
    "text": "את",
-   "startMs": 5882,
-   "endMs": 6052
+   "startMs": 6026,
+   "endMs": 6195
   },
   {
    "text": "השיחה",
-   "startMs": 6052,
-   "endMs": 6533
+   "startMs": 6195,
+   "endMs": 6677
   },
   {
    "text": "ואת",
-   "startMs": 6533,
-   "endMs": 6703
+   "startMs": 6677,
+   "endMs": 6846
   },
   {
    "text": "הגדרות",
-   "startMs": 6703,
-   "endMs": 7080
+   "startMs": 6846,
+   "endMs": 7262
   },
   {
    "text": "הכלים",
-   "startMs": 7080,
-   "endMs": 7705
+   "startMs": 7262,
+   "endMs": 7888
   },
   {
    "text": "כשהמודל",
-   "startMs": 8579,
-   "endMs": 9243
+   "startMs": 8761,
+   "endMs": 9425
   },
   {
    "text": "מבקש",
-   "startMs": 9243,
-   "endMs": 9764
+   "startMs": 9425,
+   "endMs": 9946
   },
   {
    "text": "כלי",
-   "startMs": 9764,
-   "endMs": 10284
+   "startMs": 9946,
+   "endMs": 10467
   },
   {
    "text": "הלולאה",
-   "startMs": 10519,
-   "endMs": 10961
+   "startMs": 10701,
+   "endMs": 11144
   },
   {
    "text": "מריצה",
-   "startMs": 10961,
-   "endMs": 11404
+   "startMs": 11144,
+   "endMs": 11586
   },
   {
    "text": "אותו",
-   "startMs": 11404,
-   "endMs": 11912
+   "startMs": 11586,
+   "endMs": 12094
   },
   {
    "text": "ומחזירה",
-   "startMs": 11912,
-   "endMs": 12537
-  },
-  {
-   "text": "לו",
-   "startMs": 12537,
+   "startMs": 12094,
    "endMs": 12719
   },
   {
-   "text": "את",
+   "text": "לו",
    "startMs": 12719,
-   "endMs": 12797
+   "endMs": 12902
+  },
+  {
+   "text": "את",
+   "startMs": 12902,
+   "endMs": 12980
   },
   {
    "text": "התוצאה",
-   "startMs": 12797,
-   "endMs": 13501
+   "startMs": 12980,
+   "endMs": 13683
   },
   {
    "text": "היא",
-   "startMs": 14374,
-   "endMs": 14530
+   "startMs": 14556,
+   "endMs": 14712
   },
   {
    "text": "נעצרת",
-   "startMs": 14530,
-   "endMs": 15064
+   "startMs": 14712,
+   "endMs": 15246
   },
   {
    "text": "כשהמודל",
-   "startMs": 15064,
-   "endMs": 15598
+   "startMs": 15246,
+   "endMs": 15780
   },
   {
    "text": "עונה",
-   "startMs": 15598,
-   "endMs": 16106
+   "startMs": 15780,
+   "endMs": 16275
   },
   {
    "text": "או",
-   "startMs": 16353,
-   "endMs": 16483
+   "startMs": 16535,
+   "endMs": 16666
   },
   {
    "text": "אחרי",
-   "startMs": 16483,
-   "endMs": 16848
+   "startMs": 16666,
+   "endMs": 17030
   },
   {
    "text": "שמונה",
-   "startMs": 16848,
-   "endMs": 17265
+   "startMs": 17030,
+   "endMs": 17447
   },
   {
    "text": "סבבים",
-   "startMs": 17265,
-   "endMs": 17942
+   "startMs": 17447,
+   "endMs": 18124
   },
   {
    "text": "והמודל",
-   "startMs": 18813,
-   "endMs": 19451
+   "startMs": 18995,
+   "endMs": 19633
   },
   {
    "text": "עצמו",
-   "startMs": 19451,
-   "endMs": 20063
+   "startMs": 19633,
+   "endMs": 20245
   },
   {
    "text": "שורה",
-   "startMs": 20936,
-   "endMs": 21366
+   "startMs": 21119,
+   "endMs": 21548
   },
   {
    "text": "אחת",
-   "startMs": 21366,
-   "endMs": 21796
+   "startMs": 21548,
+   "endMs": 21978
   },
   {
    "text": "בקובץ",
-   "startMs": 21796,
-   "endMs": 22291
+   "startMs": 21978,
+   "endMs": 22473
   },
   {
    "text": "ההגדרות",
-   "startMs": 22291,
-   "endMs": 23150
+   "startMs": 22473,
+   "endMs": 23332
   },
   {
    "text": "החלפת",
-   "startMs": 24023,
-   "endMs": 24674
+   "startMs": 24206,
+   "endMs": 24857
   },
   {
    "text": "מודל",
-   "startMs": 24674,
-   "endMs": 25286
+   "startMs": 24857,
+   "endMs": 25469
   },
   {
    "text": "לא",
-   "startMs": 25286,
-   "endMs": 25521
+   "startMs": 25469,
+   "endMs": 25703
   },
   {
    "text": "נוגעת",
-   "startMs": 25521,
-   "endMs": 25924
+   "startMs": 25703,
+   "endMs": 26107
   },
   {
    "text": "בקוד",
-   "startMs": 25924,
-   "endMs": 26589
+   "startMs": 26107,
+   "endMs": 26771
   }
  ],
- "endMs": 26589
+ "endMs": 26771
 }

@@ -2,6 +2,7 @@
  "voice": "he-IL-AvriNeural",
  "rate": "-4%",
  "text": "כל סידור חייב לעמוד בארבעה כללים: משבצים רק מי שזמין. כל משמרת מקבלת את הכישורים שהיא צריכה, כמו מלגזן. כל עובד במשמרת אחת ביום לכל היותר. ואף פעם לא בוקר אחרי לילה.",
+ "spoken": "כל סידור חייב לעמוד בארבעה כללים: מְשַׁבְּצִים רק מי שֶׁזָּמִין. כל משמרת מקבלת את הכישורים שהיא צריכה, כמו מַלְגְּזָן. כל עובד במשמרת אחת ביום לכל היותר. ואף פעם לא בֹּקֶר אחרי לילה.",
  "words": [
   {
    "text": "כל",
@@ -11,11 +12,11 @@
   {
    "text": "סידור",
    "startMs": 348,
-   "endMs": 804
+   "endMs": 791
   },
   {
    "text": "חייב",
-   "startMs": 804,
+   "startMs": 791,
    "endMs": 1234
   },
   {
@@ -26,21 +27,21 @@
   {
    "text": "בארבעה",
    "startMs": 1559,
-   "endMs": 1976
+   "endMs": 1963
   },
   {
    "text": "כללים",
-   "startMs": 1976,
-   "endMs": 2601
+   "startMs": 1963,
+   "endMs": 2588
   },
   {
    "text": "משבצים",
    "startMs": 2874,
-   "endMs": 3630
+   "endMs": 3656
   },
   {
    "text": "רק",
-   "startMs": 3630,
+   "startMs": 3656,
    "endMs": 3955
   },
   {
@@ -51,118 +52,118 @@
   {
    "text": "שזמין",
    "startMs": 4072,
-   "endMs": 4802
+   "endMs": 4815
   },
   {
    "text": "כל",
-   "startMs": 5676,
-   "endMs": 5871
+   "startMs": 5689,
+   "endMs": 5884
   },
   {
    "text": "משמרת",
-   "startMs": 5871,
+   "startMs": 5884,
    "endMs": 6431
   },
   {
    "text": "מקבלת",
    "startMs": 6431,
-   "endMs": 6939
+   "endMs": 6900
   },
   {
    "text": "את",
-   "startMs": 6939,
-   "endMs": 7017
+   "startMs": 6900,
+   "endMs": 6965
   },
   {
    "text": "הכישורים",
-   "startMs": 7017,
-   "endMs": 7551
+   "startMs": 6965,
+   "endMs": 7473
   },
   {
    "text": "שהיא",
-   "startMs": 7551,
-   "endMs": 7746
+   "startMs": 7473,
+   "endMs": 7655
   },
   {
    "text": "צריכה",
-   "startMs": 7746,
-   "endMs": 8476
+   "startMs": 7655,
+   "endMs": 8345
   },
   {
    "text": "כמו",
-   "startMs": 8710,
-   "endMs": 8996
+   "startMs": 8541,
+   "endMs": 8801
   },
   {
    "text": "מלגזן",
-   "startMs": 8996,
-   "endMs": 9882
+   "startMs": 8801,
+   "endMs": 9608
   },
   {
    "text": "כל",
-   "startMs": 10755,
-   "endMs": 10964
+   "startMs": 9608,
+   "endMs": 9856
   },
   {
    "text": "עובד",
-   "startMs": 10964,
-   "endMs": 11341
+   "startMs": 9856,
+   "endMs": 10142
   },
   {
    "text": "במשמרת",
-   "startMs": 11341,
-   "endMs": 11927
+   "startMs": 10142,
+   "endMs": 10715
   },
   {
    "text": "אחת",
-   "startMs": 11927,
-   "endMs": 12396
+   "startMs": 10715,
+   "endMs": 11106
   },
   {
    "text": "ביום",
-   "startMs": 12396,
-   "endMs": 12812
+   "startMs": 11106,
+   "endMs": 11509
   },
   {
    "text": "לכל",
-   "startMs": 12812,
-   "endMs": 13086
+   "startMs": 11509,
+   "endMs": 11783
   },
   {
    "text": "היותר",
-   "startMs": 13086,
-   "endMs": 13776
+   "startMs": 11783,
+   "endMs": 12447
   },
   {
    "text": "ואף",
-   "startMs": 14647,
-   "endMs": 15129
+   "startMs": 13319,
+   "endMs": 13788
   },
   {
    "text": "פעם",
-   "startMs": 15129,
-   "endMs": 15507
+   "startMs": 13788,
+   "endMs": 14166
   },
   {
    "text": "לא",
-   "startMs": 15507,
-   "endMs": 15663
+   "startMs": 14166,
+   "endMs": 14322
   },
   {
    "text": "בוקר",
-   "startMs": 15663,
-   "endMs": 16028
+   "startMs": 14322,
+   "endMs": 14686
   },
   {
    "text": "אחרי",
-   "startMs": 16028,
-   "endMs": 16431
+   "startMs": 14686,
+   "endMs": 15090
   },
   {
    "text": "לילה",
-   "startMs": 16431,
-   "endMs": 16991
+   "startMs": 15090,
+   "endMs": 15650
   }
  ],
- "endMs": 16991
+ "endMs": 15650
 }

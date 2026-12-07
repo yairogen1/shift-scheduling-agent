@@ -1,0 +1,108 @@
+"""Agent-loop tests with a scripted fake model (no network, no API key)."""
+
+import json
+
+import httpx2 as httpx
+import openai
+import pytest
+from openai.types.chat import ChatCompletion
+
+from agent.config import load_config
+from agent.loop import run_agent
+from agent.prompt import build_system_prompt
+from tools.state import SchedulingState
+
+
+def _completion(content=None, tool_calls=None):
+    msg = {"role": "assistant", "content": content}
+    if tool_calls:
+        msg["tool_calls"] = [
+            {"id": f"call_{i}", "type": "function",
+             "function": {"name": name, "arguments": json.dumps(args, ensure_ascii=False)}}
+            for i, (name, args) in enumerate(tool_calls)
+        ]
+    return ChatCompletion.model_validate({
+        "id": "x", "object": "chat.completion", "created": 0, "model": "fake",
+        "choices": [{"index": 0, "finish_reason": "stop", "message": msg}],
+    })
+
+
+class FakeClient:
+    """Returns the scripted replies in order and records every request."""
+
+    def __init__(self, replies):
+        self.replies = list(replies)
+        self.requests = []
+        self.chat = self
+        self.completions = self
+
+    def create(self, **kwargs):
+        self.requests.append(kwargs)
+        reply = self.replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+
+@pytest.fixture
+def state():
+    return SchedulingState.fresh()
+
+
+def _run(client, state, text="שאלה", history=None):
+    prompt = build_system_prompt("2027-01-03", state.dataset.weeks)
+    return run_agent(client, "fake", state, prompt, history or [], text, max_steps=4)
+
+
+def test_tool_then_answer(state):
+    client = FakeClient([
+        _completion(tool_calls=[("update_availability",
+                                 {"employee": "E01", "date": "2027-01-05", "available": False})]),
+        _completion(tool_calls=[("solve_schedule", {"week_start": "2027-01-03"}),
+                                ("validate_schedule", {"week_start": "2027-01-03"})]),
+        _completion("<think>plan</think>עודכן. הסידור תקין."),
+    ])
+    result, history = _run(client, state, "דנה לא זמינה בשלישי")
+    assert result.ok and result.answer == "עודכן. הסידור תקין."
+    assert [s.name for s in result.steps] == [
+        "update_availability", "solve_schedule", "validate_schedule"]
+    assert result.steps[2].result["valid"] is True
+    assert result.requests == 3
+    # the tool output reached the model as a tool message
+    last = client.requests[-1]["messages"]
+    assert last[-1]["role"] == "tool" and '"valid": true' in last[-1]["content"]
+    # history keeps only text turns
+    assert [m["role"] for m in history] == ["user", "assistant"]
+
+
+def test_tool_error_goes_back_to_model(state):
+    client = FakeClient([
+        _completion(tool_calls=[("update_availability",
+                                 {"employee": "יוסי", "date": "2027-01-05", "available": False})]),
+        _completion("לאיזה יוסי הכוונה?"),
+    ])
+    result, _ = _run(client, state)
+    assert result.steps[0].result["error"] == "ambiguous_name"
+    assert result.answer == "לאיזה יוסי הכוונה?"
+
+
+def test_rate_limit_is_reported_not_raised(state):
+    req = httpx.Request("POST", "https://example.test")
+    err = openai.RateLimitError("slow down", response=httpx.Response(429, request=req), body=None)
+    result, history = _run(FakeClient([err]), state)
+    assert result.error_kind == "rate_limit" and "429" in result.error_message
+    assert history == []
+
+
+def test_max_steps(state):
+    loop = [_completion(tool_calls=[("validate_schedule", {"week_start": "2027-01-03"})])] * 4
+    result, _ = _run(FakeClient(loop), state)
+    assert result.error_kind == "max_steps" and result.requests == 4
+
+
+def test_system_prompt_has_dates_and_rules():
+    cfg = load_config()
+    prompt = build_system_prompt(cfg.today, ["2027-01-03", "2027-01-10"])
+    assert "next week\" starts 2027-01-10" in prompt
+    assert "שלישי=2027-01-05" in prompt
+    assert len(cfg.models) >= 2

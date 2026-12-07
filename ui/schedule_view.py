@@ -4,14 +4,15 @@ they are unit-tested)."""
 from __future__ import annotations
 
 from datetime import date
+from html import escape
 
 import pandas as pd
 
 from tools.data import DAY_NAMES_HE, SHIFT_NAMES_HE, SHIFTS, SKILL_NAMES_HE, SKILLS, week_dates
 from tools.state import SchedulingState
 
-SKILL_COLORS = {"forklift": "#fde2c4", "picker": "#d4ecd8", "supervisor": "#d6e4f5"}
-CHANGED_STYLE = "background-color: #fff3a0; font-weight: 700; border: 2px solid #e0a800"
+SKILL_ICONS = {"forklift": "forklift", "picker": "inventory_2", "supervisor": "badge"}
+SHIFT_ICONS = {"morning": "wb_sunny", "evening": "wb_twilight", "night": "dark_mode"}
 
 
 def day_label(day: str) -> str:
@@ -60,15 +61,62 @@ def schedule_grid(state: SchedulingState, week_start: str) -> tuple[pd.DataFrame
             pd.DataFrame(changed, index=index, columns=columns))
 
 
-def grid_styles(changed: pd.DataFrame) -> pd.DataFrame:
-    """CSS per cell: background by skill, plus a highlight for changed cells."""
-    skill_by_label = {v: k for k, v in SKILL_NAMES_HE.items()}
-    styles = changed.copy().astype(object)
-    for (shift_he, skill_he), row in changed.iterrows():
-        base = f"background-color: {SKILL_COLORS[skill_by_label[skill_he]]}"
-        for col, is_changed in row.items():
-            styles.loc[(shift_he, skill_he), col] = CHANGED_STYLE if is_changed else base
-    return styles
+def schedule_html(state: SchedulingState, week_start: str) -> tuple[str, int]:
+    """The weekly board as an HTML table with CSS classes (styled and animated in app.py).
+
+    Returns (html, number of changed cells). Cells carry `skill-<id>`; changed cells also
+    carry `changed`; each cell gets `--i` (its column) for the staggered entrance.
+    """
+    names, changed = schedule_grid(state, week_start)
+    days = week_dates(week_start)
+    head = "".join(f"<th>{escape(c)}</th>" for c in names.columns)
+    rows = []
+    for si, shift in enumerate(SHIFTS):
+        for ki, skill in enumerate(SKILLS):
+            label = names.index[si * len(SKILLS) + ki]
+            cells = []
+            if ki == 0:
+                cells.append(f'<th class="shift shift-{shift}" rowspan="{len(SKILLS)}">'
+                             f"{escape(label[0])}</th>")
+            cells.append(f'<th class="role skill-{skill}">{escape(label[1])}</th>')
+            for di in range(len(days)):
+                text = names.iat[si * len(SKILLS) + ki, di]
+                people = "".join(
+                    f'<span class="person">{escape(p.rsplit(" (", 1)[0])}'
+                    f'<code>{escape(p.rsplit(" (", 1)[1][:-1])}</code></span>'
+                    for p in text.split("\n") if p != "—") or '<span class="empty">—</span>'
+                cls = f"skill-{skill}" + (" changed" if changed.iat[si * len(SKILLS) + ki, di]
+                                         else "")
+                cells.append(f'<td class="{cls}" style="--i:{di}">{people}</td>')
+            rows.append(f'<tr class="{"group-start" if ki == 0 else ""}">{"".join(cells)}</tr>')
+    table = (f'<table class="board"><colgroup><col class="c-shift"><col class="c-role">'
+             f'{"<col>" * len(days)}</colgroup><thead><tr><th></th><th></th>{head}</tr></thead>'
+             f'<tbody>{"".join(rows)}</tbody></table>')
+    return table, int(changed.to_numpy().sum())
+
+
+STEP_LABELS_HE = {"get_week": "קריאת סידור וזמינות", "update_availability": "עדכון זמינות",
+                  "solve_schedule": "בניית סידור בפותר", "validate_schedule": "בדיקת חוקים"}
+
+
+def step_summary(name: str, arguments: dict | str, result: dict) -> tuple[str, bool]:
+    """One-line Hebrew label for a tool step, and whether it failed."""
+    base = STEP_LABELS_HE.get(name, name)
+    if "error" in result:
+        return f"{base}: שגיאה", True
+    if name == "solve_schedule":
+        if result.get("status") == "infeasible":
+            return f"{base}: אין פתרון חוקי", True
+        ch = result.get("changes_vs_previous", {})
+        n = len(ch.get("added", [])) if isinstance(ch, dict) else 0
+        return f"{base}: {result.get('assignment_count', 0)} שיבוצים, {n} חדשים", False
+    if name == "validate_schedule":
+        n = result.get("violation_count", 0)
+        return (f"{base}: תקין" if n == 0 else f"{base}: {n} הפרות"), n > 0
+    if name == "update_availability" and isinstance(arguments, dict):
+        who = arguments.get("employee", "")
+        return f"{base}: {who} {arguments.get('date', '')}", False
+    return base, False
 
 
 def schedule_csv(state: SchedulingState, week_start: str) -> bytes:

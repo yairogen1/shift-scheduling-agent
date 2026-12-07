@@ -7,7 +7,13 @@ import pandas as pd
 from tools.availability import update_availability
 from tools.solver import solve_schedule
 from tools.state import SchedulingState
-from ui.schedule_view import CHANGED_STYLE, grid_styles, schedule_csv, schedule_grid, violation_text
+from ui.schedule_view import (
+    schedule_csv,
+    schedule_grid,
+    schedule_html,
+    step_summary,
+    violation_text,
+)
 
 WEEK = "2027-01-03"
 
@@ -17,7 +23,8 @@ def test_grid_shape_and_no_changes_before_solve():
     names, changed = schedule_grid(state, WEEK)
     assert names.shape == (9, 7)  # 3 shifts x 3 skills, 7 days
     assert not changed.to_numpy().any()
-    assert grid_styles(changed).shape == (9, 7)
+    html, n_changed = schedule_html(state, WEEK)
+    assert n_changed == 0 and html.count("<td") == 63 and "changed" not in html
 
 
 def test_changes_are_marked_after_solve():
@@ -27,8 +34,8 @@ def test_changes_are_marked_after_solve():
     assert solve_schedule(state, WEEK)["status"] == "ok"
     _, changed = schedule_grid(state, WEEK)
     assert changed.to_numpy().any()
-    styles = grid_styles(changed)
-    assert (styles == CHANGED_STYLE).to_numpy().sum() == changed.to_numpy().sum()
+    html, n_changed = schedule_html(state, WEEK)
+    assert n_changed == changed.to_numpy().sum() == html.count(" changed\"")
 
 
 def test_csv_has_every_assignment_and_hebrew():
@@ -54,3 +61,17 @@ def test_first_build_of_a_week_marks_nothing():
     assert solve_schedule(state, week2)["status"] == "ok"
     _, changed = schedule_grid(state, week2)
     assert not changed.to_numpy().any()
+
+
+def test_board_escapes_html_in_names():
+    state = SchedulingState.fresh()
+    state.dataset.employees.loc[0, "name"] = "<b>x</b>"
+    html, _ = schedule_html(state, WEEK)
+    assert "<b>x</b>" not in html and "&lt;b&gt;x&lt;/b&gt;" in html
+
+
+def test_step_summary_flags_failures():
+    ok = step_summary("validate_schedule", {}, {"violation_count": 0})
+    assert ok == ("בדיקת חוקים: תקין", False)
+    assert step_summary("solve_schedule", {}, {"status": "infeasible"})[1] is True
+    assert step_summary("get_week", {}, {"error": "bad"})[1] is True

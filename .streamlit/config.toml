@@ -1,0 +1,48 @@
+# "Dispatch board" theme: warehouse floor paper, charcoal control panel, safety-orange accent.
+# Locked light appearance: the schedule board's skill colors are tuned for light surfaces.
+
+[theme]
+base = "light"
+font = "'Rubik':https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
+headingFont = "'Secular One':https://fonts.googleapis.com/css2?family=Secular+One&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+baseFontSize = 15
+headingFontSizes = ["40px", "24px", "18px", "15px", "14px", "12px"]
+headingFontWeights = [400, 400, 400, 600, 600, 600]
+metricValueFontSize = "2rem"
+metricValueFontWeight = 600
+baseRadius = "small"
+buttonRadius = "small"
+showSidebarBorder = false
+linkUnderline = false
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+
+primaryColor = "#B45309"
+backgroundColor = "#F3F1EC"
+secondaryBackgroundColor = "#E7E3D9"
+codeBackgroundColor = "#E7E3D9"
+textColor = "#16181B"
+linkColor = "#9A4508"
+borderColor = "#D3CCBE"
+codeTextColor = "#3B3F45"
+orangeColor = "#B45309"
+yellowColor = "#A16207"
+greenColor = "#2F6B3A"
+redColor = "#B42318"
+blueColor = "#2B5A8A"
+grayColor = "#6B6F76"
+dataframeBorderColor = "#D3CCBE"
+dataframeHeaderBackgroundColor = "#16181B"
+dataframeHeaderTextColor = "#F3F1EC"
+
+[theme.sidebar]
+backgroundColor = "#17191C"
+secondaryBackgroundColor = "#24272B"
+codeBackgroundColor = "#24272B"
+codeTextColor = "#E9E5DC"
+textColor = "#E9E5DC"
+borderColor = "#363A40"
+primaryColor = "#B45309"
+linkColor = "#F2B544"
+paddingTop = "1.25rem"

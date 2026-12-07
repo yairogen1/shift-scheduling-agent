@@ -106,3 +106,15 @@ def test_system_prompt_has_dates_and_rules():
     assert "next week\" starts 2027-01-10" in prompt
     assert "שלישי=2027-01-05" in prompt
     assert len(cfg.models) >= 2
+
+
+def test_on_step_reports_each_tool_call_as_it_runs(state):
+    client = FakeClient([
+        _completion(tool_calls=[("get_week", {"week_start": "2027-01-03"})]),
+        _completion("תשובה"),
+    ])
+    seen = []
+    prompt = build_system_prompt("2027-01-03", state.dataset.weeks)
+    result, _ = run_agent(client, "fake", state, prompt, [], "שאלה", max_steps=4,
+                          on_step=seen.append)
+    assert result.ok and [s.name for s in seen] == ["get_week"]

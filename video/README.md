@@ -5,6 +5,7 @@ when the app or the evaluation numbers change.
 
 - **Animation and editing:** [Remotion](https://www.remotion.dev) (free license: team of 3).
 - **Narration:** `edge-tts`, voice `he-IL-AvriNeural`, with word timings for burned-in captions.
+- **Music:** "Business Technology No Copyright" by MiroMaxMusic, [Pixabay Content License](https://pixabay.com/service/license-summary/), not registered with YouTube Content ID. Not committed (the license forbids redistributing the file on its own): download it from https://pixabay.com/music/corporate-business-technology-no-copyright-636611/ to `public/music/business-technology.mp3`. It is ducked under the narration and restarts at the architecture chapter.
 - **Data on screen:** read from the repo (`data/`, `eval/results/`), never typed by hand.
 
 ## Rebuild
@@ -20,7 +21,7 @@ video/.venv-video/bin/python video/tools/narrate.py        # narration.json -> p
 
 cd video && npm ci
 npx remotion studio                                     # preview
-npx remotion render Main out/video.mp4                  # the full video (one scene: use its id)
+bash tools/render.sh out/video.mp4                      # full video + audio mastered to -16 LUFS
 ```
 
 `out/` (rendered MP4s) and `public/capture/` (recordings) are not committed.

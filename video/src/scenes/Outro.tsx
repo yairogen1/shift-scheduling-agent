@@ -82,7 +82,7 @@ export const Outro: React.FC = () => {
           opacity: interpolate(frame, [30, 50], [0, 1], clamp),
         }}
       >
-        Narration: Microsoft Edge neural TTS (he-IL-AvriNeural) · Video: Remotion · Built with Claude Code
+        Narration: Microsoft Edge neural TTS (he-IL-AvriNeural) · Music: "Business Technology" by MiroMaxMusic (Pixabay) · Video: Remotion · Built with Claude Code
       </div>
       <Captions words={voice.words} />
       <Audio src={staticFile("voice/outro.mp3")} />

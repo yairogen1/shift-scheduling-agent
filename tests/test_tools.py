@@ -133,3 +133,27 @@ def test_first_name_typo_is_resolved(state):
 def test_no_suggestion_for_unrelated_text(state):
     result = update_availability(state, "ברצלונה", "2027-01-06", False)
     assert result == {"error": "no employee matches 'ברצלונה'"}
+
+
+def _night_spread(state, week):
+    from collections import Counter
+
+    from tools.data import week_dates
+    capable = [e for e in state.dataset.employees["employee_id"]
+               if any(state.is_available(e, d, "night") for d in week_dates(week))]
+    n = Counter(a["employee_id"] for a in state.current[week] if a["shift"] == "night")
+    vals = [n.get(e, 0) for e in capable]
+    return max(vals) - min(vals)
+
+
+def test_fairness_spreads_night_shifts():
+    """From scratch, the fairness term keeps night shifts within 1 of each other."""
+    week = "2027-01-10"
+    fair, unfair = SchedulingState.fresh(), SchedulingState.fresh()
+    fair.current[week], unfair.current[week] = [], []
+    r_fair = solve_schedule(fair, week)
+    r_unfair = solve_schedule(unfair, week, fairness_weight=0)
+    assert r_fair["status"] == r_unfair["status"] == "ok"
+    assert check_schedule(fair, week, fair.current[week]) == []
+    assert r_fair["night_shift_spread"] == _night_spread(fair, week) <= 1
+    assert _night_spread(unfair, week) >= _night_spread(fair, week)

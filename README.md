@@ -14,10 +14,10 @@ Course final project, "LLM & Computer Agents" (Project idea #5 in the course gui
 
 | Tool | Input | Output |
 |---|---|---|
-| `get_availability` | `week_start`, `employee?` | availability per employee / day / shift |
+| `get_week` | `week_start`, `employee?`, `date?`, `shift?` | current schedule and availability per day / shift |
 | `update_availability` | `employee`, `date`, `shift`, `available` | confirmation (or an error if the name is ambiguous) |
-| `solve_schedule` | `week_start` | a schedule that meets all constraints, or `infeasible` with the uncovered requirements |
-| `validate_schedule` | `schedule` | list of violations (empty when the schedule is valid) |
+| `solve_schedule` | `week_start`, `pins?` | a schedule that meets all constraints, or `infeasible` with the uncovered requirements |
+| `validate_schedule` | `week_start` (checks the current schedule) | list of violations (empty when the schedule is valid) |
 
 All computation happens inside the tools (deterministic Python returning JSON).
 The model only decides which tool to call, with which arguments, and how to explain the result.

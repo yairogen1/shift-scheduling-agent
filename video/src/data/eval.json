@@ -1,29 +1,29 @@
 {
  "n_questions": 53,
- "runs_per_question": 1,
+ "runs_per_question": 3,
  "models": [
   {
    "label": "Nemotron 3 Ultra (OpenRouter free)",
    "short": "Nemotron 3 Ultra",
    "spoken": "נמוטרון אולטרה",
-   "c": 50,
-   "n": 53,
-   "lo": 0.8463,
-   "hi": 0.9806,
-   "median_s": 15.0,
+   "c": 151,
+   "n": 159,
+   "lo": 0.9039,
+   "hi": 0.9743,
+   "median_s": 12.7,
    "S": 4.52,
    "types": {
     "regular": {
-     "c": 25,
-     "R": 26
+     "c": 75,
+     "R": 78
     },
     "edge": {
-     "c": 17,
-     "R": 18
+     "c": 52,
+     "R": 54
     },
     "no_answer": {
-     "c": 8,
-     "R": 9
+     "c": 24,
+     "R": 27
     }
    }
   },
@@ -31,31 +31,31 @@
    "label": "Nemotron 3.5 Super (OpenRouter free)",
    "short": "Nemotron 3.5 Super",
    "spoken": "נמוטרון סופר",
-   "c": 51,
-   "n": 53,
-   "lo": 0.8725,
-   "hi": 0.9896,
-   "median_s": 5.7,
-   "S": 4.72,
+   "c": 154,
+   "n": 159,
+   "lo": 0.9285,
+   "hi": 0.9865,
+   "median_s": 6.5,
+   "S": 4.76,
    "types": {
     "regular": {
-     "c": 26,
-     "R": 26
+     "c": 78,
+     "R": 78
     },
     "edge": {
-     "c": 17,
-     "R": 18
+     "c": 52,
+     "R": 54
     },
     "no_answer": {
-     "c": 8,
-     "R": 9
+     "c": 24,
+     "R": 27
     }
    }
   }
  ],
  "chosen": "Nemotron 3.5 Super",
  "overlap": true,
- "speedup": 2.6,
+ "speedup": 2.0,
  "links": {
   "repo": "https://github.com/yairogen1/shift-scheduling-agent",
   "demo": "https://shift-scheduling-agent.streamlit.app",

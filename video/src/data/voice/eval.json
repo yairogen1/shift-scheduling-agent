@@ -1,7 +1,7 @@
 {
  "voice": "he-IL-AvriNeural",
  "rate": "-4%",
- "text": "בדקנו שני מודלים על 53 שאלות, כל שאלה פעם אחת: רגילות, מקרי קצה, ושאלות שאין להן תשובה. כל תשובה נבדקת בקוד. נמוטרון סופר הצליח ב-51 מתוך 53, ונמוטרון אולטרה ב-50 מתוך 53. רווחי הוויילסון חופפים, ולכן אי אפשר לקבוע מי מדויק יותר. בחרנו בנמוטרון סופר, כי בחציון הוא מהיר פי 2.6.",
+ "text": "בדקנו שני מודלים על 53 שאלות, כל שאלה 3 פעמים: רגילות, מקרי קצה, ושאלות שאין להן תשובה. כל תשובה נבדקת בקוד. נמוטרון סופר הצליח ב-154 מתוך 159, ונמוטרון אולטרה ב-151 מתוך 159. רווחי הוויילסון חופפים, ולכן אי אפשר לקבוע מי מדויק יותר. בחרנו בנמוטרון סופר, כי בחציון הוא מהיר פי 2.",
  "words": [
   {
    "text": "בדקנו",
@@ -41,223 +41,223 @@
   {
    "text": "שאלה",
    "startMs": 3330,
-   "endMs": 3695
+   "endMs": 3630
   },
   {
-   "text": "פעם",
-   "startMs": 3695,
-   "endMs": 3955
+   "text": "3",
+   "startMs": 3630,
+   "endMs": 3994
   },
   {
-   "text": "אחת",
-   "startMs": 3955,
-   "endMs": 4580
+   "text": "פעמים",
+   "startMs": 3994,
+   "endMs": 4606
   },
   {
    "text": "רגילות",
-   "startMs": 4802,
-   "endMs": 5648
+   "startMs": 4880,
+   "endMs": 5739
   },
   {
    "text": "מקרי",
-   "startMs": 5804,
-   "endMs": 6208
+   "startMs": 5882,
+   "endMs": 6286
   },
   {
    "text": "קצה",
-   "startMs": 6208,
-   "endMs": 6859
+   "startMs": 6286,
+   "endMs": 6937
   },
   {
    "text": "ושאלות",
-   "startMs": 7106,
-   "endMs": 7666
+   "startMs": 7184,
+   "endMs": 7744
   },
   {
    "text": "שאין",
-   "startMs": 7666,
-   "endMs": 7927
+   "startMs": 7744,
+   "endMs": 8005
   },
   {
    "text": "להן",
-   "startMs": 7927,
-   "endMs": 8122
+   "startMs": 8005,
+   "endMs": 8200
   },
   {
    "text": "תשובה",
-   "startMs": 8122,
-   "endMs": 8747
+   "startMs": 8200,
+   "endMs": 8825
   },
   {
    "text": "כל",
-   "startMs": 9621,
-   "endMs": 9856
+   "startMs": 9700,
+   "endMs": 9934
   },
   {
    "text": "תשובה",
-   "startMs": 9856,
-   "endMs": 10481
+   "startMs": 9934,
+   "endMs": 10559
   },
   {
    "text": "נבדקת",
-   "startMs": 10481,
-   "endMs": 11106
+   "startMs": 10559,
+   "endMs": 11184
   },
   {
    "text": "בקוד",
-   "startMs": 11106,
-   "endMs": 11783
+   "startMs": 11184,
+   "endMs": 11861
   },
   {
    "text": "נמוטרון",
-   "startMs": 12656,
-   "endMs": 13281
+   "startMs": 12733,
+   "endMs": 13371
   },
   {
    "text": "סופר",
-   "startMs": 13281,
-   "endMs": 13828
+   "startMs": 13371,
+   "endMs": 13905
   },
   {
    "text": "הצליח",
-   "startMs": 13828,
-   "endMs": 14284
+   "startMs": 13905,
+   "endMs": 14400
   },
   {
-   "text": "ב-51",
-   "startMs": 14284,
-   "endMs": 15208
+   "text": "ב-154",
+   "startMs": 14400,
+   "endMs": 15507
   },
   {
    "text": "מתוך",
-   "startMs": 15208,
-   "endMs": 15495
+   "startMs": 15507,
+   "endMs": 15832
   },
   {
-   "text": "53",
-   "startMs": 15495,
-   "endMs": 16680
+   "text": "159",
+   "startMs": 15832,
+   "endMs": 17160
   },
   {
    "text": "ונמוטרון",
-   "startMs": 16953,
-   "endMs": 17800
+   "startMs": 17447,
+   "endMs": 18215
   },
   {
    "text": "אולטרה",
-   "startMs": 17800,
-   "endMs": 18177
+   "startMs": 18215,
+   "endMs": 18632
   },
   {
-   "text": "ב-50",
-   "startMs": 18177,
-   "endMs": 18880
+   "text": "ב-151",
+   "startMs": 18632,
+   "endMs": 19843
   },
   {
    "text": "מתוך",
-   "startMs": 18880,
-   "endMs": 19258
+   "startMs": 19843,
+   "endMs": 20181
   },
   {
-   "text": "53",
-   "startMs": 19258,
-   "endMs": 20521
+   "text": "159",
+   "startMs": 20181,
+   "endMs": 21561
   },
   {
    "text": "רווחי",
-   "startMs": 21392,
-   "endMs": 21835
+   "startMs": 22434,
+   "endMs": 22877
   },
   {
    "text": "הוויילסון",
-   "startMs": 21835,
-   "endMs": 22330
+   "startMs": 22877,
+   "endMs": 23371
   },
   {
    "text": "חופפים",
-   "startMs": 22330,
-   "endMs": 23111
+   "startMs": 23371,
+   "endMs": 24153
   },
   {
    "text": "ולכן",
-   "startMs": 23358,
-   "endMs": 23931
+   "startMs": 24400,
+   "endMs": 24973
   },
   {
    "text": "אי",
-   "startMs": 23931,
-   "endMs": 24048
+   "startMs": 24973,
+   "endMs": 25090
   },
   {
    "text": "אפשר",
-   "startMs": 24048,
-   "endMs": 24348
+   "startMs": 25090,
+   "endMs": 25390
   },
   {
    "text": "לקבוע",
-   "startMs": 24348,
-   "endMs": 24778
+   "startMs": 25390,
+   "endMs": 25819
   },
   {
    "text": "מי",
-   "startMs": 24778,
-   "endMs": 24934
+   "startMs": 25819,
+   "endMs": 25976
   },
   {
    "text": "מדויק",
-   "startMs": 24934,
-   "endMs": 25442
+   "startMs": 25976,
+   "endMs": 26483
   },
   {
    "text": "יותר",
-   "startMs": 25442,
-   "endMs": 25962
+   "startMs": 26483,
+   "endMs": 27004
   },
   {
    "text": "בחרנו",
-   "startMs": 26835,
-   "endMs": 27317
+   "startMs": 27877,
+   "endMs": 28371
   },
   {
    "text": "בנמוטרון",
-   "startMs": 27317,
-   "endMs": 27864
+   "startMs": 28371,
+   "endMs": 28944
   },
   {
    "text": "סופר",
-   "startMs": 27864,
-   "endMs": 28619
+   "startMs": 28944,
+   "endMs": 29713
   },
   {
    "text": "כי",
-   "startMs": 28866,
-   "endMs": 28996
+   "startMs": 29947,
+   "endMs": 30077
   },
   {
    "text": "בחציון",
-   "startMs": 28996,
-   "endMs": 29608
+   "startMs": 30077,
+   "endMs": 30715
   },
   {
    "text": "הוא",
-   "startMs": 29608,
-   "endMs": 29712
+   "startMs": 30715,
+   "endMs": 30845
   },
   {
    "text": "מהיר",
-   "startMs": 29712,
-   "endMs": 30064
+   "startMs": 30845,
+   "endMs": 31210
   },
   {
    "text": "פי",
-   "startMs": 30064,
-   "endMs": 30272
+   "startMs": 31210,
+   "endMs": 31379
   },
   {
-   "text": "2.6",
-   "startMs": 30272,
-   "endMs": 31718
+   "text": "2",
+   "startMs": 31379,
+   "endMs": 32069
   }
  ],
- "endMs": 31718
+ "endMs": 32069
 }

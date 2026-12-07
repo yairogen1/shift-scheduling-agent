@@ -54,7 +54,7 @@ def eval_text(variants: dict) -> str:
         "runs_text": "כל שאלה פעם אחת" if runs == 1 else f"כל שאלה {runs} פעמים",
         "chosen": chosen["spoken"], "chosen_c": chosen["c"], "chosen_n": chosen["n"],
         "other": other["spoken"], "other_c": other["c"], "other_n": other["n"],
-        "speedup": ev["speedup"],
+        "speedup": f"{ev['speedup']:g}",  # 2.0 -> "2"
     }
     return variants["overlap" if ev["overlap"] else "clear"].format(**ctx)
 

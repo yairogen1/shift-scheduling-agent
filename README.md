@@ -8,7 +8,25 @@ requirement cannot be covered and suggests an option.
 
 Course final project, "LLM & Computer Agents" (Project idea #5 in the course guidelines).
 
-> **Status:** work in progress.
+**Team:** Harel Tzafrir, Yair Ogen, Maoz Goldberg.
+
+| | |
+|---|---|
+| Landing page | https://yairogen1.github.io/shift-scheduling-agent/ |
+| Live demo (Streamlit) | https://shift-scheduling-agent.streamlit.app |
+| Demo video | https://youtu.be/tmJHUp013ew |
+| Report | `docs/report.md` |
+
+The live demo sleeps after a few days without visitors; the first load can take up to a minute.
+
+## Results in one paragraph
+
+The same agent, prompt and tools were run on 53 pre-written questions in 9 categories, three
+times each (R = 3, 159 runs per model), and every run was graded in code (`eval/grading.py`).
+Nemotron 3.5 Super: 154/159, Wilson 95% [0.93, 0.99]. Nemotron 3 Ultra: 151/159, [0.90, 0.97].
+The intervals overlap, so accuracy alone does not separate them; Super was chosen on the
+weighted score (faster, same Hebrew and cost). Details: `eval/results/summary.md` and
+`eval/results/model_selection.md`.
 
 ## How it works
 
@@ -44,7 +62,23 @@ python data/generate.py     # regenerates the synthetic data (fixed seed)
 pytest                      # runs the tests (no API key needed: the model is faked)
 python scripts/smoke_tool_calling.py   # first tool-calling check per model in config.toml
 python -m agent.cli         # chat with the agent in the terminal
+streamlit run app.py        # the web app (same agent, schedule board, "confirm schedule")
 ```
+
+### Reproducing the numbers
+
+```bash
+python -m eval.run_eval --model "Nemotron 3.5 Super (OpenRouter free)"   # resumes where it stopped
+python -m eval.run_eval --model "Nemotron 3 Ultra (OpenRouter free)"
+python -m eval.report                    # eval/results/summary.md + accuracy.svg
+python -m scripts.model_selection        # eval/results/model_selection.md
+python -m scripts.fairness_experiment    # eval/results/fairness.md (no API calls)
+python -m scripts.build_landing          # rebuilds docs/index.html from the results
+bash scripts/check_no_keys.sh            # scans the whole git history for API keys
+```
+
+A full evaluation run is about 450 requests per model. The OpenRouter free tier allows 50
+requests a day (1000 after a one-time $10 credit purchase), and failed requests count too.
 
 ### Choosing the model
 Providers and models are listed in `config.toml`. Switching model is a config change, not a
@@ -55,18 +89,24 @@ code change. The agent talks to any OpenAI-compatible chat-completions endpoint.
 | Name | Used for |
 |---|---|
 | `OPENROUTER_API_KEY` | models served by OpenRouter (free tier) |
-| `GROQ_API_KEY` | models served by Groq (free tier) |
+| `GROQ_API_KEY` | models served by Groq (free tier); listed in `config.toml`, not used in the evaluation |
 
 Values go in `.env` locally and in the hosting platform's Secrets for the live demo. They are never committed.
 
 ## Repository layout
 
 ```
-data/          generate.py (seeded synthetic data) and the generated CSVs
-tools/         the agent's four tools
+app.py         Streamlit app: chat, live agent steps, schedule board, confirm / CSV download
+ui/            schedule board rendering (schedule_view.py)
 agent/         system prompt, agent loop (tool calling), config loading, terminal CLI
-scripts/       smoke_tool_calling.py
-tests/         pytest tests for the tools
+tools/         the agent's four tools, conversation state, data loading
+data/          generate.py (seeded synthetic data) and the generated CSVs
+eval/          questions.jsonl (53 questions), grading.py, run_eval.py, report.py, results/
+scripts/       model selection, fairness experiment, landing page build, key scan, smoke test
+docs/          landing page (GitHub Pages), report.md, architecture.svg
+video/         Remotion project that renders the demo video
+tests/         pytest tests (tools, agent loop, grading, eval runner, UI, landing page)
+config.toml    providers and models (switching model = editing this file)
 CLAUDE.md      instructions for the AI coding assistant used to build this project
 ```
 

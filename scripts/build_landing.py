@@ -30,7 +30,7 @@ TEMPLATE = Path(__file__).resolve().parent / "landing_template.html"
 REPO_URL = "https://github.com/yairogen1/shift-scheduling-agent"
 DEMO_URL = "https://shift-scheduling-agent.streamlit.app"
 VIDEO_ID = "tmJHUp013ew"  # unlisted demo video, https://youtu.be/tmJHUp013ew
-REPORT_URL = ""  # e.g. "report.pdf" once docs/report.pdf exists
+REPORT_URL = "report.pdf"  # docs/report.pdf, exported from docs/report.md
 
 TYPE_NAMES = {"regular": "רגילות", "edge": "מקרי קצה", "no_answer": "בלי תשובה"}
 

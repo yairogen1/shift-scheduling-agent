@@ -15,7 +15,7 @@ Course final project, "LLM & Computer Agents" (Project idea #5 in the course gui
 | Landing page | https://yairogen1.github.io/shift-scheduling-agent/ |
 | Live demo (Streamlit) | https://shift-scheduling-agent.streamlit.app |
 | Demo video | https://youtu.be/tmJHUp013ew |
-| Report | `docs/report.md` |
+| Report | [`docs/report.pdf`](docs/report.pdf) (source: `docs/report.md`) |
 
 The live demo sleeps after a few days without visitors; the first load can take up to a minute.
 

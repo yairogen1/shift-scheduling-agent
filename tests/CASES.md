@@ -1,0 +1,75 @@
+# Test case table (written from the spec, not from the code)
+
+Source of every expected result: `README.md` ("Scheduling rules"), the hard rules in `CLAUDE.md`
+("tools return `{"error": ...}` and never raise") and the tool schemas in `tools/registry.py`.
+Method from session 8: at least one case per category for every tool; the expected value is
+decided by a person from the spec (the oracle), and only then turned into pytest code.
+Tests: `tests/test_rules.py` (rules and categories) and `tests/test_tools.py` (scenarios).
+
+Categories: **N** normal · **B** boundary · **E** empty or missing · **I** invalid · **R** business rule.
+
+## `check_schedule` / `validate_schedule` (the single source of truth for "valid")
+
+| # | Cat | Input | Expected (from the spec) |
+|---|---|---|---|
+| V1 | N | the baseline schedule of week 2027-01-03 | valid, 0 violations |
+| V2 | R1 | slot 2027-01-03 morning needs 3 pickers; schedule has exactly 3 | no `coverage` violation for that slot |
+| V3 | B/R1 | the same slot with 2 pickers | `coverage` violation, "needs 3, has 2" |
+| V4 | R1 | E02 (picker only) assigned as forklift | `skill` violation |
+| V5 | B/R2 | E01 (max 5) in 5 shifts on 5 different days | no `max_shifts_per_week` violation |
+| V6 | B/R2 | E01 in 6 shifts | `max_shifts_per_week` violation, "6 shifts, max 5" |
+| V7 | R2 | E01 in two shifts on the same day | `one_shift_per_day` violation |
+| V8 | B/R3 | E01 night on 01-04, evening on 01-05 | no `rest_after_night` violation |
+| V9 | R3 | E01 night on 01-04, morning on 01-05 | `rest_after_night` on 01-05 |
+| V10 | B/R3 | E01 night on Saturday 01-09, morning on Sunday 01-10 (next week) | `rest_after_night` on 01-10. **Known bug, xfail**: the check stops at the end of the week |
+| V11 | R4 | E01 marked unavailable, then scheduled | `availability` violation |
+| V12 | I | employee `E99` | `unknown_employee` violation |
+| V13 | I | date outside the week | `bad_slot` violation |
+| V14 | E | explicit empty schedule `[]` | `{"error": ...}` "no schedule ... yet" |
+| V15 | E | assignment without `date` | `{"error": ...}` "malformed assignment" |
+| V16 | I | unknown week | `{"error": ...}` "no data for week" |
+| V17 | R | baseline without Sunday, through `validate_schedule` | `valid: false`, only `coverage` violations. Added after mutant m12 survived |
+
+## `update_availability`
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| U1 | N | E01, 2027-01-05, unavailable, all day | `updated`, three shifts, E01 not available in any of them |
+| U2 | N | E01, one shift only | only that shift changes |
+| U3 | R | "יוסי" (two employees) | `ambiguous_name` with E02 and E03, nothing changes |
+| U4 | I | shift "noon" | error "unknown shift" |
+| U5 | B | the day after the last planned week (2027-01-17) | error "outside the planning horizon" |
+| U6 | E | `employee=None` | `{"error": ...}`, no exception. **Was a bug: AttributeError** |
+| U7 | E | `employee=""` | `{"error": ...}` |
+| U8 | E | `date=None` | `{"error": ...}`, no exception. **Was a bug: TypeError** |
+| U9 | E | `available=None` | `{"error": ...}` and nothing changes. **Was a bug: silently marked unavailable** |
+
+## `get_week`
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| G1 | N | week 2027-01-03, employee E01 | E01's slots only |
+| G2 | I | shift "noon" | error "unknown shift" |
+| G3 | I | date outside the week | error "is not in the week" |
+| G4 | E | `week_start=None` | error "no data for week" |
+
+## `solve_schedule`
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| S1 | N | both weeks from the baseline | `ok`, passes `check_schedule` |
+| S2 | E | `pins=[]` | the same result as no pins |
+| S3 | R | Dana (the Friday forklift driver) unavailable on Friday | `infeasible`, the uncovered slot is Friday forklift, the current schedule is kept |
+| S4 | R3 | pin E01 night 01-04 + morning 01-05 | `infeasible`, `pin_conflicts` |
+| S5 | I | pin with employee E99 | error "unknown employee_id in pins" |
+| S6 | I | pin to a slot where the employee is unavailable | `infeasible`, reason "not available" |
+| S7 | I | unknown week | error "no data for week" |
+
+## `call_tool` (registry)
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| T1 | N | 4 schemas | exactly 4 tools |
+| T2 | I | unknown tool name | error "unknown tool" |
+| T3 | I | arguments that are not JSON | error "not valid JSON" |
+| T4 | E | a required argument is missing | error "bad arguments" |

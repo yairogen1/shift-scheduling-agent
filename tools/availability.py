@@ -71,6 +71,16 @@ def get_week(state: SchedulingState, week_start: str, employee: str | None = Non
 def update_availability(state: SchedulingState, employee: str, date: str, available: bool,
                         shift: str = "all") -> dict:
     """Mark an employee (un)available for one shift or a whole day. Session-only until confirmed."""
+    if not isinstance(employee, str) or not employee.strip():
+        return {"error": "employee is missing: give an employee id (E01) or a name"}
+    if not isinstance(date, str):
+        return {"error": "date is missing: give an ISO date, e.g. 2027-01-05"}
+    if not isinstance(available, bool):
+        return {"error": "available must be true or false"}
+    try:
+        week_start_of(date)
+    except ValueError:
+        return {"error": f"date '{date}' is not an ISO date, e.g. 2027-01-05"}
     e = _resolve(state, employee)
     if "error" in e:
         return e

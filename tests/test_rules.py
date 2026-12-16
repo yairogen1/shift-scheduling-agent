@@ -94,16 +94,34 @@ def test_v9_night_then_morning_breaks_rest(state):
     assert len(v) == 1 and v[0]["date"] == DAYS[2] and v[0]["employee_id"] == "E01"
 
 
-@pytest.mark.xfail(strict=True, reason="known bug: rest rule is not checked across the week "
-                                       "boundary (Saturday night -> next Sunday morning)")
+def put_in_current(state, week, *assignments):
+    """Arrange: place assignments into the published schedule of a (neighbouring) week."""
+    for a in make_available(state, *assignments):
+        state.current[week] = [c for c in state.current.get(week, [])
+                               if not (c["employee_id"] == a["employee_id"]
+                                       and c["date"] == a["date"])] + [a]
+
+
 def test_v10_rest_rule_across_weeks(state):
-    sat_night = make_available(state, slot("E01", DAYS[6], "night"))[0]
-    state.current[WEEK] = [a for a in state.current[WEEK]
-                           if not (a["employee_id"] == "E01" and a["date"] == DAYS[6])]
-    state.current[WEEK].append(sat_night)
+    """Saturday night in the previous week, then Sunday morning: the night is in another week."""
+    put_in_current(state, WEEK, slot("E01", DAYS[6], "night"))
     sun_morning = make_available(state, slot("E01", NEXT_WEEK, "morning"))
     v = rule(state, sun_morning, "rest_after_night", week=NEXT_WEEK)
-    assert len(v) == 1 and v[0]["date"] == NEXT_WEEK
+    assert len(v) == 1 and v[0]["date"] == NEXT_WEEK and v[0]["employee_id"] == "E01"
+
+
+def test_v18_rest_rule_across_weeks_seen_from_the_earlier_week(state):
+    """The same conflict, validating the week that holds the night."""
+    put_in_current(state, NEXT_WEEK, slot("E01", NEXT_WEEK, "morning"))
+    sat_night = make_available(state, slot("E01", DAYS[6], "night"))
+    v = rule(state, sat_night, "rest_after_night")
+    assert len(v) == 1 and v[0]["date"] == NEXT_WEEK and v[0]["employee_id"] == "E01"
+
+
+def test_v19_night_before_the_week_then_evening_is_allowed(state):
+    put_in_current(state, WEEK, slot("E01", DAYS[6], "night"))
+    sun_evening = make_available(state, slot("E01", NEXT_WEEK, "evening"))
+    assert rule(state, sun_evening, "rest_after_night", week=NEXT_WEEK) == []
 
 
 def test_v11_scheduled_while_unavailable(state):
@@ -232,6 +250,30 @@ def test_s4_pins_that_break_the_rest_rule(state):
     result = solve_schedule(state, WEEK, pins=pins)
     assert result["status"] == "infeasible"
     assert result["pin_conflicts"] == pins
+
+
+def test_s8_solver_respects_a_night_in_the_previous_week(state):
+    put_in_current(state, WEEK, slot("E01", DAYS[6], "night"))
+    pin = make_available(state, slot("E01", NEXT_WEEK, "morning"))
+    pin = [{k: pin[0][k] for k in ("employee_id", "date", "shift")}]
+    assert solve_schedule(state, NEXT_WEEK, pins=pin)["status"] == "infeasible"
+
+
+def test_s9_solver_respects_a_morning_in_the_next_week(state):
+    put_in_current(state, NEXT_WEEK, slot("E01", NEXT_WEEK, "morning"))
+    pin = make_available(state, slot("E01", DAYS[6], "night"))
+    pin = [{k: pin[0][k] for k in ("employee_id", "date", "shift")}]
+    assert solve_schedule(state, WEEK, pins=pin)["status"] == "infeasible"
+
+
+def test_s10_both_weeks_solved_in_order_are_valid_together(state):
+    """Both orders: every Saturday-night worker may also be available on Sunday morning."""
+    for eid in state.dataset.employees.employee_id:
+        state.overrides[(eid, NEXT_WEEK, "morning")] = True
+    assert solve_schedule(state, WEEK)["status"] == "ok"
+    assert solve_schedule(state, NEXT_WEEK)["status"] == "ok"
+    assert validate_schedule(state, WEEK)["valid"] is True
+    assert validate_schedule(state, NEXT_WEEK)["valid"] is True
 
 
 def test_s5_pin_with_unknown_employee(state):

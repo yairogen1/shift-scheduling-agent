@@ -11,7 +11,7 @@ from ortools.sat.python import cp_model
 
 from tools.data import SHIFTS, week_dates
 from tools.state import SchedulingState
-from tools.validate import check_schedule
+from tools.validate import check_schedule, neighbour_rest_blocks
 
 SLACK_PENALTY = 10_000
 CHANGE_PENALTY = 10  # keep the new schedule close to the current one
@@ -100,6 +100,13 @@ def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | N
             if i + 1 < len(days):
                 m.add(sum(works(eid, day, "night")) + sum(works(eid, days[i + 1], "morning")) <= 1)
         nights[eid] = sum(v for (ee, d, s, _), v in x.items() if ee == eid and s == "night")
+
+    # Rule 3 across the week boundary, against the neighbouring weeks' published schedules.
+    night_before, morning_after = neighbour_rest_blocks(state, week_start)
+    for eid in night_before:
+        m.add(sum(works(eid, days[0], "morning")) == 0)
+    for eid in morning_after:
+        m.add(sum(works(eid, days[-1], "night")) == 0)
 
     infeasible_pins = []
     for p in pins:

@@ -3,9 +3,30 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
+from datetime import date, timedelta
 
 from tools.data import SHIFTS, week_dates
 from tools.state import SchedulingState
+
+
+def _shift_day(day: str, delta: int) -> str:
+    return (date.fromisoformat(day) + timedelta(days=delta)).isoformat()
+
+
+def neighbour_rest_blocks(state: SchedulingState, week_start: str) -> tuple[set[str], set[str]]:
+    """Rule 3 across the week boundary, from the published schedules of the neighbouring weeks.
+
+    Returns (worked the night before this week starts, works the morning after this week ends).
+    The first group may not work this week's first morning; the second may not work its last night.
+    """
+    days = week_dates(week_start)
+    before, after = _shift_day(days[0], -1), _shift_day(days[-1], 1)
+    prev_week, next_week = _shift_day(week_start, -7), _shift_day(week_start, 7)
+    night_before = {a["employee_id"] for a in state.current.get(prev_week, [])
+                    if a["date"] == before and a["shift"] == "night"}
+    morning_after = {a["employee_id"] for a in state.current.get(next_week, [])
+                     if a["date"] == after and a["shift"] == "morning"}
+    return night_before, morning_after
 
 
 def check_schedule(state: SchedulingState, week_start: str, assignments: list[dict]) -> list[dict]:
@@ -65,6 +86,16 @@ def check_schedule(state: SchedulingState, week_start: str, assignments: list[di
         ):
             violations.append({"rule": "rest_after_night", "employee_id": eid,
                                "date": days[i + 1], "detail": f"night on {day}, then morning"})
+    night_before, morning_after = neighbour_rest_blocks(state, week_start)
+    for (eid, day), shifts in per_emp_day.items():
+        if day == days[0] and "morning" in shifts and eid in night_before:
+            violations.append({"rule": "rest_after_night", "employee_id": eid, "date": day,
+                               "detail": f"night on {_shift_day(day, -1)} (previous week), "
+                                         "then morning"})
+        if day == days[-1] and "night" in shifts and eid in morning_after:
+            violations.append({"rule": "rest_after_night", "employee_id": eid,
+                               "date": _shift_day(day, 1),
+                               "detail": f"night on {day}, then morning (next week)"})
     return violations
 
 

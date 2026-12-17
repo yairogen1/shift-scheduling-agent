@@ -87,7 +87,7 @@ Spec: README "Mid-week changes". Days before today already happened and are kept
 |---|---|---|---|
 | F1 | N | Wednesday's morning forklift driver sick on Wednesday, freeze from Wednesday | `ok`, `frozen_days` = Sun–Tue, Sun–Tue unchanged |
 | F2 | R | the same | no added or removed assignment is dated before Wednesday |
-| F3 | B | freeze on the first day of the week | `frozen_days` = [], same schedule as no freeze |
+| F3 | B | freeze on the first day of the week | `frozen_days` = [], same cost as no freeze (changes, night spread) |
 | F4 | B | freeze on Saturday | only Saturday can change |
 | F5 | B | freeze after the last day of the week | error "nothing left to plan" |
 | F6 | I | freeze date "Wednesday" | error naming `freeze_before` |

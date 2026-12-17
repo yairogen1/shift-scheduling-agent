@@ -96,3 +96,19 @@ Spec: README "Mid-week changes". Days before today already happened and are kept
 | F9 | R3 | E01 worked Tuesday night (frozen); pin E01 Wednesday morning | `infeasible`: the rest rule crosses the freeze line |
 | F10 | E | no `freeze_before`, `state.today` = Wednesday | same as freeze from Wednesday |
 | F11 | R | someone reported unavailable for Monday after working it, freeze from Wednesday | `ok`, Monday's assignment kept (history), no violation on open days |
+
+## Classic CSP baseline: `baselines.csp_backtracking.solve_csp`
+
+Spec: the same four README rules; the result must pass `check_schedule`. It optimises nothing.
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| K1 | N | both weeks, all heuristics | `ok`, 94 assignments (sum of required counts), `check_schedule` = [] |
+| K2 | N | each mix of MRV / forward checking / LCV, 5 s limit | `ok` and valid, or `timeout`; never an invalid schedule |
+| K3 | R | Dana unavailable on Friday | `infeasible`, no assignments |
+| K4 | B | time limit 0 | `timeout`, no assignments |
+| K5 | R4 | a scheduled worker becomes unavailable | `ok`, that worker is not on that day |
+| K6 | N | counters (as in the lesson simulator) | variables = 94, steps ≥ variables, backtracks ≥ 0, dead_ends ≥ 0 |
+| K7 | I | unknown week | error "no data for week" |
+| K8 | R | any call | the session schedule (`state.current`) is unchanged |
+| K9 | R3 | Saturday-night workers of week 1 made available on Sunday morning of week 2 | none of them works that Sunday morning |

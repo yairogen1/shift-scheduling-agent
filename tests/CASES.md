@@ -78,3 +78,21 @@ Categories: **N** normal · **B** boundary · **E** empty or missing · **I** in
 | T2 | I | unknown tool name | error "unknown tool" |
 | T3 | I | arguments that are not JSON | error "not valid JSON" |
 | T4 | E | a required argument is missing | error "bad arguments" |
+
+## Mid-week changes: `solve_schedule(..., freeze_before)` / `state.today`
+
+Spec: README "Mid-week changes". Days before today already happened and are kept as they are.
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| F1 | N | Wednesday's morning forklift driver sick on Wednesday, freeze from Wednesday | `ok`, `frozen_days` = Sun–Tue, Sun–Tue unchanged |
+| F2 | R | the same | no added or removed assignment is dated before Wednesday |
+| F3 | B | freeze on the first day of the week | `frozen_days` = [], same schedule as no freeze |
+| F4 | B | freeze on Saturday | only Saturday can change |
+| F5 | B | freeze after the last day of the week | error "nothing left to plan" |
+| F6 | I | freeze date "Wednesday" | error naming `freeze_before` |
+| F7 | I | pin on a frozen day | error "frozen" |
+| F8 | R2 | E01 (max 5) worked Sun–Thu (frozen); pin E01 on Friday | `infeasible`: frozen shifts count toward the maximum |
+| F9 | R3 | E01 worked Tuesday night (frozen); pin E01 Wednesday morning | `infeasible`: the rest rule crosses the freeze line |
+| F10 | E | no `freeze_before`, `state.today` = Wednesday | same as freeze from Wednesday |
+| F11 | R | someone reported unavailable for Monday after working it, freeze from Wednesday | `ok`, Monday's assignment kept (history), no violation on open days |

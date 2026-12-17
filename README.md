@@ -47,6 +47,10 @@ The model only decides which tool to call, with which arguments, and how to expl
    in one week, Sunday morning in the next), checked against the other week's current schedule.
 4. An employee is scheduled only when available.
 
+Mid-week changes: days before "today" (`SchedulingState.today`, from `config.toml` in the app)
+already happened. `solve_schedule` keeps them exactly as they are; they still count toward
+`max_shifts_per_week` and the rest rule, and only the remaining days are re-planned.
+
 Soft goals (solver objective, in priority order): cover every requirement; change as little
 as possible from the current schedule; spread night shifts fairly (minimize max − min nights
 among employees who can work nights). The fairness effect is measured by

@@ -7,6 +7,8 @@ cannot be covered, so the agent can explain it instead of guessing.
 
 from __future__ import annotations
 
+from datetime import date
+
 from ortools.sat.python import cp_model
 
 from tools.data import SHIFTS, week_dates
@@ -49,17 +51,35 @@ def _explain_gap(state: SchedulingState, day: str, shift: str, skill: str,
 
 
 def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | None = None,
-                   time_limit_s: float = 10.0, fairness_weight: int = FAIRNESS_PENALTY) -> dict:
+                   time_limit_s: float = 10.0, fairness_weight: int = FAIRNESS_PENALTY,
+                   freeze_before: str | None = None) -> dict:
     """Build a schedule for the week.
 
     pins: optional list of {"employee_id", "date", "shift"} that must be in the schedule
           (e.g. "put Moshe on Tuesday morning").
     fairness_weight: weight of the night-spread term; 0 turns it off (experiments only, not
           exposed to the agent).
+    freeze_before: ISO date; days before it already happened and are kept exactly as they are
+          (they still count toward the weekly maximum and the rest rule). Defaults to
+          state.today. Not exposed to the agent, so the model cannot rewrite the past.
     """
     if week_start not in state.dataset.weeks:
         return {"error": f"no data for week {week_start}. Known weeks: {state.dataset.weeks}"}
-    days = week_dates(week_start)
+    week_days = week_dates(week_start)
+    freeze = freeze_before if freeze_before is not None else state.today
+    if freeze is not None:
+        try:
+            date.fromisoformat(freeze)
+        except (TypeError, ValueError):
+            return {"error": f"freeze_before must be an ISO date, got {freeze!r}"}
+    frozen_days = [d for d in week_days if freeze and d < freeze]
+    days = [d for d in week_days if d not in frozen_days]  # the days we may still plan
+    if not days:
+        return {"error": f"every day of week {week_start} is before {freeze}: nothing left to plan"}
+    frozen = [a for a in state.current.get(week_start, []) if a["date"] in frozen_days]
+    frozen_load: dict[str, int] = {}
+    for a in frozen:
+        frozen_load[a["employee_id"]] = frozen_load.get(a["employee_id"], 0) + 1
     emps = state.dataset.employees.to_dict("records")
     req = state.dataset.requirements
     req = req[req["date"].isin(days)]
@@ -67,6 +87,8 @@ def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | N
     for p in pins:
         if state.employee(p.get("employee_id", "")) is None:
             return {"error": f"unknown employee_id in pins: {p.get('employee_id')}"}
+        if p.get("date") in frozen_days:
+            return {"error": f"pin on {p['date']}, a day that already happened (frozen): {p}"}
         if p.get("date") not in days or p.get("shift") not in SHIFTS:
             return {"error": f"pin outside week {week_start} or bad shift: {p}"}
 
@@ -94,16 +116,24 @@ def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | N
     for e in emps:
         eid = e["employee_id"]
         week_vars = [v for (ee, *_), v in x.items() if ee == eid]
-        m.add(sum(week_vars) <= e["max_shifts_per_week"])
+        m.add(sum(week_vars) + frozen_load.get(eid, 0) <= e["max_shifts_per_week"])
         for i, day in enumerate(days):
             m.add(sum(v for sh in SHIFTS for v in works(eid, day, sh)) <= 1)
             if i + 1 < len(days):
                 m.add(sum(works(eid, day, "night")) + sum(works(eid, days[i + 1], "morning")) <= 1)
-        nights[eid] = sum(v for (ee, d, s, _), v in x.items() if ee == eid and s == "night")
+        frozen_nights = sum(1 for a in frozen if a["employee_id"] == eid and a["shift"] == "night")
+        nights[eid] = frozen_nights + sum(
+            v for (ee, d, s, _), v in x.items() if ee == eid and s == "night")
+
+    # Rest rule from the last frozen day into the first day we plan.
+    if frozen_days:
+        for a in frozen:
+            if a["date"] == frozen_days[-1] and a["shift"] == "night":
+                m.add(sum(works(a["employee_id"], days[0], "morning")) == 0)
 
     # Rule 3 across the week boundary, against the neighbouring weeks' published schedules.
     night_before, morning_after = neighbour_rest_blocks(state, week_start)
-    for eid in night_before:
+    for eid in night_before if not frozen_days else ():
         m.add(sum(works(eid, days[0], "morning")) == 0)
     for eid in morning_after:
         m.add(sum(works(eid, days[-1], "night")) == 0)
@@ -143,8 +173,8 @@ def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | N
         return {"week_start": week_start, "status": "infeasible",
                 "pin_conflicts": pins, "detail": "pinned shifts break the one-shift or rest rule"}
 
-    assignments = [{"date": d, "shift": s, "skill": k, "employee_id": e}
-                   for (e, d, s, k), v in x.items() if solver.value(v)]
+    assignments = frozen + [{"date": d, "shift": s, "skill": k, "employee_id": e}
+                            for (e, d, s, k), v in x.items() if solver.value(v)]
     assignments.sort(
         key=lambda a: (a["date"], SHIFTS.index(a["shift"]), a["skill"], a["employee_id"]))
 
@@ -165,7 +195,10 @@ def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | N
             ],
         }
 
-    violations = check_schedule(state, week_start, assignments)
+    # History is not re-judged: a frozen day may break a rule after the fact (e.g. someone
+    # reported sick for yesterday). Only the days we planned must be valid.
+    violations = [v for v in check_schedule(state, week_start, assignments)
+                  if v.get("date") is None or v["date"] not in frozen_days]
     if violations:  # should never happen; keep the guarantee explicit
         return {"error": "solver produced an invalid schedule", "violations": violations}
 
@@ -182,4 +215,5 @@ def solve_schedule(state: SchedulingState, week_start: str, pins: list[dict] | N
         "changes_vs_previous": _diff(old, assignments),
         "shifts_per_employee": dict(sorted(shifts_per_employee.items())),
         "night_shift_spread": solver.value(max_n) - solver.value(min_n),
+        "frozen_days": frozen_days,
     }

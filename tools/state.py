@@ -33,6 +33,8 @@ class SchedulingState:
     current: dict[str, list[Assignment]] = field(default_factory=dict)
     # week_start -> the version shown before the latest solve (for "what changed")
     previous: dict[str, list[Assignment]] = field(default_factory=dict)
+    # ISO date of "today". Days before it are history: solve_schedule keeps them unchanged.
+    today: str | None = None
 
     @classmethod
     def fresh(cls, dataset: Dataset | None = None) -> SchedulingState:

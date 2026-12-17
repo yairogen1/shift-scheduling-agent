@@ -43,7 +43,8 @@ The model only decides which tool to call, with which arguments, and how to expl
 ### Scheduling rules
 1. Every requirement (day, shift, skill, count) is covered by employees with that skill.
 2. An employee works at most one shift per day and at most `max_shifts_per_week`.
-3. No morning shift right after a night shift.
+3. No morning shift right after a night shift, also across the week boundary (Saturday night
+   in one week, Sunday morning in the next), checked against the other week's current schedule.
 4. An employee is scheduled only when available.
 
 Soft goals (solver objective, in priority order): cover every requirement; change as little

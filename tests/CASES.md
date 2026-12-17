@@ -21,7 +21,9 @@ Categories: **N** normal · **B** boundary · **E** empty or missing · **I** in
 | V7 | R2 | E01 in two shifts on the same day | `one_shift_per_day` violation |
 | V8 | B/R3 | E01 night on 01-04, evening on 01-05 | no `rest_after_night` violation |
 | V9 | R3 | E01 night on 01-04, morning on 01-05 | `rest_after_night` on 01-05 |
-| V10 | B/R3 | E01 night on Saturday 01-09, morning on Sunday 01-10 (next week) | `rest_after_night` on 01-10. **Known bug, xfail**: the check stops at the end of the week |
+| V10 | B/R3 | E01 night on Saturday 01-09 (published in the previous week), morning on Sunday 01-10 | `rest_after_night` on 01-10. Was a bug: the check stopped at the end of the week |
+| V18 | B/R3 | the same conflict, validating the week that holds the night (the morning is published in the next week) | `rest_after_night` on 01-10 |
+| V19 | B/R3 | night on Saturday of the previous week, evening on Sunday | no `rest_after_night` |
 | V11 | R4 | E01 marked unavailable, then scheduled | `availability` violation |
 | V12 | I | employee `E99` | `unknown_employee` violation |
 | V13 | I | date outside the week | `bad_slot` violation |
@@ -61,6 +63,9 @@ Categories: **N** normal · **B** boundary · **E** empty or missing · **I** in
 | S2 | E | `pins=[]` | the same result as no pins |
 | S3 | R | Dana (the Friday forklift driver) unavailable on Friday | `infeasible`, the uncovered slot is Friday forklift, the current schedule is kept |
 | S4 | R3 | pin E01 night 01-04 + morning 01-05 | `infeasible`, `pin_conflicts` |
+| S8 | R3 | E01 worked Saturday night (previous week); pin E01 Sunday morning in the next week | `infeasible` |
+| S9 | R3 | E01 works Sunday morning (next week); pin E01 Saturday night | `infeasible` |
+| S10 | R3 | everyone available on Sunday morning; solve week 1, then week 2 | both `ok` and both valid |
 | S5 | I | pin with employee E99 | error "unknown employee_id in pins" |
 | S6 | I | pin to a slot where the employee is unavailable | `infeasible`, reason "not available" |
 | S7 | I | unknown week | error "no data for week" |

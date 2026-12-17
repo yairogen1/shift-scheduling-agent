@@ -47,6 +47,13 @@ MUTANTS: list[tuple[str, str, str, str]] = [
      'if a["date"] not in day_index or a["shift"] not in SHIFTS:', 'if a["shift"] not in SHIFTS:'),
     ("m12", "validate_schedule always says valid",
      '"valid": not violations,', '"valid": True,'),
+    ("m13", "rest rule ignores a night in the previous week",
+     'if day == days[0] and "morning" in shifts and eid in night_before:', "if False:"),
+    ("m14", "rest rule ignores a morning in the next week",
+     'if day == days[-1] and "night" in shifts and eid in morning_after:', "if False:"),
+    ("m15", "neighbouring days off by one (looks two days away)",
+     "before, after = _shift_day(days[0], -1), _shift_day(days[-1], 1)",
+     "before, after = _shift_day(days[0], -2), _shift_day(days[-1], 2)"),
 ]
 
 

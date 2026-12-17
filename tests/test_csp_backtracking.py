@@ -156,3 +156,41 @@ def test_k14_ablation_table():
     assert all({"steps", "backtracks", "dead_ends", "seconds", "status"} <= set(r) for r in rows)
     table = to_markdown(rows, time_limit_s=1)
     assert all(c[0] in table for c in configs)
+
+
+# ---- mid-week repair (freeze_before), used by the week simulation (sim/run_week.py) ----------
+WED = "2027-01-06"
+
+
+def test_k15_freeze_keeps_past_days_and_the_week_stays_valid(state):
+    sick = next(a for a in state.current[WEEK] if a["date"] == WED)["employee_id"]
+    for day in ("2027-01-06", "2027-01-07", "2027-01-08", "2027-01-09"):
+        update_availability(state, sick, day, False)
+    result = solve_csp(state, WEEK, freeze_before=WED)
+    assert result["status"] == "ok"
+    past = lambda rows: sorted((a["date"], a["shift"], a["skill"], a["employee_id"])  # noqa: E731
+                               for a in rows if a["date"] < WED)
+    assert past(result["assignments"]) == past(state.current[WEEK])
+    assert not any(a["employee_id"] == sick and a["date"] >= WED for a in result["assignments"])
+    # the whole week, frozen days included: weekly maximum and rest rule hold across the freeze
+    assert check_schedule(state, WEEK, result["assignments"]) == []
+    assert result["variables"] < 94  # only the days from Wednesday on are searched
+
+
+def test_k16_rest_rule_from_the_last_frozen_night(state):
+    tue_night = {a["employee_id"] for a in state.current[WEEK]
+                 if a["date"] == "2027-01-05" and a["shift"] == "night"}
+    for eid in tue_night:
+        update_availability(state, eid, WED, True, "morning")
+    result = solve_csp(state, WEEK, freeze_before=WED)
+    assert result["status"] == "ok"
+    assert not {a["employee_id"] for a in result["assignments"]
+                if a["date"] == WED and a["shift"] == "morning"} & tue_night
+
+
+def test_k17_freeze_defaults_to_today_and_rejects_bad_dates(state):
+    state.today = WED
+    assert solve_csp(state, WEEK)["variables"] == solve_csp(state, WEEK, freeze_before=WED)[
+        "variables"] < 94
+    assert "nothing left to plan" in solve_csp(state, WEEK, freeze_before="2027-01-10")["error"]
+    assert "ISO date" in solve_csp(state, WEEK, freeze_before="Wednesday")["error"]

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="338" viewBox="0 0 980 338" font-family="system-ui, sans-serif" font-size="13" role="img" aria-label="Seconds per scenario for each method">
+<rect width="980" height="338" fill="#ffffff"/>
+<text x="20" y="26" font-size="15" font-weight="600" fill="#1f1f1f">Time to build or repair the schedule, per scenario (log scale)</text>
+<g><title>Classic CSP (backtracking)</title><circle cx="27.0" cy="50.0" r="11" fill="transparent"/><circle cx="27.0" cy="50.0" r="5.5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<text x="38" y="54" fill="#1f1f1f">Classic CSP (backtracking)</text>
+<g><title>CP-SAT tool alone</title><circle cx="240.4" cy="50.0" r="11" fill="transparent"/><rect x="235.4" y="45.0" width="10" height="10" rx="1.5" fill="#f47230" stroke="#f47230" stroke-width="2"/></g>
+<text x="251.4" y="54" fill="#1f1f1f">CP-SAT tool alone</text>
+<g><title>LLM only (no tools)</title><circle cx="391.7" cy="50.0" r="11" fill="transparent"/><polygon points="391.7,43.0 398.7,50.0 391.7,57.0 384.7,50.0" fill="#00b894" stroke="#00b894" stroke-width="2"/></g>
+<text x="402.70000000000005" y="54" fill="#1f1f1f">LLM only (no tools)</text>
+<g><title>Agent (LLM + tools)</title><circle cx="556.8" cy="50.0" r="11" fill="transparent"/><polygon points="556.8,43.0 563.3,55.0 550.3,55.0" fill="#f2a600" stroke="#f2a600" stroke-width="2"/></g>
+<text x="567.8000000000001" y="54" fill="#1f1f1f">Agent (LLM + tools)</text>
+<text x="330" y="322" fill="#5c5c5c">filled = handled correctly · hollow = wrong</text>
+<line x1="330.0" y1="70" x2="330.0" y2="282" stroke="#e6e6e6" stroke-width="1"/>
+<text x="330.0" y="300" text-anchor="middle" fill="#5c5c5c">0.001 s</text>
+<line x1="431.7" y1="70" x2="431.7" y2="282" stroke="#e6e6e6" stroke-width="1"/>
+<text x="431.7" y="300" text-anchor="middle" fill="#5c5c5c">0.01 s</text>
+<line x1="533.3" y1="70" x2="533.3" y2="282" stroke="#e6e6e6" stroke-width="1"/>
+<text x="533.3" y="300" text-anchor="middle" fill="#5c5c5c">0.1 s</text>
+<line x1="635.0" y1="70" x2="635.0" y2="282" stroke="#e6e6e6" stroke-width="1"/>
+<text x="635.0" y="300" text-anchor="middle" fill="#5c5c5c">1 s</text>
+<line x1="736.7" y1="70" x2="736.7" y2="282" stroke="#e6e6e6" stroke-width="1"/>
+<text x="736.7" y="300" text-anchor="middle" fill="#5c5c5c">10 s</text>
+<line x1="838.3" y1="70" x2="838.3" y2="282" stroke="#e6e6e6" stroke-width="1"/>
+<text x="838.3" y="300" text-anchor="middle" fill="#5c5c5c">100 s</text>
+<line x1="940.0" y1="70" x2="940.0" y2="282" stroke="#e6e6e6" stroke-width="1"/>
+<text x="940.0" y="300" text-anchor="middle" fill="#5c5c5c">1000 s</text>
+<text x="316" y="95.0" text-anchor="end" fill="#1f1f1f">S1 week 1 from scratch</text>
+<g><title>Classic CSP (backtracking), S1: 0.0093 s, correct (ok)</title><circle cx="428.5" cy="91.0" r="11" fill="transparent"/><circle cx="428.5" cy="91.0" r="5.5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>CP-SAT tool alone, S1: 0.214 s, correct (ok)</title><circle cx="566.9" cy="91.0" r="11" fill="transparent"/><rect x="561.9" y="86.0" width="10" height="10" rx="1.5" fill="#f47230" stroke="#f47230" stroke-width="2"/></g>
+<g><title>LLM only (no tools), S1: 592 s, wrong (invalid)</title><circle cx="916.8" cy="91.0" r="11" fill="transparent"/><polygon points="916.8,84.0 923.8,91.0 916.8,98.0 909.8,91.0" fill="#ffffff" stroke="#00b894" stroke-width="2"/></g>
+<g><title>Agent (LLM + tools), S1: 9.9 s, correct (ok)</title><circle cx="736.2" cy="91.0" r="11" fill="transparent"/><polygon points="736.2,84.0 742.7,96.0 729.7,96.0" fill="#f2a600" stroke="#f2a600" stroke-width="2"/></g>
+<text x="316" y="129.0" text-anchor="end" fill="#1f1f1f">S2 week 2 from scratch</text>
+<g><title>Classic CSP (backtracking), S2: 0.0102 s, correct (ok)</title><circle cx="432.5" cy="125.0" r="11" fill="transparent"/><circle cx="432.5" cy="125.0" r="5.5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>CP-SAT tool alone, S2: 0.112 s, correct (ok)</title><circle cx="538.1" cy="125.0" r="11" fill="transparent"/><rect x="533.1" y="120.0" width="10" height="10" rx="1.5" fill="#f47230" stroke="#f47230" stroke-width="2"/></g>
+<g><title>LLM only (no tools), S2: 655 s, wrong (invalid)</title><circle cx="921.3" cy="125.0" r="11" fill="transparent"/><polygon points="921.3,118.0 928.3,125.0 921.3,132.0 914.3,125.0" fill="#ffffff" stroke="#00b894" stroke-width="2"/></g>
+<g><title>Agent (LLM + tools), S2: 7.9 s, correct (ok)</title><circle cx="726.3" cy="125.0" r="11" fill="transparent"/><polygon points="726.3,118.0 732.8,130.0 719.8,130.0" fill="#f2a600" stroke="#f2a600" stroke-width="2"/></g>
+<text x="316" y="163.0" text-anchor="end" fill="#1f1f1f">S3 forklift operator absent this morning</text>
+<g><title>Classic CSP (backtracking), S3: 0.0047 s, correct (ok)</title><circle cx="398.3" cy="159.0" r="11" fill="transparent"/><circle cx="398.3" cy="159.0" r="5.5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>CP-SAT tool alone, S3: 0.0401 s, correct (ok)</title><circle cx="493.0" cy="159.0" r="11" fill="transparent"/><rect x="488.0" y="154.0" width="10" height="10" rx="1.5" fill="#f47230" stroke="#f47230" stroke-width="2"/></g>
+<g><title>LLM only (no tools), S3: 288 s, wrong (invalid)</title><circle cx="885.0" cy="159.0" r="11" fill="transparent"/><polygon points="885.0,152.0 892.0,159.0 885.0,166.0 878.0,159.0" fill="#ffffff" stroke="#00b894" stroke-width="2"/></g>
+<g><title>Agent (LLM + tools), S3: 10.3 s, correct (ok)</title><circle cx="738.0" cy="159.0" r="11" fill="transparent"/><polygon points="738.0,152.0 744.5,164.0 731.5,164.0" fill="#f2a600" stroke="#f2a600" stroke-width="2"/></g>
+<text x="316" y="197.0" text-anchor="end" fill="#1f1f1f">S4 forklift operator sick today and tomorrow</text>
+<g><title>Classic CSP (backtracking), S4: 0.0042 s, correct (ok)</title><circle cx="393.4" cy="193.0" r="11" fill="transparent"/><circle cx="393.4" cy="193.0" r="5.5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>CP-SAT tool alone, S4: 0.0383 s, correct (ok)</title><circle cx="491.0" cy="193.0" r="11" fill="transparent"/><rect x="486.0" y="188.0" width="10" height="10" rx="1.5" fill="#f47230" stroke="#f47230" stroke-width="2"/></g>
+<g><title>LLM only (no tools), S4: 604 s, wrong (invalid)</title><circle cx="917.7" cy="193.0" r="11" fill="transparent"/><polygon points="917.7,186.0 924.7,193.0 917.7,200.0 910.7,193.0" fill="#ffffff" stroke="#00b894" stroke-width="2"/></g>
+<g><title>Agent (LLM + tools), S4: 12.2 s, correct (ok)</title><circle cx="745.4" cy="193.0" r="11" fill="transparent"/><polygon points="745.4,186.0 751.9,198.0 738.9,198.0" fill="#f2a600" stroke="#f2a600" stroke-width="2"/></g>
+<text x="316" y="231.0" text-anchor="end" fill="#1f1f1f">S5 two absences in one message</text>
+<g><title>Classic CSP (backtracking), S5: 0.0045 s, correct (ok)</title><circle cx="396.4" cy="227.0" r="11" fill="transparent"/><circle cx="396.4" cy="227.0" r="5.5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>CP-SAT tool alone, S5: 0.0391 s, correct (ok)</title><circle cx="491.9" cy="227.0" r="11" fill="transparent"/><rect x="486.9" y="222.0" width="10" height="10" rx="1.5" fill="#f47230" stroke="#f47230" stroke-width="2"/></g>
+<g><title>LLM only (no tools), S5: 358 s, correct (ok)</title><circle cx="894.7" cy="227.0" r="11" fill="transparent"/><polygon points="894.7,220.0 901.7,227.0 894.7,234.0 887.7,227.0" fill="#00b894" stroke="#00b894" stroke-width="2"/></g>
+<g><title>Agent (LLM + tools), S5: 12.8 s, correct (ok)</title><circle cx="747.6" cy="227.0" r="11" fill="transparent"/><polygon points="747.6,220.0 754.1,232.0 741.1,232.0" fill="#f2a600" stroke="#f2a600" stroke-width="2"/></g>
+<text x="316" y="265.0" text-anchor="end" fill="#1f1f1f">S6 no forklift operator on Friday (infeasible)</text>
+<g><title>Classic CSP (backtracking), S6: 0.0318 s, correct (infeasible)</title><circle cx="482.7" cy="261.0" r="11" fill="transparent"/><circle cx="482.7" cy="261.0" r="5.5" fill="#257de0" stroke="#257de0" stroke-width="2"/></g>
+<g><title>CP-SAT tool alone, S6: 0.0158 s, correct (infeasible)</title><circle cx="451.9" cy="261.0" r="11" fill="transparent"/><rect x="446.9" y="256.0" width="10" height="10" rx="1.5" fill="#f47230" stroke="#f47230" stroke-width="2"/></g>
+<g><title>LLM only (no tools), S6: 761 s, wrong (invalid)</title><circle cx="927.9" cy="261.0" r="11" fill="transparent"/><polygon points="927.9,254.0 934.9,261.0 927.9,268.0 920.9,261.0" fill="#ffffff" stroke="#00b894" stroke-width="2"/></g>
+<g><title>Agent (LLM + tools), S6: 15.5 s, correct (infeasible)</title><circle cx="756.0" cy="261.0" r="11" fill="transparent"/><polygon points="756.0,254.0 762.5,266.0 749.5,266.0" fill="#f2a600" stroke="#f2a600" stroke-width="2"/></g>
+</svg>

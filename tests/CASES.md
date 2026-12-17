@@ -206,3 +206,21 @@ schedule: a forklift operator is missing on Friday).
 | DQ5 | B | someone reported sick for Monday after the fact | `valid_from_today` passes, `valid_week` does not |
 | DQ6 | N | the runner on D01 with a fake model | the system prompt says "Today is 2027-01-06"; graded correct |
 | DQ7 | N | the report | `disruption` is in the edge-case group; `past_unchanged` is a wrong-state failure |
+
+## The comparison: `eval/csp_comparison.py` (task B4)
+
+Spec: module docstring (four methods, six scenarios, `check_schedule` from today on, ground truth
+from CP-SAT; correct = valid schedule when one exists, "infeasible" reported when none does).
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| C1 | N | the six scenarios | S1-S5 have a valid schedule, S6 does not (a forklift operator missing on Friday) |
+| C2 | N | CSP and CP-SAT on every scenario | all correct; the past never changes; full coverage, 0 violations where feasible |
+| C3 | R | S3-S5, both solvers; S6 | CP-SAT changes at least one assignment and never more than the CSP; only CP-SAT explains the gap |
+| C4 | R4 | LLM only answers with the published week in S3 (the absent worker still on) | wrong, one availability violation, one streamed request, the manager's message in the prompt |
+| C5 | R | LLM only on S6 | wrong: it writes a schedule and never says none exists |
+| C6 | N | fake agent repairs S3; fake agent on S6 gets "infeasible" and names a forklift operator | correct (S3 changes ≥ 1, past kept, prompt says today is Wednesday); correct and explains (S6) |
+| C7 | R | fake agent that only answers in text | wrong, `no_solve`, the availability violation is counted |
+| C8 | N | an LLM-only record from task B3 for week 1 only | imported as S1, nothing for S2 |
+| C9 | N | the runner twice on overlapping scenarios; a wrong agent result | done scenarios skipped; summary rows; one tooltip per marker and legend entry; the wrong result is hollow |
+| C10 | I | unknown method; a model method without a client | `ValueError` |

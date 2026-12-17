@@ -101,7 +101,8 @@ Values go in `.env` locally and in the hosting platform's Secrets for the live d
 ## Repository layout
 
 ```
-app.py         Streamlit app: chat, live agent steps, schedule board, confirm / CSV download
+app.py         Streamlit app: chat, live agent steps, schedule board + employee roster, any week
+               (tools/synth.py makes that week's data in memory), confirm / CSV download
 ui/            schedule board rendering (schedule_view.py)
 agent/         system prompt, agent loop (tool calling), config loading, terminal CLI
 tools/         the agent's four tools, conversation state, data loading

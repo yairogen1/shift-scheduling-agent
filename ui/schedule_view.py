@@ -82,8 +82,8 @@ def schedule_html(state: SchedulingState, week_start: str) -> tuple[str, int]:
             for di in range(len(days)):
                 text = names.iat[si * len(SKILLS) + ki, di]
                 people = "".join(
-                    f'<span class="person">{escape(p.rsplit(" (", 1)[0])}'
-                    f'<code>{escape(p.rsplit(" (", 1)[1][:-1])}</code></span>'
+                    f'<span class="person p-{escape(p.rsplit(" (", 1)[1][:-1])}" '
+                    f'title="{escape(p)}">{escape(p.rsplit(" (", 1)[0])}</span>'
                     for p in text.split("\n") if p != "—") or '<span class="empty">—</span>'
                 cls = f"skill-{skill}" + (" changed" if changed.iat[si * len(SKILLS) + ki, di]
                                          else "")
@@ -93,6 +93,66 @@ def schedule_html(state: SchedulingState, week_start: str) -> tuple[str, int]:
              f'{"<col>" * len(days)}</colgroup><thead><tr><th></th><th></th>{head}</tr></thead>'
              f'<tbody>{"".join(rows)}</tbody></table>')
     return table, int(changed.to_numpy().sum())
+
+
+SHIFT_LETTERS_HE = {"morning": "ב", "evening": "ע", "night": "ל"}
+
+
+def roster_html(state: SchedulingState, week_start: str) -> str:
+    """Every employee, with skills, load (shifts / weekly max) and a 7-day strip.
+
+    Each day is one cell: the letter of the assigned shift (class `on s-<shift>`), `off` when
+    the employee is unavailable for all three shifts, or empty. Rows carry `r-<employee_id>`,
+    matching the `p-<employee_id>` people on the board, so app.py can link them on hover.
+    """
+    days = week_dates(week_start)
+    by_emp: dict[str, dict[str, dict]] = {}
+    for a in state.current.get(week_start, []):
+        by_emp.setdefault(a["employee_id"], {})[a["date"]] = a
+    head = "".join(f"<span>{escape(DAY_NAMES_HE[(date.fromisoformat(d).weekday() + 1) % 7][0])}"
+                   "</span>" for d in days)
+    rows = []
+    for emp in state.dataset.employees.to_dict("records"):
+        eid, cap = emp["employee_id"], int(emp["max_shifts_per_week"])
+        mine = by_emp.get(eid, {})
+        skills = "".join(f'<i class="dot skill-{k}" title="{escape(SKILL_NAMES_HE[k])}"></i>'
+                         for k in emp["skills"].split(";"))
+        cells = []
+        for d in days:
+            a = mine.get(d)
+            if a:
+                tip = " · ".join((day_label(d), SHIFT_NAMES_HE[a["shift"]],
+                                  SKILL_NAMES_HE[a["skill"]]))
+                cells.append(f'<b class="on s-{a["shift"]} skill-{a["skill"]}" '
+                             f'title="{escape(tip)}">{SHIFT_LETTERS_HE[a["shift"]]}</b>')
+            elif not any(state.is_available(eid, d, s) for s in SHIFTS):
+                cells.append(f'<b class="off" title="{escape(day_label(d))} · לא זמין"></b>')
+            else:
+                cells.append("<b></b>")
+        n = len(mine)
+        load = "full" if n >= cap else "idle" if n == 0 else ""
+        rows.append(
+            f'<li class="r-{escape(eid)} {load}" style="--load:{n / cap:.2f}">'
+            f'<span class="who">{skills}<span class="nm" title="{escape(eid)}">'
+            f'{escape(emp["name"])}</span></span>'
+            f'<span class="days">{"".join(cells)}</span>'
+            f'<span class="load"><span class="bar"></span>{n}/{cap}</span></li>')
+    working = sum(1 for e in by_emp if by_emp[e])
+    return (f'<div class="roster"><div class="roster-head"><span class="ttl">עובדים</span>'
+            f'<span class="cnt">{working}/{len(rows)} משובצים</span></div>'
+            f'<div class="row-head"><span></span><span class="days">{head}</span><span></span>'
+            f'</div><ul>{"".join(rows)}</ul></div>')
+
+
+def hover_css(state: SchedulingState) -> str:
+    """CSS that links a roster row and the same person on the board (no JavaScript)."""
+    rules = []
+    for eid in state.dataset.employees["employee_id"]:
+        e = escape(eid)
+        rules.append(f".sched:has(.r-{e}:hover) .p-{e}, .sched:has(.p-{e}:hover) .p-{e}"
+                     "{opacity:1;background:#16181B;color:#F2B544}"
+                     f".sched:has(.p-{e}:hover) .r-{e}{{background:#16181B;color:#F3F1EC}}")
+    return "<style>" + "".join(rules) + "</style>"
 
 
 STEP_LABELS_HE = {"get_week": "קריאת סידור וזמינות", "update_availability": "עדכון זמינות",

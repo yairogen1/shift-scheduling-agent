@@ -112,3 +112,23 @@ Spec: the same four README rules; the result must pass `check_schedule`. It opti
 | K7 | I | unknown week | error "no data for week" |
 | K8 | R | any call | the session schedule (`state.current`) is unchanged |
 | K9 | R3 | Saturday-night workers of week 1 made available on Sunday morning of week 2 | none of them works that Sunday morning |
+
+## Stochastic events: `sim/events.py`
+
+Spec: module docstring (daily rates absence 0.20, sick 0.05, return 0.05; half of the absences
+target a scheduled forklift operator; events only touch availability; same seed, same events).
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| E1 | N | the same seed twice | identical events |
+| E2 | N | 20 different seeds | more than 10 different weeks |
+| E3 | R | every absence over 200 seeds | the worker was scheduled in that slot |
+| E4 | R | forklift share of absences over 200 seeds | between 0.5 and 0.72 (spec: 0.5 + 0.5 × 3/14 ≈ 0.61) |
+| E5 | B | all rates 0 | no events |
+| E6 | B | absence rate 1, others 0 | exactly one absence on each of the 7 days |
+| E7 | N | apply an absence | only that slot becomes unavailable |
+| E8 | N | apply sick from Thursday | unavailable in every shift from Thursday to Saturday, earlier days untouched |
+| E9 | N | apply a return | available in that slot |
+| E10 | N | every event over 30 seeds | all three types occur; the Hebrew message has the name and the date |
+| E11 | R | events of a week | inside the week, in date order |
+| E12 | I | rate 1.5 / a day outside the week / unknown event type | `ValueError` |

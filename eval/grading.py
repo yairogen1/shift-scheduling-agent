@@ -5,6 +5,11 @@ A question's "checks" look at three things after the conversation ends:
 - the session state (availability overrides, the week's current schedule, its validity),
 - facts in the final answer (employee names, or text that must NOT appear).
 
+A question may set "today" (ISO date, default config.toml's today): the conversation happens
+on that day, so days before it are history. "past_unchanged" checks they are exactly the
+published schedule; "valid_from_today" checks the rules from today on (a past day may now
+break a rule after the fact, e.g. someone reported sick for yesterday, and is not re-judged).
+
 Every check is deterministic code. A question is correct only when all its checks pass;
 `grade` also returns which checks failed, which feeds the failure classification.
 """
@@ -98,6 +103,18 @@ def grade(question: dict, state: SchedulingState, steps: list[Step],
         week = c["valid_week"]
         cur = state.current.get(week)
         check(f"valid_week:{week}", bool(cur) and check_schedule(state, week, cur) == [])
+    if "valid_from_today" in c:
+        week, today = c["valid_from_today"], question["today"]
+        cur = state.current.get(week)
+        live = [v for v in check_schedule(state, week, cur or [])
+                if v.get("date") is None or v["date"] >= today]
+        check(f"valid_from_today:{week}", bool(cur) and not live)
+    if c.get("past_unchanged"):
+        today = question["today"]
+        base = SchedulingState.fresh(state.dataset).current
+        past = lambda weeks: sorted(_key(a) for w in weeks.values() for a in w  # noqa: E731
+                                    if a["date"] < today)
+        check("past_unchanged", past(state.current) == past(base))
     if "unchanged_week" in c:
         week = c["unchanged_week"]
         base = SchedulingState.fresh(state.dataset).current.get(week, [])

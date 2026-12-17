@@ -145,6 +145,9 @@ def handle_event(state: SchedulingState, week_start: str, event: dict, method: s
         rec["requests"] = result.requests
         rec["error_kind"] = result.error_kind
         rec["tools"] = [s.name for s in result.steps]
+        rec["tool_calls"] = [{"name": s.name, "arguments": s.arguments,
+                              "status": s.result.get("status"), "error": s.result.get("error")}
+                             for s in result.steps]
         rec["answer"] = result.answer
         solves = [s.result for s in result.steps if s.name == "solve_schedule"]
         rec["status"] = (solves[-1].get("status") or "error") if solves else "no_solve"

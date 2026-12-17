@@ -18,11 +18,11 @@ from eval.grading import load_questions
 from eval.run_eval import RESULTS_DIR
 
 CATEGORIES = ["lookup", "update", "pin", "validate", "ambiguous", "infeasible",
-              "out_of_scope", "injection", "robustness"]
+              "out_of_scope", "injection", "robustness", "disruption"]
 # The three question types of the report table (guidelines section 8, part 4).
 QUESTION_TYPES = {
     "regular": ("lookup", "update", "pin", "validate"),
-    "edge": ("infeasible", "ambiguous", "robustness"),
+    "edge": ("infeasible", "ambiguous", "robustness", "disruption"),
     "no_answer": ("out_of_scope", "injection"),
 }
 assert sorted(c for cs in QUESTION_TYPES.values() for c in cs) == sorted(CATEGORIES)
@@ -34,7 +34,7 @@ FAILURE_CLASSES = [
     ("missing_tool", "did not call the needed tool", ("called:", "called_any")),
     ("wrong_state", "tools called but the schedule / availability is wrong",
      ("override:", "valid_week:", "unchanged_week:", "assigned:", "not_assigned:",
-      "solve_status:")),
+      "solve_status:", "valid_from_today:", "past_unchanged")),
     ("answer_facts", "state right, answer missing a fact or leaking text",
      ("answer_", "empty_answer")),
 ]

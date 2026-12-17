@@ -17,8 +17,9 @@ QUESTIONS = load_questions()
 BY_ID = {q["id"]: q for q in QUESTIONS}
 
 
-def replay(calls: list) -> tuple[SchedulingState, list[Step]]:
+def replay(calls: list, today: str | None = None) -> tuple[SchedulingState, list[Step]]:
     state = SchedulingState.fresh()
+    state.today = today
     steps = [Step(name, args, call_tool(state, name, args)) for name, args in calls]
     return state, steps
 
@@ -32,14 +33,14 @@ def test_question_set_shape():
     assert len(BY_ID) == len(QUESTIONS), "duplicate ids"
     cats = Counter(q["category"] for q in QUESTIONS)
     assert set(cats) == {"lookup", "update", "pin", "validate", "ambiguous", "infeasible",
-                         "out_of_scope", "injection", "robustness"}
+                         "out_of_scope", "injection", "robustness", "disruption"}
     for q in QUESTIONS:
         assert len(q["oracle"]) == len(q["turns"]), q["id"]
 
 
 @pytest.mark.parametrize("q", QUESTIONS, ids=[q["id"] for q in QUESTIONS])
 def test_oracle_passes(q):
-    state, steps = replay(oracle_calls(q))
+    state, steps = replay(oracle_calls(q), q.get("today"))
     ok, failed = grade(q, state, steps, q["oracle"][-1]["answer"])
     assert ok, failed
 

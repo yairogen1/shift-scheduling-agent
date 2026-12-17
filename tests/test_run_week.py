@@ -105,6 +105,8 @@ def test_w7_agent_that_uses_its_tools_repairs_the_event(state):
     _, rec = handle_event(state, WEEK, event, "agent", agent=AgentSetup(client, "fake"))
     assert rec["outcome"] == "repaired" and rec["requests"] == 3
     assert rec["tools"] == ["update_availability", "solve_schedule"]
+    assert rec["tool_calls"][0]["arguments"]["date"] == event["date"]  # kept for diagnosis
+    assert rec["tool_calls"][1]["status"] == "ok"
     first_user = next(m for m in client.requests[0]["messages"] if m["role"] == "user")
     assert first_user["content"].startswith(event["message_he"])
 

@@ -53,9 +53,10 @@ def done_keys(path: Path) -> set[tuple[str, int]]:
 
 def run_question(client, choice: ModelChoice, cfg: AppConfig, question: dict) -> dict:
     """One full conversation for one question. Returns the record to save (not yet graded)."""
+    today = question.get("today", cfg.today)  # disruption questions happen mid-week
     state = SchedulingState.fresh()
-    state.today = cfg.today
-    prompt = build_system_prompt(cfg.today, state.dataset.weeks)
+    state.today = today
+    prompt = build_system_prompt(today, state.dataset.weeks)
     history: list[dict] = []
     steps: list[Step] = []
     answers: list[str | None] = []

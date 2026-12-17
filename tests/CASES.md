@@ -162,7 +162,7 @@ CP-SAT on a copy; handled = valid schedule when one exists, "infeasible" reporte
 | W4 | N | the same with backtracking | every repair is valid; never fewer changes than CP-SAT, more in total |
 | W5 | R | Dana sick from Friday (no valid schedule), CP-SAT and backtracking | `reported_infeasible`; the forklift gap is listed; the week goes on from a valid schedule without Dana |
 | W6 | R | any event | the given state is not modified |
-| W7 | N | fake agent: update_availability, solve_schedule, answer | `repaired`, 3 requests, the Hebrew message is the user turn |
+| W7 | N | fake agent: update_availability, solve_schedule, answer | `repaired`, 3 requests, the Hebrew message is the user turn; the tool arguments and statuses are kept |
 | W8 | R | fake agent that only answers in text | `failed` (schedule invalid); the week goes on from a valid schedule |
 | W9 | R | fake agent on Dana sick from Friday that gets "infeasible" | `reported_infeasible` |
 | W10 | B | the model returns 429 | `provider_error`, the week stops; left out of the summary |
@@ -189,3 +189,20 @@ Spec: module docstring (the model gets the data as text and returns the week as 
 | L10 | R/I | any call; unknown week | state unchanged; error "no data for week" |
 | L11 | N | records: valid, no JSON, 429 | one table row, R = 2 (429 left out), valid 1/2 |
 | L12 | N/B | the valid schedule streamed in pieces; the same with a time cap already passed | `ok` (request sent with `stream`); `timeout`, nothing judged |
+
+## Disruption questions in the eval set: `eval/questions.jsonl` (D01-D08), `eval/grading.py`
+
+Spec: a question may set `today`; the conversation happens that day. `past_unchanged`: days
+before today equal the published schedule. `valid_from_today`: no violation from today on.
+The expected outcome of each question was checked against CP-SAT (D02 and D06 have no valid
+schedule: a forklift operator is missing on Friday).
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| DQ1 | N | the question set | 6-8 `disruption` questions, all after Sunday, at least one with no valid schedule; every oracle passes (`test_oracle_passes`) |
+| DQ2 | R | D02 (sick Wednesday to Saturday) with only Wednesday marked | wrong: `override:E03/2027-01-07/...` fails (the seed-9 failure of the Monte Carlo) |
+| DQ3 | R | D01 with the availability update but no re-solve | wrong: `called:solve_schedule` and `valid_from_today` fail |
+| DQ4 | R | D01 after a Monday assignment was changed | wrong: `past_unchanged` fails |
+| DQ5 | B | someone reported sick for Monday after the fact | `valid_from_today` passes, `valid_week` does not |
+| DQ6 | N | the runner on D01 with a fake model | the system prompt says "Today is 2027-01-06"; graded correct |
+| DQ7 | N | the report | `disruption` is in the edge-case group; `past_unchanged` is a wrong-state failure |

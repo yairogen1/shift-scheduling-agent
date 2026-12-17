@@ -169,3 +169,23 @@ CP-SAT on a copy; handled = valid schedule when one exists, "infeasible" reporte
 | W11 | N | no events; 3 weeks with an absence every day | empty week is a success; summary counts and Wilson interval; the markdown row |
 | W12 | I | unknown method / week; agent without a client | `ValueError` |
 | W13 | N | the script run twice on overlapping seeds | seeds already done are skipped; the table is written; a seed run again after a 429 keeps only the latest record |
+
+## LLM only, no tools: `baselines/llm_only.py`, `scripts/llm_only_run.py`
+
+Spec: module docstring (the model gets the data as text and returns the week as JSON; judged by
+`check_schedule`; one call = one request; never modifies the state).
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| L1 | N | prompt for week 1 | every employee, every requirement row, the rules, the unavailable slots; current schedule only when asked; the manager's note |
+| L2 | R | prompt mid-week (today Wednesday) | current schedule and "days before ... already happened" |
+| L3 | N | rows as lists / objects / in a code fence after `<think>` / inside other text | parsed to the same assignments |
+| L4 | I | empty, no JSON, `assignments` not a list, a row of 2 fields, a bare list | `None` |
+| L5 | N | the model returns the published (valid) schedule | `ok`, 0 violations, coverage 100%, one request, no tools offered |
+| L6 | R1/R4 | a dropped row, an unavailable worker, an unknown employee | `invalid`; coverage, unknown_employee and availability/skill counted; coverage below 100% |
+| L7 | I | an answer without JSON | `parse_error`, raw text kept |
+| L8 | B | 429 | `provider_error`, `rate_limit` |
+| L9 | R | mid-week answer that drops a Sunday row | `past_changed` 1, `invalid` |
+| L10 | R/I | any call; unknown week | state unchanged; error "no data for week" |
+| L11 | N | records: valid, no JSON, 429 | one table row, R = 2 (429 left out), valid 1/2 |
+| L12 | N/B | the valid schedule streamed in pieces; the same with a time cap already passed | `ok` (request sent with `stream`); `timeout`, nothing judged |

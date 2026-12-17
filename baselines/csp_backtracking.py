@@ -22,6 +22,9 @@ Formulation (class ShiftCSP)
 - Filtering: forward checking (revise the neighbours of the variable just assigned) or arc
   consistency (AC-3: keep revising until no arc changes). Ordering: MRV for the variable, LCV
   for the value.
+- Mid-week repair (freeze_before, default state.today): days before it already happened. They
+  get no variables; their assignments are kept as they are and still count toward the weekly
+  maximum and the rest rule into the first day that is planned (as in solve_schedule).
 - Counters, as in the lesson's simulator: steps = assignments made; backtracks = a variable
   ran out of values and the search went back; dead ends = filtering emptied a domain, so the
   value was rejected before going deeper.
@@ -33,7 +36,7 @@ Unlike the CP-SAT tool it optimises nothing (no stability, no fairness) and retu
 from __future__ import annotations
 
 import time
-from collections import defaultdict, deque
+from collections import Counter, defaultdict, deque
 from datetime import date, timedelta
 
 from tools.data import week_dates
@@ -56,23 +59,31 @@ class ShiftCSP:
     """Variables, domains and constraints of one week. Filtering methods return new domains
     (or None when a domain becomes empty) and never modify their input."""
 
-    def __init__(self, state: SchedulingState, week_start: str):
-        days = week_dates(week_start)
+    def __init__(self, state: SchedulingState, week_start: str, freeze_before: str | None = None):
+        week = week_dates(week_start)
+        frozen_days = [d for d in week if freeze_before and d < freeze_before]
+        days = [d for d in week if d not in frozen_days]  # the days we may still plan
+        self.frozen = [a for a in state.current.get(week_start, []) if a["date"] in frozen_days]
+        self.frozen_load = Counter(a["employee_id"] for a in self.frozen)
         req = state.dataset.requirements
         req = req[req["date"].isin(days)]
         emps = state.dataset.employees
         self.max_shifts = dict(zip(emps.employee_id, emps.max_shifts_per_week, strict=True))
         skills = {e.employee_id: set(e.skills.split(";")) for e in emps.itertuples()}
         night_before, morning_after = neighbour_rest_blocks(state, week_start)
+        if frozen_days:  # the rest rule into the first planned day comes from the last frozen night
+            night_before = {a["employee_id"] for a in self.frozen
+                            if a["date"] == frozen_days[-1] and a["shift"] == "night"}
 
         self.variables: list[Var] = [(r.date, r.shift, r.skill, k)
                                      for r in req.itertuples() for k in range(int(r.count))]
         self.domains: Domains = {}
-        for v in self.variables:  # node consistency: skill, availability, cross-week rest
+        for v in self.variables:  # node consistency: skill, availability, rest, frozen load
             d, sh, sk, _ = v
             self.domains[v] = sorted(
                 eid for eid in skills
                 if sk in skills[eid] and state.is_available(eid, d, sh)
+                and self.frozen_load[eid] < self.max_shifts[eid]
                 and not (sh == "morning" and d == days[0] and eid in night_before)
                 and not (sh == "night" and d == days[-1] and eid in morning_after))
 
@@ -154,22 +165,36 @@ class ShiftCSP:
 
 def solve_csp(state: SchedulingState, week_start: str, *, mrv: bool = True,
               forward_checking: bool = True, lcv: bool = True,
-              arc_consistency: bool = False, time_limit_s: float = 30.0) -> dict:
+              arc_consistency: bool = False, time_limit_s: float = 30.0,
+              freeze_before: str | None = None) -> dict:
     """Find any schedule that satisfies every rule. Never modifies `state`.
 
     arc_consistency=True uses AC-3 (MAC) instead of forward checking.
+    freeze_before: ISO date (default state.today); days before it are kept as they are and only
+    the rest of the week is searched. Unlike solve_schedule, the planned days are rebuilt from
+    scratch: nothing keeps them close to the current schedule.
     Returns status "ok" (with assignments), "infeasible" (the search space was exhausted) or
     "timeout", plus the counters: variables, steps, backtracks, dead_ends, seconds.
     """
     if week_start not in state.dataset.weeks:
         return {"error": f"no data for week {week_start}. Known weeks: {state.dataset.weeks}"}
+    freeze = freeze_before if freeze_before is not None else state.today
+    if freeze is not None:
+        try:
+            date.fromisoformat(freeze)
+        except (TypeError, ValueError):
+            return {"error": f"freeze_before must be an ISO date, got {freeze!r}"}
+        if freeze > week_dates(week_start)[-1]:
+            return {"error": f"every day of week {week_start} is before {freeze}: "
+                             "nothing left to plan"}
     t0 = time.perf_counter()
-    csp = ShiftCSP(state, week_start)
+    csp = ShiftCSP(state, week_start, freeze)
     variables = csp.variables
     stats = {"steps": 0, "backtracks": 0, "dead_ends": 0}
     assignment: dict[Var, str] = {}
-    load: dict[str, int] = {}
-    works: dict[tuple[str, str], str] = {}  # (employee, date) -> shift
+    load: dict[str, int] = dict(csp.frozen_load)  # frozen days count toward the maximum
+    works: dict[tuple[str, str], str] = {(a["employee_id"], a["date"]): a["shift"]
+                                         for a in csp.frozen}  # (employee, date) -> shift
 
     def consistent(v: Var, eid: str) -> bool:
         d, sh, sk, k = v
@@ -243,8 +268,9 @@ def solve_csp(state: SchedulingState, week_start: str, *, mrv: bool = True,
         status = "ok" if found else "infeasible"
     except _Timeout:
         status = "timeout"
-    assignments = ([{"date": d, "shift": sh, "skill": sk, "employee_id": eid}
-                    for (d, sh, sk, _), eid in sorted(assignment.items())]
+    assignments = (sorted(csp.frozen + [{"date": d, "shift": sh, "skill": sk, "employee_id": eid}
+                                        for (d, sh, sk, _), eid in assignment.items()],
+                          key=lambda a: (a["date"], a["shift"], a["skill"], a["employee_id"]))
                    if status == "ok" else [])
     return {
         "week_start": week_start, "status": status, "assignments": assignments,

@@ -137,3 +137,35 @@ target a scheduled forklift operator; events only touch availability; same seed,
 | E10 | N | every event over 30 seeds | all three types occur; the Hebrew message has the name and the date |
 | E11 | R | events of a week | inside the week, in date order |
 | E12 | I | rate 1.5 / a day outside the week / unknown event type | `ValueError` |
+
+## Classic CSP, mid-week repair: `solve_csp(..., freeze_before=...)`
+
+Spec: like `solve_schedule`, days before the freeze date are kept and still count toward the
+weekly maximum and the rest rule; the rest of the week is searched again.
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| K15 | N | a Wednesday worker sick Wed-Sat, freeze Wednesday | `ok`; Sun-Tue identical; the worker is not on from Wednesday; the whole week passes `check_schedule`; fewer than 94 variables |
+| K16 | R3 | Tuesday-night workers made available on Wednesday morning, freeze Wednesday | none of them works Wednesday morning |
+| K17 | B/I | `state.today` set; freeze after the week; freeze "Wednesday" | today is the default; error "nothing left to plan"; error "ISO date" |
+
+## Week simulation and Monte Carlo: `sim/run_week.py`, `scripts/monte_carlo.py`
+
+Spec: module docstring of `sim/run_week.py` (day by day, today frozen behind; ground truth from
+CP-SAT on a copy; handled = valid schedule when one exists, "infeasible" reported when none does).
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| W1 | N | the same seed twice, CP-SAT | the same events and records |
+| W2 | N | 6 weeks, CP-SAT | every event handled; each repair changes exactly the minimum |
+| W3 | R | one absence every day, 4 weeks, CP-SAT and backtracking | at least 20 events; no assignment before today ever changes |
+| W4 | N | the same with backtracking | every repair is valid; never fewer changes than CP-SAT, more in total |
+| W5 | R | Dana sick from Friday (no valid schedule), CP-SAT and backtracking | `reported_infeasible`; the forklift gap is listed; the week goes on from a valid schedule without Dana |
+| W6 | R | any event | the given state is not modified |
+| W7 | N | fake agent: update_availability, solve_schedule, answer | `repaired`, 3 requests, the Hebrew message is the user turn |
+| W8 | R | fake agent that only answers in text | `failed` (schedule invalid); the week goes on from a valid schedule |
+| W9 | R | fake agent on Dana sick from Friday that gets "infeasible" | `reported_infeasible` |
+| W10 | B | the model returns 429 | `provider_error`, the week stops; left out of the summary |
+| W11 | N | no events; 3 weeks with an absence every day | empty week is a success; summary counts and Wilson interval; the markdown row |
+| W12 | I | unknown method / week; agent without a client | `ValueError` |
+| W13 | N | the script run twice on overlapping seeds | seeds already done are skipped; the table is written; a seed run again after a 429 keeps only the latest record |

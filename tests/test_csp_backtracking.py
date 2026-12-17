@@ -3,9 +3,11 @@
 Red stage: EMPTY_IMPL=baselines.csp_backtracking:solve_csp pytest tests/test_csp_backtracking.py
 """
 
+from collections import defaultdict
+
 import pytest
 
-from baselines.csp_backtracking import solve_csp
+from baselines.csp_backtracking import ShiftCSP, solve_csp
 from tools.availability import update_availability
 from tools.state import SchedulingState
 from tools.validate import check_schedule
@@ -34,7 +36,8 @@ def test_k2_every_heuristic_mix_returns_a_valid_schedule_or_times_out(state, mrv
     assert result["status"] in ("ok", "timeout")
     if result["status"] == "ok":
         assert check_schedule(state, WEEK, result["assignments"]) == []
-    assert result["heuristics"] == {"mrv": mrv, "forward_checking": fc, "lcv": lcv}
+    assert result["heuristics"] == {"mrv": mrv, "forward_checking": fc, "lcv": lcv,
+                                    "arc_consistency": False}
 
 
 def test_k3_friday_without_dana_has_no_solution(state):
@@ -88,3 +91,68 @@ def test_k9_rest_rule_with_the_previous_week(state):
     sunday_morning = {a["employee_id"] for a in result["assignments"]
                       if a["date"] == NEXT_WEEK and a["shift"] == "morning"}
     assert sat_night and not (sat_night & sunday_morning)
+
+
+# ---- package 4: arc consistency (AC-3) and the ablation table -----------------------------
+
+@pytest.mark.parametrize("week", [WEEK, NEXT_WEEK])
+def test_k10_ac3_with_mrv_and_lcv_solves_both_weeks(state, week):
+    result = solve_csp(state, week, arc_consistency=True)
+    assert result["status"] == "ok"
+    assert check_schedule(state, week, result["assignments"]) == []
+    assert result["heuristics"]["arc_consistency"] is True
+
+
+def test_k11_ac3_reports_friday_without_dana_as_infeasible(state):
+    update_availability(state, "E01", FRIDAY, False)
+    assert solve_csp(state, WEEK, arc_consistency=True)["status"] == "infeasible"
+
+
+def test_k12_ac3_alone_is_valid_or_times_out(state):
+    result = solve_csp(state, WEEK, mrv=False, lcv=False, forward_checking=False,
+                       arc_consistency=True, time_limit_s=5)
+    assert result["status"] in ("ok", "timeout")
+    if result["status"] == "ok":
+        assert check_schedule(state, WEEK, result["assignments"]) == []
+
+
+def test_k13_filtering_is_sound_and_ac3_is_stronger_than_forward_checking(state):
+    """Oracle from the theory (lesson 4), not from the code: given a full solution S,
+    (1) filtering never removes a value of S while the assigned variables agree with S
+    (soundness); (2) arc consistency keeps a subset of what forward checking keeps."""
+    csp = ShiftCSP(state, WEEK)
+    found = solve_csp(SchedulingState.fresh(), WEEK)["assignments"]
+    by_slot = defaultdict(list)
+    for a in found:
+        by_slot[(a["date"], a["shift"], a["skill"])].append(a["employee_id"])
+    solution = {(d, sh, sk, k): eid for (d, sh, sk), ids in by_slot.items()
+                for k, eid in enumerate(sorted(ids))}
+    start = csp.ac3(csp.domains)
+    assert all(solution[v] in start[v] for v in csp.variables)
+    strictly_stronger = False
+    for prefix in (1, 10, 40, 80):
+        fc, ac, load, assigned = csp.domains, csp.domains, defaultdict(int), set()
+        for v in csp.variables[:prefix]:
+            fc = csp.forward_check(fc, v, solution[v], load, assigned)
+            ac = csp.maintain_arc_consistency(ac, v, solution[v], load, assigned)
+            assert fc is not None and ac is not None
+            load[solution[v]] += 1
+            assigned.add(v)
+        for u in csp.variables:
+            if u not in assigned:
+                assert solution[u] in ac[u] and solution[u] in fc[u]
+                assert set(ac[u]) <= set(fc[u])
+                strictly_stronger |= len(ac[u]) < len(fc[u])
+    assert strictly_stronger, "AC-3 never removed more than forward checking: test is vacuous"
+
+
+def test_k14_ablation_table():
+    from scripts.csp_ablation import CONFIGS, SCENARIOS, run_ablation, to_markdown
+
+    configs = [CONFIGS[0], CONFIGS[-1]]  # plain backtracking and everything on
+    rows = run_ablation(time_limit_s=1, configs=configs, scenarios=SCENARIOS[:1])
+    assert [r["config"] for r in rows] == [c[0] for c in configs]
+    assert rows[-1]["status"] == "ok"
+    assert all({"steps", "backtracks", "dead_ends", "seconds", "status"} <= set(r) for r in rows)
+    table = to_markdown(rows, time_limit_s=1)
+    assert all(c[0] in table for c in configs)

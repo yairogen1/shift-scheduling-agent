@@ -112,6 +112,11 @@ Spec: the same four README rules; the result must pass `check_schedule`. It opti
 | K7 | I | unknown week | error "no data for week" |
 | K8 | R | any call | the session schedule (`state.current`) is unchanged |
 | K9 | R3 | Saturday-night workers of week 1 made available on Sunday morning of week 2 | none of them works that Sunday morning |
+| K10 | N | AC-3 + MRV + LCV, both weeks | `ok` and valid |
+| K11 | R | AC-3, Dana unavailable on Friday | `infeasible` |
+| K12 | N | AC-3 alone, static order, 5 s | `ok` and valid, or `timeout` |
+| K13 | R | a full solution S; assign the first 1/10/40/80 variables as in S | every value of S survives both filters (soundness); AC-3 domains ⊆ forward-checking domains, strictly smaller somewhere (theory of lesson 4) |
+| K14 | N | ablation table, 2 configs, 1 s | one row per config with the counters; the all-on config is `ok`; the markdown names every config |
 
 ## Stochastic events: `sim/events.py`
 

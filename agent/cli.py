@@ -27,6 +27,7 @@ def main() -> None:
     except MissingKeyError as exc:
         raise SystemExit(str(exc)) from None
     state = SchedulingState.fresh()
+    state.today = cfg.today  # days before today are kept as they are
     prompt = build_system_prompt(cfg.today, state.dataset.weeks)
     history: list[dict] = []
     print(f"model: {choice.label}. Empty line to quit.")

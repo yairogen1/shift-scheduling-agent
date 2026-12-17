@@ -54,6 +54,7 @@ def done_keys(path: Path) -> set[tuple[str, int]]:
 def run_question(client, choice: ModelChoice, cfg: AppConfig, question: dict) -> dict:
     """One full conversation for one question. Returns the record to save (not yet graded)."""
     state = SchedulingState.fresh()
+    state.today = cfg.today
     prompt = build_system_prompt(cfg.today, state.dataset.weeks)
     history: list[dict] = []
     steps: list[Step] = []

@@ -122,6 +122,7 @@ def _week_label(week: str) -> str:
 
 def _new_chat() -> None:
     st.session_state.state = SchedulingState.fresh()
+    st.session_state.state.today = _config().today  # days before today stay as they are
     st.session_state.history = []  # text-only turns sent to the model
     st.session_state.log = []  # what the UI shows
     st.session_state.saved_path = None

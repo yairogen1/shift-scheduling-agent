@@ -95,6 +95,7 @@ def schedule_html(state: SchedulingState, week_start: str) -> tuple[str, int]:
     return table, int(changed.to_numpy().sum())
 
 
+DAY_LETTERS_HE = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"]  # how Israelis abbreviate days
 SHIFT_LETTERS_HE = {"morning": "ב", "evening": "ע", "night": "ל"}
 
 
@@ -109,8 +110,8 @@ def roster_html(state: SchedulingState, week_start: str) -> str:
     by_emp: dict[str, dict[str, dict]] = {}
     for a in state.current.get(week_start, []):
         by_emp.setdefault(a["employee_id"], {})[a["date"]] = a
-    head = "".join(f"<span>{escape(DAY_NAMES_HE[(date.fromisoformat(d).weekday() + 1) % 7][0])}"
-                   "</span>" for d in days)
+    head = "".join(f"<span>{DAY_LETTERS_HE[(date.fromisoformat(d).weekday() + 1) % 7]}</span>"
+                   for d in days)
     rows = []
     for emp in state.dataset.employees.to_dict("records"):
         eid, cap = emp["employee_id"], int(emp["max_shifts_per_week"])

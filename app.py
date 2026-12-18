@@ -50,20 +50,28 @@ STYLE = """
   direction: rtl; }
 @media (min-width: 768px) { .stApp { direction: rtl; } }
 .stApp textarea, .stApp input { direction: rtl; text-align: right; }
+[data-testid="stMain"] [data-testid="stMarkdownContainer"],
+[data-testid="stMain"] h1 { text-align: start; }
+/* A collapsed sidebar is 0 px wide but, in RTL, slides into view: keep its text inside. */
+[data-testid="stSidebar"] { overflow: hidden; }
 .stApp pre, .stApp code { direction: ltr; text-align: left; }
 [data-testid="stDateInput"] [role="group"] { direction: ltr; }
 
 /* Masthead: a forklift drives across the warehouse floor, lifting its pallet on the way. */
 .masthead { margin: -0.75rem 0 0; }
-.lane { position: relative; height: 58px; overflow: hidden;
+.lane { position: relative; height: 80px; overflow: hidden;
   border-bottom: 3px solid #16181B; }
 .lane::after { content: ""; position: absolute; inset: auto 0 5px 0; height: 3px;
   background: repeating-linear-gradient(90deg, #F2B544 0 26px, transparent 26px 52px);
   opacity: .8; }
-.rig { position: absolute; bottom: 3px; width: 112px; height: 58px;
-  animation: drive 16s linear infinite; }
+.depot { position: absolute; left: 0; bottom: 0; width: 150px; height: 80px; display: block; }
+/* The track starts at the warehouse door's far edge, so the forklift vanishes inside. */
+.track { position: absolute; left: 96px; right: 0; top: 0; bottom: 0; overflow: hidden;
+  z-index: 1; }
+.rig { position: absolute; bottom: 3px; width: 89px; height: 46px;
+  animation: drive 15s linear infinite; }
 .rig img { width: 100%; height: 100%; display: block; }
-@keyframes drive { from { left: calc(100% + 20px); } to { left: -140px; } }
+@keyframes drive { 0% { left: calc(100% + 10px); } 80%, 100% { left: -100px; } }
 .kicker { margin-top: .45rem; font-family: 'JetBrains Mono', monospace; font-size: .72rem;
   letter-spacing: .14em; color: #6B6F76; direction: ltr; text-align: right; }
 .kicker b { color: #B45309; }
@@ -213,6 +221,29 @@ _FORKLIFT_SVG = """
     fill="#B9B3A6"/></g>
 </svg>
 """
+_DEPOT_SVG = """
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 80">
+<style>.lamp { animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }</style>
+  <rect x="2" y="18" width="146" height="62" fill="#D3CCBE" stroke="#16181B" stroke-width="2"/>
+  <path d="M12 18 V80 M22 18 V80 M32 18 V80 M42 18 V80 M52 18 V80 M62 18 V80 M72 18 V80
+           M82 18 V80" stroke="#B9B3A6" stroke-width="1.2"/>
+  <path d="M-2 20 L75 2 L152 20 Z" fill="#16181B"/>
+  <rect x="10" y="30" width="64" height="16" rx="2" fill="#F2B544" stroke="#16181B"/>
+  <text x="42" y="42" text-anchor="middle" font-family="Rubik, Arial, sans-serif"
+        font-size="11" font-weight="700" fill="#16181B">מחסן</text>
+  <rect x="92" y="22" width="52" height="58" fill="#F2B544"/>
+  <path d="M92 30 l8 -8 M92 42 l20 -20 M92 54 l32 -32 M92 66 l44 -44 M92 78 l52 -52
+           M104 80 l40 -40 M116 80 l28 -28 M128 80 l16 -16" stroke="#16181B" stroke-width="4"/>
+  <rect x="96" y="26" width="44" height="54" fill="#0B0C0E"/>
+  <rect x="96" y="26" width="44" height="8" fill="#6B6F76"/>
+  <path d="M96 28 H140 M96 30.5 H140 M96 33 H140" stroke="#3B3F45" stroke-width=".8"/>
+  <rect class="lamp" x="114" y="14" width="8" height="5" rx="2" fill="#F97316"/>
+</svg>
+"""
+DEPOT = ('<img class="depot" alt="" src="data:image/svg+xml;base64,'
+         f'{base64.b64encode(_DEPOT_SVG.encode()).decode()}">')
 # st.html strips inline <svg>, so the drawing travels as an image with its own animations.
 FORKLIFT = ('<img alt="" src="data:image/svg+xml;base64,'
             f'{base64.b64encode(_FORKLIFT_SVG.encode()).decode()}">')
@@ -465,14 +496,17 @@ def main() -> None:
     cfg = _config()
     choice = _sidebar(cfg)
 
-    st.html(f'<div class="masthead"><div class="lane"><div class="rig">{FORKLIFT}</div></div>'
+    st.html(f'<div class="masthead"><div class="lane">{DEPOT}<div class="track">'
+            f'<div class="rig">{FORKLIFT}</div></div></div>'
             f'<div class="kicker">SHIFT DISPATCH · <b>{cfg.today}</b> · {choice.label}</div>'
             "</div>")
     st.title("סוכן שיבוץ משמרות")
 
     chat_col, board_col = st.columns([1, 3.3], gap="medium")
     with chat_col:
-        # The conversation scrolls inside its own box, so the page keeps the whole board.
+        # The request box sits on top; the conversation scrolls inside its own box below it,
+        # so the page keeps the whole board.
+        typed = st.chat_input("כתבו בקשה לסוכן", submit_mode="disable")
         with st.container(height=560, border=True, autoscroll=True, key="chat_box"):
             prompt = st.session_state.pop("pending_prompt", None)
             if not st.session_state.log and not prompt:
@@ -482,10 +516,8 @@ def main() -> None:
                 if picked:
                     prompt = SUGGESTIONS[picked]
             _draw_log()
-            typed = None
             if prompt:
                 _ask(choice, cfg, prompt)
-        typed = st.chat_input("כתבו בקשה לסוכן", submit_mode="disable")
         if prompt:
             st.rerun()  # redraw the board with the agent's changes
         if typed:

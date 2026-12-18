@@ -100,3 +100,13 @@ def test_board_people_carry_ids_for_hover_link():
     state = SchedulingState.fresh()
     html, _ = schedule_html(state, WEEK)
     assert html.count('class="person p-E') == 94
+
+
+def test_roster_day_letters_are_alef_to_shin():
+    import re
+
+    from ui.schedule_view import roster_html
+
+    html = roster_html(SchedulingState.fresh(), WEEK)
+    head = re.search(r'class="row-head">.*?</div>', html).group(0)
+    assert re.findall(r"<span>([^<]+)</span>", head) == ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"]

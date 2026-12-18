@@ -54,13 +54,20 @@ def test_f2_no_change_is_dated_before_the_freeze(state):
 
 
 def test_f3_freeze_on_the_first_day_is_no_freeze():
+    # CP-SAT runs 8 workers in parallel, so two solves may return different schedules of
+    # equal cost. "Same as no freeze" therefore means the same cost, not the same rows.
     a, b = SchedulingState.fresh(), SchedulingState.fresh()
     for s in (a, b):
         update_availability(s, wednesday_forklift(s), WED, False)
-    solve_schedule(a, WEEK)
+    before = on(a.current[WEEK], *DAYS)
+    plain = solve_schedule(a, WEEK)
     result = solve_schedule(b, WEEK, freeze_before=SUN)
+    assert result["status"] == plain["status"] == "ok"
     assert result["frozen_days"] == []
-    assert a.current[WEEK] == b.current[WEEK]
+    assert check_schedule(b, WEEK, b.current[WEEK]) == []
+    changes = [len(set(before) ^ set(on(s.current[WEEK], *DAYS))) for s in (a, b)]
+    assert changes[0] == changes[1]
+    assert result["night_shift_spread"] == plain["night_shift_spread"]
 
 
 def test_f4_freeze_on_saturday_only_saturday_can_change(state):

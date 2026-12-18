@@ -108,6 +108,21 @@ class SchedulingState:
                 scored.append((round(score, 2), self.employee(eid)))
         return sorted(scored, key=lambda s: -s[0])
 
+    # ---- weeks outside the shipped data ------------------------------------
+    def open_week(self, week_start: str) -> dict:
+        """Add a week with synthetic requirements and availability (tools/synth.py), in this
+        session only. The week starts with no schedule; the agent can then build one."""
+        from tools.synth import with_week
+
+        if week_start in self.dataset.weeks:
+            return {"week_start": week_start, "added": False}
+        ds = with_week(self.dataset, week_start)
+        if isinstance(ds, dict):
+            return ds
+        self.dataset = ds
+        self.__dict__.pop("_av_cache", None)  # availability lookups must see the new rows
+        return {"week_start": week_start, "added": True}
+
     # ---- persistence (only after user confirmation) -------------------------
     def save_confirmed(self, week_start: str, out_dir: Path | None = None) -> Path:
         out = out_dir or DATA_DIR / "runtime"

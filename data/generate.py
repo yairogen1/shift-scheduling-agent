@@ -23,9 +23,9 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from tools.data import SHIFTS, load_dataset, week_dates  # noqa: E402
+from tools.data import load_dataset  # noqa: E402
+from tools.synth import SEED, week_rows  # noqa: E402
 
-SEED = 7
 WEEKS = ["2027-01-03", "2027-01-10"]  # Sundays
 
 EMPLOYEES = [
@@ -53,13 +53,6 @@ EMPLOYEES = [
     ("E21", "יעל שטרן", "supervisor", 5),
     ("E22", "בן טל", "picker", 5),
 ]
-NO_NIGHTS = {"E07", "E11", "E17"}
-NO_FRIDAYS = {"E12", "E19"}
-
-# (picker, forklift, supervisor) per shift
-WEEKDAY = {"morning": (3, 1, 1), "evening": (3, 1, 1), "night": (2, 1, 1)}
-FRIDAY = {"morning": (3, 2, 1), "evening": (2, 1, 1), "night": (1, 1, 1)}
-SATURDAY = {"morning": (2, 1, 1), "evening": (2, 1, 1), "night": (1, 1, 1)}
 
 
 def build(seed: int = SEED) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -68,25 +61,11 @@ def build(seed: int = SEED) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
                              columns=["employee_id", "name", "skills", "max_shifts_per_week"])
 
     requirements, availability = [], []
-    for week in WEEKS:
-        for i, day in enumerate(week_dates(week)):
-            table = FRIDAY if i == 5 else SATURDAY if i == 6 else WEEKDAY
-            for shift in SHIFTS:
-                for skill, count in zip(("picker", "forklift", "supervisor"), table[shift],
-                                        strict=True):
-                    requirements.append((day, shift, skill, count))
-            for eid, *_ in EMPLOYEES:
-                day_off = rng.random() < 0.12
-                for shift in SHIFTS:
-                    ok = not day_off and rng.random() > 0.06
-                    if shift == "night" and eid in NO_NIGHTS:
-                        ok = False
-                    if i == 5:  # Friday: forklift operators are tight on purpose
-                        if eid in NO_FRIDAYS:
-                            ok = False
-                        elif eid in {"E01", "E03", "E08", "E16"}:
-                            ok = True
-                    availability.append((eid, day, shift, int(ok)))
+    ids = [eid for eid, *_ in EMPLOYEES]
+    for week in WEEKS:  # one rng across both weeks, so the shipped CSVs stay the same
+        req, av = week_rows(week, ids, rng)
+        requirements += req
+        availability += av
 
     req = pd.DataFrame(requirements, columns=["date", "shift", "skill", "count"])
     av = pd.DataFrame(availability, columns=["employee_id", "date", "shift", "available"])

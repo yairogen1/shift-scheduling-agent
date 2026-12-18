@@ -75,3 +75,28 @@ def test_step_summary_flags_failures():
     assert ok == ("בדיקת חוקים: תקין", False)
     assert step_summary("solve_schedule", {}, {"status": "infeasible"})[1] is True
     assert step_summary("get_week", {}, {"error": "bad"})[1] is True
+
+
+def test_roster_lists_everyone_with_load_and_days():
+    from ui.schedule_view import hover_css, roster_html
+
+    state = SchedulingState.fresh()
+    html = roster_html(state, WEEK)
+    assert html.count("<li ") == 22
+    per_emp = {}
+    for a in state.current[WEEK]:
+        per_emp[a["employee_id"]] = per_emp.get(a["employee_id"], 0) + 1
+    assert html.count('class="on ') == sum(per_emp.values()) == 94
+    e01 = html.split('class="r-E01')[1].split("</li>")[0]
+    assert e01.endswith(f"{per_emp['E01']}/5</span>")
+    # E19 never works Fridays: 8/1 is greyed out as unavailable, not left empty
+    e19 = html.split('class="r-E19')[1].split("</li>")[0]
+    assert 'class="off" title="שישי 8/1' in e19
+    css = hover_css(state)
+    assert ".r-E01:hover" in css and ".p-E22:hover" in css
+
+
+def test_board_people_carry_ids_for_hover_link():
+    state = SchedulingState.fresh()
+    html, _ = schedule_html(state, WEEK)
+    assert html.count('class="person p-E') == 94

@@ -8,19 +8,28 @@ the theme cannot: right-to-left layout, the schedule board, and motion.
 
 from __future__ import annotations
 
+import base64
 import json
 import time
 import uuid
-from datetime import date
+from datetime import date, timedelta
 
 import streamlit as st
 
 from agent.config import MissingKeyError, get_api_key, load_config, make_client
 from agent.loop import run_agent
 from agent.prompt import build_system_prompt
+from tools.data import week_start_of
 from tools.state import SchedulingState
 from tools.validate import validate_schedule
-from ui.schedule_view import schedule_csv, schedule_html, step_summary, violation_text
+from ui.schedule_view import (
+    hover_css,
+    roster_html,
+    schedule_csv,
+    schedule_html,
+    step_summary,
+    violation_text,
+)
 
 SUGGESTIONS = {
     ":material/search: מי עובד בשלישי בבוקר?": "מי עובד ביום שלישי בבוקר השבוע?",
@@ -42,22 +51,29 @@ STYLE = """
 @media (min-width: 768px) { .stApp { direction: rtl; } }
 .stApp textarea, .stApp input { direction: rtl; text-align: right; }
 .stApp pre, .stApp code { direction: ltr; text-align: left; }
+[data-testid="stDateInput"] [role="group"] { direction: ltr; }
 
-/* Masthead: a slowly moving hazard stripe, like floor tape in the warehouse. */
-.masthead { margin: -0.5rem 0 0.25rem; }
-.hazard { height: 10px; border-radius: 2px;
-  background: repeating-linear-gradient(-45deg, #16181B 0 14px, #F2B544 14px 28px);
-  background-size: 39.6px 39.6px; animation: hazard 2.4s linear infinite; }
-.kicker { margin-top: .6rem; font-family: 'JetBrains Mono', monospace; font-size: .72rem;
+/* Masthead: a forklift drives across the warehouse floor, lifting its pallet on the way. */
+.masthead { margin: -0.75rem 0 0; }
+.lane { position: relative; height: 58px; overflow: hidden;
+  border-bottom: 3px solid #16181B; }
+.lane::after { content: ""; position: absolute; inset: auto 0 5px 0; height: 3px;
+  background: repeating-linear-gradient(90deg, #F2B544 0 26px, transparent 26px 52px);
+  opacity: .8; }
+.rig { position: absolute; bottom: 3px; width: 112px; height: 58px;
+  animation: drive 16s linear infinite; }
+.rig img { width: 100%; height: 100%; display: block; }
+@keyframes drive { from { left: calc(100% + 20px); } to { left: -140px; } }
+.kicker { margin-top: .45rem; font-family: 'JetBrains Mono', monospace; font-size: .72rem;
   letter-spacing: .14em; color: #6B6F76; direction: ltr; text-align: right; }
 .kicker b { color: #B45309; }
-@keyframes hazard { to { background-position: 39.6px 0; } }
+.stApp h1 { font-size: 2.1rem; padding: .1rem 0 .2rem; }
 
 /* The weekly board. */
 .board-wrap { overflow-x: auto; }
-.board { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: .76rem;
-  table-layout: fixed; min-width: 720px; }
-.board col.c-shift { width: 1.9rem; } .board col.c-role { width: 5.6rem; }
+.board { width: 100%; border-collapse: separate; border-spacing: 3px; font-size: .74rem;
+  table-layout: fixed; min-width: 620px; }
+.board col.c-shift { width: 1.8rem; } .board col.c-role { width: 5.2rem; }
 .board thead th { background: #16181B; color: #F3F1EC; padding: 7px 4px; font-weight: 600;
   border-radius: 3px; white-space: nowrap; }
 .board thead th:empty { background: none; }
@@ -66,16 +82,16 @@ STYLE = """
   border-radius: 3px; width: 1.8rem; }
 .board th.role { background: #E7E3D9; color: #16181B; font-weight: 600; padding: 4px 8px;
   white-space: nowrap; text-align: right; border-radius: 3px; }
-.board td { --bg: #fff; --edge: #999; vertical-align: top; padding: 5px 7px; color: #16181B;
+.board td { --bg: #fff; --edge: #999; vertical-align: top; padding: 3px 6px; color: #16181B;
   background: var(--bg); border-inline-start: 3px solid var(--edge); border-radius: 2px;
   animation: cell-in .55s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i) * 55ms); }
 .board tr.group-start > * { box-shadow: inset 0 2px 0 #16181B; }
 .board .skill-forklift { --bg: #F8E3C8; --edge: #B45309; }
 .board .skill-picker { --bg: #DDE8D5; --edge: #2F6B3A; }
 .board .skill-supervisor { --bg: #D9E3EE; --edge: #2B5A8A; }
-.board .person { display: block; line-height: 1.3; margin-bottom: 2px; }
-.board .person code { display: block; font-size: .62rem; color: #6B6F76; background: none;
-  padding: 0; }
+.board .person { display: block; line-height: 1.35; border-radius: 2px; padding: 0 3px;
+  margin: 0 -3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: opacity .15s, background .15s; cursor: default; }
 .board .empty { color: #6B6F76; }
 .board td.changed { --bg: #FFE29A; --edge: #16181B; font-weight: 600;
   animation: cell-in .55s cubic-bezier(.2,.7,.2,1) both, pulse 1.3s ease-out 3;
@@ -88,6 +104,47 @@ STYLE = """
 .legend span { padding: 2px 9px; border-radius: 2px; color: #16181B;
   border-inline-start: 3px solid var(--edge); background: var(--bg); }
 
+/* Board and roster side by side; hovering a person lights up the same person in both. */
+.sched { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+.sched .board-wrap { flex: 1 1 620px; min-width: 0; }
+.sched:has(.roster li:hover) .board .person,
+.sched:has(.board .person:hover) .board .person { opacity: .22; }
+.roster { flex: 0 0 300px; font-size: .74rem; line-height: 1.2; background: #fff;
+  border-radius: 3px; padding: 6px 6px 4px; border: 1px solid #D3CCBE; }
+.roster-head { display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0 4px 4px; }
+.roster-head .ttl { font-family: 'Secular One', sans-serif; font-size: .95rem; }
+.roster-head .cnt { color: #6B6F76; font-size: .68rem; }
+.roster ul { list-style: none; margin: 0; padding: 0; }
+.roster li, .roster .row-head { display: grid; grid-template-columns: 1fr auto 2.6rem;
+  align-items: center; gap: 6px; padding: 1px 4px; border-radius: 2px; cursor: default;
+  height: 19px;
+  transition: background .15s, color .15s; }
+.roster li { animation: cell-in .45s both; }
+.roster .row-head { color: #6B6F76; font-size: .62rem; }
+.roster .row-head .days span { width: 15px; text-align: center; }
+.roster li:hover { background: #16181B; color: #F3F1EC; }
+.roster li.idle .nm { color: #8A8E95; }
+.roster .who { display: flex; align-items: center; gap: 3px; overflow: hidden;
+  white-space: nowrap; }
+.roster .nm { overflow: hidden; text-overflow: ellipsis; margin-inline-start: 3px; }
+.roster .dot { width: 7px; height: 7px; border-radius: 50%; flex: none;
+  background: var(--edge); }
+.roster .days { display: flex; gap: 2px; }
+.roster .days b { width: 15px; height: 15px; border-radius: 2px; background: #EFECE5;
+  font-size: .62rem; line-height: 15px; text-align: center; font-weight: 600; }
+.roster .days b.on { background: var(--edge); color: #fff; }
+.roster .days b.off { background: repeating-linear-gradient(-45deg, #D3CCBE 0 2px,
+  #EFECE5 2px 4px); }
+.roster .load { position: relative; font-family: 'JetBrains Mono', monospace;
+  font-size: .62rem; text-align: center; direction: ltr; }
+.roster .load .bar { position: absolute; inset: auto 0 -1px 0; height: 2px;
+  background: linear-gradient(90deg, #B45309 calc(var(--load) * 100%), #E7E3D9 0); }
+.roster li.full .load { color: #B45309; font-weight: 600; }
+.roster .dot.skill-forklift, .roster .days b.skill-forklift { --edge: #B45309; }
+.roster .dot.skill-picker, .roster .days b.skill-picker { --edge: #2F6B3A; }
+.roster .dot.skill-supervisor, .roster .days b.skill-supervisor { --edge: #2B5A8A; }
+
 /* Chat messages and the status badge slide in once, when they first appear. */
 [class*="st-key-msg_"] { animation: msg-in .45s ease-out both; }
 .st-key-validity { animation: pop .5s cubic-bezier(.3,1.6,.5,1) both; }
@@ -95,7 +152,8 @@ STYLE = """
 @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hazard, .board td, [class*="st-key-msg_"], .st-key-validity { animation: none !important; }
+  .rig, .board td, .roster li, [class*="st-key-msg_"],
+  .st-key-validity { animation: none !important; }
 }
 </style>
 """
@@ -110,6 +168,57 @@ LEGEND = (
 )
 
 
+# Drawn facing left: it drives in the reading direction of the Hebrew page.
+_FORKLIFT_SVG = """
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 58">
+<style>
+.wheel { transform-box: fill-box; transform-origin: center; animation: spin .7s linear infinite; }
+.carriage { animation: lift 16s ease-in-out infinite; }
+.beacon { animation: blink .9s steps(2, start) infinite; }
+.puff { transform-box: fill-box; transform-origin: center; animation: puff 1.4s ease-out infinite; }
+.p2 { animation-delay: .7s; }
+@keyframes spin { to { transform: rotate(-360deg); } }
+@keyframes lift { 0%, 22% { transform: translateY(0); } 36%, 62% { transform: translateY(-17px); }
+  76%, 100% { transform: translateY(0); } }
+@keyframes blink { to { opacity: .15; } }
+@keyframes puff { from { opacity: .55; transform: translate(0, 0) scale(.6); }
+  to { opacity: 0; transform: translate(14px, -10px) scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+  <circle class="puff" cx="103" cy="20" r="3" fill="#B9B3A6"/>
+  <circle class="puff p2" cx="103" cy="20" r="3" fill="#B9B3A6"/>
+  <rect x="99" y="21" width="3" height="8" fill="#3B3F45"/>
+  <g class="carriage">
+    <rect x="2" y="44" width="22" height="3" fill="#3B3F45"/>
+    <rect x="3" y="40" width="20" height="4" fill="#8A5A2B"/>
+    <rect x="4" y="27" width="9" height="13" fill="#C9894B" stroke="#8A5A2B"/>
+    <rect x="13" y="31" width="9" height="9" fill="#D9A066" stroke="#8A5A2B"/>
+    <rect x="22" y="14" width="3" height="33" fill="#3B3F45"/>
+  </g>
+  <rect x="25" y="6" width="4" height="44" fill="#16181B"/>
+  <path d="M29 30 H76 L80 22 H96 Q100 22 100 27 V46 Q100 50 96 50 H29 Z" fill="#F2B544"
+        stroke="#16181B" stroke-width="1.5"/>
+  <rect x="83" y="25" width="13" height="21" rx="2" fill="#16181B"/>
+  <path d="M38 30 L44 8 H74 L76 30" fill="none" stroke="#16181B" stroke-width="2.4"/>
+  <rect x="42" y="6" width="34" height="3" rx="1" fill="#16181B"/>
+  <rect class="beacon" x="56" y="1" width="6" height="5" rx="2" fill="#F97316"/>
+  <circle cx="57" cy="17" r="4" fill="#16181B"/>
+  <path d="M53 30 Q57 21 62 23 L64 30 Z" fill="#2B5A8A"/>
+  <rect x="31" y="36" width="44" height="2" fill="#16181B" opacity=".35"/>
+  <g class="wheel"><circle cx="42" cy="49" r="8" fill="#16181B"/>
+    <circle cx="42" cy="49" r="3" fill="#B9B3A6"/><rect x="41" y="42" width="2" height="4"
+    fill="#B9B3A6"/></g>
+  <g class="wheel"><circle cx="88" cy="50" r="7" fill="#16181B"/>
+    <circle cx="88" cy="50" r="2.6" fill="#B9B3A6"/><rect x="87" y="44" width="2" height="3"
+    fill="#B9B3A6"/></g>
+</svg>
+"""
+# st.html strips inline <svg>, so the drawing travels as an image with its own animations.
+FORKLIFT = ('<img alt="" src="data:image/svg+xml;base64,'
+            f'{base64.b64encode(_FORKLIFT_SVG.encode()).decode()}">')
+MAX_WEEKS_AHEAD = 52
+
+
 @st.cache_resource
 def _config():
     return load_config()
@@ -118,6 +227,51 @@ def _config():
 def _week_label(week: str) -> str:
     d = date.fromisoformat(week)
     return f"שבוע {d.day}/{d.month}"
+
+
+def _set_week(week: str) -> None:
+    st.session_state.week = week
+    st.session_state.week_pick = date.fromisoformat(week)
+
+
+def _shift_week(days: int) -> None:
+    _set_week((date.fromisoformat(st.session_state.week) + timedelta(days=days)).isoformat())
+
+
+def _picked_week() -> None:
+    picked = st.session_state.week_pick
+    if picked:
+        _set_week(week_start_of(picked.isoformat()))
+
+
+def _week_nav(cfg) -> None:
+    """Any week from this one on: arrows, a date picker and the weeks the session has data for."""
+    first = date.fromisoformat(week_start_of(cfg.today))
+    last = first + timedelta(weeks=MAX_WEEKS_AHEAD)
+    if "week_request" in st.session_state:  # the agent worked on a week: show it
+        _set_week(st.session_state.pop("week_request"))
+    if "week" not in st.session_state:
+        _set_week(first.isoformat())
+    week = date.fromisoformat(st.session_state.week)
+    with st.container(horizontal=True, vertical_alignment="bottom", gap="small"):
+        st.button("", icon=":material/chevron_right:", help="השבוע הקודם",
+                  disabled=week <= first, on_click=_shift_week, args=(-7,), key="prev_week")
+        st.date_input("שבוע", key="week_pick", min_value=first, max_value=last,
+                      format="DD/MM/YYYY", on_change=_picked_week, width=140,
+                      label_visibility="collapsed",
+                      help="בחרו כל תאריך: הלוח עובר לשבוע (ראשון עד שבת) שבו הוא נמצא")
+        st.button("", icon=":material/chevron_left:", help="השבוע הבא",
+                  disabled=week >= last, on_click=_shift_week, args=(7,), key="next_week")
+        weeks = st.session_state.state.dataset.weeks
+        key = f"jump_{len(weeks)}"  # a new key when a week is opened: new options
+        st.session_state[key] = st.session_state.week if st.session_state.week in weeks else None
+        st.pills("שבועות עם נתונים", weeks, format_func=_week_label, key=key,
+                 label_visibility="collapsed", on_change=_jumped, args=(key,))
+
+
+def _jumped(key: str) -> None:
+    if st.session_state[key]:
+        _set_week(st.session_state[key])
 
 
 def _new_chat() -> None:
@@ -137,13 +291,6 @@ def _sidebar(cfg):
         default = next((i for i, m in enumerate(labels) if has_key[m]), 0)
         label = st.selectbox("מודל", labels, index=default,
                              format_func=lambda m: m if has_key[m] else f"{m} (אין מפתח)")
-        weeks = st.session_state.state.dataset.weeks
-        if "week_request" in st.session_state:
-            st.session_state.week = st.session_state.pop("week_request")
-        if st.session_state.get("week") not in weeks:
-            st.session_state.week = weeks[0]
-        st.segmented_control("שבוע לתצוגה", weeks, key="week", format_func=_week_label,
-                             required=True, width="stretch")
         st.button("שיחה חדשה", icon=":material/add_comment:", width="stretch",
                   on_click=_new_chat)
         st.caption("שיחה חדשה מאפסת גם שינויים שלא אושרו.")
@@ -232,84 +379,120 @@ def _ask(choice, cfg, text: str) -> None:
             break
 
 
-def _schedule_panel() -> None:
-    state: SchedulingState = st.session_state.state
-    week = st.session_state.week
-    check = validate_schedule(state, week)
+def _open_week(week: str) -> None:
+    result = st.session_state.state.open_week(week)
+    if "error" in result:
+        st.toast(result["error"], icon=":material/error:")
+    else:
+        st.toast(f"{_week_label(week)} נפתח: יש דרישות וזמינות, אפשר לבנות סידור",
+                 icon=":material/event_available:")
 
-    with st.container(horizontal=True, vertical_alignment="center"):
-        st.subheader(f"לוח {_week_label(week)}", icon=":material/calendar_month:",
-                     width="content")
+
+def _request(text: str) -> None:
+    st.session_state.pending_prompt = text
+
+
+def _schedule_panel(cfg) -> None:
+    state: SchedulingState = st.session_state.state
+    with st.container(horizontal=True, vertical_alignment="center", gap="medium"):
+        _week_nav(cfg)
+    week = st.session_state.week
+
+    if week not in state.dataset.weeks:
+        with st.container(border=True):
+            st.markdown(f"#### :material/event_upcoming: {_week_label(week)}: עוד אין נתונים")
+            st.caption("בקבצי הנתונים יש שני שבועות. לשבוע אחר ניצור דרישות וזמינות לפי אותם "
+                       "הרגלים (מי לא עובד בלילות, מי לא בשישי, ימי חופש אקראיים). הנתונים "
+                       "קבועים לכל שבוע ונשמרים רק בשיחה הזו; קבצי ה-CSV לא משתנים.")
+            st.button("פתח את השבוע", icon=":material/add_circle:", type="primary",
+                      on_click=_open_week, args=(week,))
+        return
+
+    check = validate_schedule(state, week)
+    has_schedule = "error" not in check
+    with st.container(horizontal=True, vertical_alignment="center", gap="small"):
+        st.markdown(f"**לוח {_week_label(week)}**", width="content")
         with st.container(key="validity", width="content"):
-            if "error" in check:
+            if not has_schedule:
                 st.badge("אין סידור", icon=":material/hourglass_empty:", color="gray")
             elif check["valid"]:
                 st.badge("עומד בכל החוקים", icon=":material/verified:", color="green")
             else:
                 st.badge(f"{check['violation_count']} הפרות", icon=":material/report:",
                          color="red")
+        if has_schedule:
+            board, n_changed = schedule_html(state, week)
+            st.badge(f"{len(state.current.get(week, []))} שיבוצים", color="gray")
+            st.badge(f"{n_changed} משבצות שונו", color="orange" if n_changed else "gray")
 
-    if "error" in check:
-        st.info("אין עדיין סידור לשבוע הזה. בקשו מהסוכן לבנות אחד.", icon=":material/info:")
-        return
+    if not has_schedule:
+        board, _ = schedule_html(state, week)
+        with st.container(horizontal=True, vertical_alignment="center"):
+            st.caption("אין עדיין סידור לשבוע הזה. ברשימת העובדים רואים כבר מי זמין.")
+            st.button("בקש מהסוכן לבנות סידור", icon=":material/smart_toy:", type="primary",
+                      on_click=_request,
+                      args=(f"בנה סידור לשבוע שמתחיל ב-{week} ובדוק שאין הפרות.",))
 
-    board, n_changed = schedule_html(state, week)
-    with st.container(horizontal=True):
-        st.metric("שיבוצים", len(state.current.get(week, [])), border=True)
-        st.metric("משבצות ששונו", n_changed, border=True)
-        st.metric("הפרות", check["violation_count"], border=True)
+    st.html(f'{hover_css(state)}<div class="sched"><div class="board-wrap">{board}{LEGEND}'
+            f'</div>{roster_html(state, week)}</div>')
 
-    st.html(f'<div class="board-wrap">{board}</div>{LEGEND}')
-
-    if not check["valid"]:
+    if has_schedule and not check["valid"]:
         st.error("\n".join(f"- {violation_text(state, v)}" for v in check["violations"]),
                  title="הסידור לא חוקי", icon=":material/gpp_bad:")
 
-    c1, c2 = st.columns(2)
-    with c1:
-        if st.button("אשר סידור", icon=":material/task_alt:", type="primary",
-                     disabled=not check["valid"], width="stretch"):
-            st.session_state.saved_path = state.save_confirmed(week)
-            st.toast("הסידור נשמר", icon=":material/check_circle:")
-    with c2:
-        st.download_button("הורדת CSV", schedule_csv(state, week), icon=":material/download:",
-                           file_name=f"schedule_{week}.csv", mime="text/csv", width="stretch")
-    if st.session_state.saved_path:
-        st.success(f"נשמר בקובץ `{st.session_state.saved_path.name}`", icon=":material/save:")
+    if has_schedule:
+        c1, c2 = st.columns(2)
+        with c1:
+            if st.button("אשר סידור", icon=":material/task_alt:", type="primary",
+                         disabled=not check["valid"], width="stretch"):
+                st.session_state.saved_path = state.save_confirmed(week)
+                st.toast("הסידור נשמר", icon=":material/check_circle:")
+        with c2:
+            st.download_button("הורדת CSV", schedule_csv(state, week),
+                               icon=":material/download:", file_name=f"schedule_{week}.csv",
+                               mime="text/csv", width="stretch")
+        if st.session_state.saved_path:
+            st.success(f"נשמר בקובץ `{st.session_state.saved_path.name}`",
+                       icon=":material/save:")
 
 
 def main() -> None:
     st.set_page_config(page_title="סוכן שיבוץ משמרות", page_icon=":material/warehouse:",
-                       layout="wide")
+                       layout="wide", initial_sidebar_state="collapsed")
     st.html(STYLE)
     if "state" not in st.session_state:
         _new_chat()
     cfg = _config()
     choice = _sidebar(cfg)
 
-    st.html(f'<div class="masthead"><div class="hazard"></div><div class="kicker">'
-            f"SHIFT DISPATCH · <b>{cfg.today}</b> · {choice.label}</div></div>")
+    st.html(f'<div class="masthead"><div class="lane"><div class="rig">{FORKLIFT}</div></div>'
+            f'<div class="kicker">SHIFT DISPATCH · <b>{cfg.today}</b> · {choice.label}</div>'
+            "</div>")
     st.title("סוכן שיבוץ משמרות")
 
-    chat_col, board_col = st.columns([1.55, 3], gap="large")
+    chat_col, board_col = st.columns([1, 3.3], gap="medium")
     with chat_col:
-        prompt = st.chat_input("כתבו בקשה, למשל: דנה לא יכולה ביום שני הבא",
-                               submit_mode="disable")
-        if not st.session_state.log:
-            slot = st.empty()
-            picked = slot.pills("הצעות", list(SUGGESTIONS), label_visibility="collapsed",
-                                wrap=True, width="stretch",
-                                key=f"suggest_{id(st.session_state.state)}")
-            if picked:
-                prompt = SUGGESTIONS[picked]
+        # The conversation scrolls inside its own box, so the page keeps the whole board.
+        with st.container(height=560, border=True, autoscroll=True, key="chat_box"):
+            prompt = st.session_state.pop("pending_prompt", None)
+            if not st.session_state.log and not prompt:
+                st.caption("נסו אחת מהבקשות, או כתבו משלכם:")
+                picked = st.pills("הצעות", list(SUGGESTIONS), label_visibility="collapsed",
+                                  key=f"suggest_{id(st.session_state.state)}")
+                if picked:
+                    prompt = SUGGESTIONS[picked]
+            _draw_log()
+            typed = None
             if prompt:
-                slot.empty()
-        _draw_log()
+                _ask(choice, cfg, prompt)
+        typed = st.chat_input("כתבו בקשה לסוכן", submit_mode="disable")
         if prompt:
-            _ask(choice, cfg, prompt)
-            st.rerun()  # redraw the sidebar and the board with the agent's changes
+            st.rerun()  # redraw the board with the agent's changes
+        if typed:
+            st.session_state.pending_prompt = typed
+            st.rerun()
     with board_col:
-        _schedule_panel()
+        _schedule_panel(cfg)
 
 
 main()

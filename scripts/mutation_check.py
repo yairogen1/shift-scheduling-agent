@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,7 +47,7 @@ MUTANTS: list[tuple[str, str, str, str]] = [
     ("m11", "date outside the week not reported",
      'if a["date"] not in day_index or a["shift"] not in SHIFTS:', 'if a["shift"] not in SHIFTS:'),
     ("m12", "validate_schedule always says valid",
-     '"valid": not violations,', '"valid": True,'),
+     '"valid": not live,', '"valid": True,'),
     ("m13", "rest rule ignores a night in the previous week",
      'if day == days[0] and "morning" in shifts and eid in night_before:', "if False:"),
     ("m14", "rest rule ignores a morning in the next week",
@@ -54,6 +55,12 @@ MUTANTS: list[tuple[str, str, str, str]] = [
     ("m15", "neighbouring days off by one (looks two days away)",
      "before, after = _shift_day(days[0], -1), _shift_day(days[-1], 1)",
      "before, after = _shift_day(days[0], -2), _shift_day(days[-1], 2)"),
+    ("m16", "a violation that already happened makes the plan invalid",
+     '"valid": not live,', '"valid": not violations,'),
+    ("m17", "every violation is filed under the past",
+     "live = [v for v in violations if v not in past]", "live = []"),
+    ("m18", "today counts as the past",
+     "    if day < today:", "    if day <= today:"),
 ]
 
 
@@ -82,9 +89,11 @@ def main() -> None:
     if code != 0:
         sys.exit("the unmutated suite must pass first")
     rows, killed = [], 0
-    for mid, what, _, _ in MUTANTS:
+    for mid, *_ in MUTANTS:
         mutated_source(mid)  # fail fast if the mutant no longer applies
-        code, secs = run_suite(mid)
+    with ThreadPoolExecutor(max_workers=3) as pool:  # each run is its own process
+        results = list(pool.map(run_suite, [m[0] for m in MUTANTS]))
+    for (mid, what, _, _), (code, secs) in zip(MUTANTS, results, strict=True):
         # pytest exit codes: 0 all passed, 1 some failed; anything else is an error worth seeing
         status = {0: "survived", 1: "killed"}.get(code, f"error (exit {code})")
         killed += status == "killed"

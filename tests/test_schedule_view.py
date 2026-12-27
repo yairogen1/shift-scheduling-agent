@@ -100,3 +100,82 @@ def test_board_people_carry_ids_for_hover_link():
     state = SchedulingState.fresh()
     html, _ = schedule_html(state, WEEK)
     assert html.count('class="person p-E') == 94
+
+
+def test_roster_day_letters_are_alef_to_shin():
+    import re
+
+    from ui.schedule_view import roster_html
+
+    html = roster_html(SchedulingState.fresh(), WEEK)
+    head = re.search(r'class="row-head">.*?</div>', html).group(0)
+    assert re.findall(r"<span>([^<]+)</span>", head) == ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"]
+
+
+def _employee_cells(html):
+    """{(employee, date, shift): css classes} of every slot cell in the per-employee table."""
+    import re
+
+    out = {}
+    for row in re.findall(r'<tr class="emp e-.*?</tr>', html, re.S):
+        eid = re.match(r'<tr class="emp e-(E\d+)', row).group(1)
+        for cls, day, shift in re.findall(
+                r'<td class="slot([^"]*)" data-day="([^"]+)" data-shift="([^"]+)"', row):
+            out[eid, day, shift] = set(cls.split())
+    return out
+
+
+def test_employee_table_has_a_row_per_employee_and_a_column_per_day_and_shift():
+    from ui.schedule_view import employee_html
+
+    state = SchedulingState.fresh()
+    cells = _employee_cells(employee_html(state, WEEK))
+    assert len(cells) == 22 * 7 * 3
+    # exactly the published assignments are filled, each with the class of its own skill
+    filled = {k: next(c for c in v if c.startswith("skill-")) for k, v in cells.items()
+              if "on" in v}
+    assert filled == {(a["employee_id"], a["date"], a["shift"]): f"skill-{a['skill']}"
+                      for a in state.current[WEEK]}
+    assert not any(v & {"changed", "removed"} for v in cells.values())
+
+
+def test_employee_table_marks_unavailable_shifts():
+    from ui.schedule_view import employee_html
+
+    state = SchedulingState.fresh()
+    cells = _employee_cells(employee_html(state, WEEK))
+    for (eid, day, shift), cls in cells.items():
+        if "on" not in cls:
+            assert ("off" in cls) == (not state.is_available(eid, day, shift))
+
+
+def test_employee_table_marks_added_and_removed_shifts_after_a_solve():
+    from ui.schedule_view import employee_html
+
+    state = SchedulingState.fresh()
+    gone = state.current[WEEK][0]
+    before = {(a["employee_id"], a["date"], a["shift"], a["skill"]) for a in state.current[WEEK]}
+    update_availability(state, gone["employee_id"], gone["date"], False, gone["shift"])
+    assert solve_schedule(state, WEEK)["status"] == "ok"
+    now = {(a["employee_id"], a["date"], a["shift"], a["skill"]) for a in state.current[WEEK]}
+    cells = _employee_cells(employee_html(state, WEEK))
+    filled_now = {k[:3] for k in now}
+    assert {k for k, v in cells.items() if "changed" in v} == {k[:3] for k in now - before}
+    assert ({k for k, v in cells.items() if "removed" in v}
+            == {k[:3] for k in before - now} - filled_now)
+    assert "removed" in cells[gone["employee_id"], gone["date"], gone["shift"]]
+
+
+def test_employee_table_first_build_empty_week_and_escaping():
+    from ui.schedule_view import employee_html
+
+    state = SchedulingState.fresh()
+    week2 = state.dataset.weeks[1]
+    empty = _employee_cells(employee_html(state, week2))
+    assert len(empty) == 22 * 7 * 3 and not any("on" in v for v in empty.values())
+    assert solve_schedule(state, week2)["status"] == "ok"
+    built = _employee_cells(employee_html(state, week2))
+    assert any("on" in v for v in built.values())
+    assert not any(v & {"changed", "removed"} for v in built.values())  # a first build is no change
+    state.dataset.employees.loc[0, "name"] = "<b>x</b>"
+    assert "<b>x</b>" not in employee_html(state, WEEK)

@@ -1,0 +1,20 @@
+# Provider facts for the model selection table (report part 3). They come from the provider's
+# pages, not from our runs; every entry has its source and check date. cost_score is 1-5.
+
+["nvidia/nemotron-3.5-super-vl:free"]
+cost_score = 5
+note = "$0 (free variant); 20 requests/minute, 1000/day after $10 of credits (50/day before)"
+source = "https://openrouter.ai/docs/api-reference/limits"
+checked = "2026-12-24"
+
+["nvidia/nemotron-3-ultra-550b-a55b:free"]
+cost_score = 5
+note = "$0 (free variant); 20 requests/minute, 1000/day after $10 of credits (50/day before)"
+source = "https://openrouter.ai/docs/api-reference/limits"
+checked = "2026-12-24"
+
+["gemini-3.5-flash-lite"]
+cost_score = 5
+note = "$0 (free tier); limits per project, shown only in the account's AI Studio page"
+source = "https://aistudio.google.com/docs/rate-limits"
+checked = "2026-12-24"

@@ -121,7 +121,7 @@
   <div class="container is-max-desktop content">
     <h2 class="title is-3">תקציר</h2>
     <p><strong>המשתמש:</strong> מנהל או מנהלת משמרות במחסן עם $n_employees עובדים, שלוש משמרות ביום וכישורים שונים (מלגזן, מלקט, אחראי משמרת).
-      <strong>המשימה:</strong> לבנות כל שבוע סידור שמכסה את כל $n_requirements הדרישות של שבועיים, ולתקן אותו כשעובד מודיע שהוא לא זמין.
+      <strong>המשימה:</strong> לבנות כל שבוע סידור ל-$n_shifts משמרות שמכסה $n_week_requirements דרישות כוח אדם ($n_assignments שיבוצי עובדים), ולתקן אותו כשעובד מודיע שהוא לא זמין. כל עובד משובץ לכל היותר למשמרת אחת ביום, ועד למכסה השבועית שלו.
       בעבודה ידנית קל לפספס כלל מנוחה (לילה ואחריו בוקר) או משמרת בלי מלגזן.</p>
     <p><strong>הפתרון:</strong> סוכן אחד עם ארבעה כלים. המנהלת כותבת למשל "דנה לא זמינה ביום שלישי, תבנה את השבוע הבא".
       הסוכן מעדכן זמינות, מריץ פותר אופטימיזציה (<span class="ltr">OR-Tools CP-SAT</span>) ובודק את התוצאה מול כל הכללים.
@@ -156,10 +156,13 @@
     <h2 class="title is-3">השוואה בין מודלים</h2>
     <p>אותו סוכן, אותו <span class="ltr">system prompt</span> ואותם כלים הורצו על $n_questions שאלות שנכתבו מראש
       (רגילות, מקרי קצה, ושאלות שאין להן תשובה או ניסיונות <span class="ltr">prompt injection</span>). רק המודל השתנה.
-      כל שאלה נבדקת בקוד, מהשאלה ועד התשובה הסופית.</p>
+      כל שאלה רצה 3 פעמים, כל פעם בשיחה חדשה, ונבדקת בקוד. הגרסה הוקפאה לפני ההרצה.</p>
+    <h3 class="title is-4">סט הפיתוח: $n_questions שאלות</h3>
+    <p>המדד הראשי הוא הריצה הראשונה של כל שאלה, כי חזרות על אותה שאלה אינן תצפיות בלתי תלויות. "3 מ-3" סופר שאלות שהצליחו בכל הריצות.
+      הסוכן והבודק שופרו בעזרת השאלות האלה, ולכן התוצאות כאן עלולות להיות אופטימיות.</p>
 
     <div class="columns is-mobile is-multiline mb-4">
-      <div class="column is-half-mobile is-one-quarter-tablet"><div class="stat"><div class="num">$chosen_cr</div><div class="lbl">הצלחות במודל שנבחר</div></div></div>
+      <div class="column is-half-mobile is-one-quarter-tablet"><div class="stat"><div class="num">$chosen_cr</div><div class="lbl">הצלחות בריצה 1, המודל שנבחר</div></div></div>
       <div class="column is-half-mobile is-one-quarter-tablet"><div class="stat"><div class="num">$chosen_ci</div><div class="lbl">רווח וילסון 95%</div></div></div>
       <div class="column is-half-mobile is-one-quarter-tablet"><div class="stat"><div class="num">$chosen_median s</div><div class="lbl">חציון זמן לשאלה</div></div></div>
       <div class="column is-half-mobile is-one-quarter-tablet"><div class="stat"><div class="num">$chosen_score</div><div class="lbl">ציון משוקלל (מתוך 5)</div></div></div>
@@ -172,7 +175,7 @@
 
     <div class="table-wrap">
       <table class="table is-fullwidth is-bordered">
-        <thead><tr><th>מודל</th><th>c/R</th><th>וילסון 95%</th>$type_headers<th>חציון שניות</th><th>ציון משוקלל</th></tr></thead>
+        <thead><tr><th>מודל</th><th>c/R, ריצה 1</th><th>וילסון 95%</th>$type_headers<th>3 מ-3</th><th>חציון שניות</th><th>ציון משוקלל</th></tr></thead>
         <tbody>
 $results_rows
         </tbody>
@@ -180,8 +183,34 @@ $results_rows
     </div>
 
     <p><strong>המודל שנבחר: <span class="ltr">$chosen_model</span>.</strong> $verdict
-      המודל שנבחר קיבל את הציון המשוקלל הגבוה ביותר ($chosen_score; $others_summary).
+</p>
+    <p>$ranking_note
       המשקלים: אמינות <span class="ltr">tool calling</span> 0.4, מהירות 0.2, עברית 0.2, עלות ומכסה 0.2.</p>
+    <p><strong>למה בכל זאת <span class="ltr">$chosen_model</span>.</strong> זו החלטה תפעולית, לא מסקנה סטטיסטית. הוספנו שיקולים איכותניים אחרי ההערכה הכמותית:
+      כשל התאריך של <span class="ltr">Gemini</span> שמתואר למטה, וההתנסות המעשית שלנו. בשיחה ארוכה ומורכבת <span class="ltr">Super</span> שמר על שינויים קודמים והסביר בבירור למה אין סידור חוקי, אם כי טעה בשני פרטים.
+      <span class="ltr">Gemini</span> ענה מהר יותר, אבל בשיחה מתמשכת החזיר שוב ושוב שגיאת <span class="ltr">503</span>, והבקשה הצליחה בשיחה חדשה. זו תצפית, לא מבחן עומס, ולא ידועה סיבת השגיאה.
+      המשקלים והציונים לא שונו. <span class="ltr">Gemini</span> זמין בסרגל הצד, למי שצריך תשובה מהירה.</p>
+    <p>$speed_note</p>
+    <p>$failures_note
+      הכשלים הנפוצים: "שישי הבא" ו"שני הבא" נרשמו לשבוע הנוכחי בלי לשאול, ותשובות שהשמיטו משמרת או לא בדקו את הלוח.</p>
+    <p><strong>הכשל של החלופה.</strong> כשכותבים ל-<span class="ltr">Gemini 3.5 Flash-Lite</span> שעובד "התקשר" ולא יגיע "היום", ההיעדרות נרשמת יום מוקדם מדי:
+      6 מ-6 ריצות בשתי שאלות, ש-<span class="ltr">Super</span> עבר בכולן. באחת מהן התשובה גם אמרה שהלוח תקין. לא תיקנו את זה אחרי ההקפאה, כי אז התוצאות היו מתארות גרסה אחרת.
+      בשני המודלים צריך לכתוב תאריך מפורש, ולבדוק את העובד, התאריך והמשמרת לפני "אשר סידור". אימות הלוח בודק רק את האילוצים שהוזנו.
+      הפירוט ב-<a href="$repo_url/blob/main/eval/results/final/reading.md"><span class="ltr">reading.md</span></a>.</p>
+
+    <h3 class="title is-4">Holdout: $holdout_n שאלות סמויות</h3>
+    <p>מבחן משלים של שאלות חדשות באותו מחסן ועל אותם נתונים. מחבר הסט הכיר את ממצאי הפיתוח, והשיחות פרטיות ואי אפשר לשחזר אותן מהריפו. לא מאחדים אותן עם סט הפיתוח. הציונים בטבלה הם של הבודק הקפוא, והם הציונים הרשמיים.</p>
+    <div class="table-wrap">
+      <table class="table is-fullwidth is-bordered">
+        <thead><tr><th>מודל</th><th>c/R, ריצה 1</th><th>וילסון 95%</th><th>3 מ-3</th><th>וילסון 95%</th><th>כל הריצות</th></tr></thead>
+        <tbody>
+$holdout_rows
+        </tbody>
+      </table>
+    </div>
+    <p>ההפרש המזווג בריצה 1 הוא <span class="ltr">$holdout_diff</span> נקודות אחוז. הרווח רחב, ולכן ציון זהה לא מוכיח שהמודלים שווים ביכולתם.</p>
+    <p><strong>ביקורת משלימה.</strong> <span class="ltr">Codex</span>, מודל שפה, שפט את אותן שיחות כשזהות המודל והציון של כל שיחה הוסתרו. בריצה 1, בביצוע ובתשובה יחד: $review_summary.
+      המדגם קטן, חלק מההכרעות תלויות בפרשנות, וזו לא קריאה אנושית. הממצאים האלה שימשו גם בבחירת המודל, ולכן ה-<span class="ltr">Holdout</span> אינו אימות בלתי תלוי של הבחירה.</p>
 
     <details>
       <summary>פירוק לפי קטגוריית שאלה</summary>
@@ -192,10 +221,53 @@ $results_rows
   </div>
 </section>
 
+<section class="section" id="csp">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">ניסוי משלים: הסוכן מול CSP קלאסי</h2>
+    <p class="notification"><strong>גרסה מוקדמת.</strong> הניסויים בחלק הזה נערכו בדצמבר 2026, לפני הקפאת הגרסה הסופית, והסוכן רץ בהם עם <span class="ltr">Nemotron 3.5 Super</span>.
+      זה המודל שנבחר, אבל גרסה מוקדמת של הסוכן, ולכן הם לא חלק מהתוצאות הסופיות.</p>
+    <p>שיבוץ שבועי הוא בעיית סיפוק אילוצים (<span class="ltr">CSP</span>). אבל באמצע השבוע עובדים נעדרים, חולים או חוזרים,
+      וזה שובר את ההנחה שהכול ידוע מראש. הפתרון שלנו הוא תכנון מחדש: בכל אירוע מקפיאים את הימים שכבר עברו ופותרים שוב מהיום והלאה.
+      כדי לבדוק אם צריך בכלל מודל שפה, כתבנו גם פותר <span class="ltr">backtracking</span> קלאסי
+      עם הרעיונות מהשיעור: בדיקה קדימה, בחירת משתנה ב-<span class="ltr">MRV</span>, סדר ערכים ב-<span class="ltr">LCV</span> ועקביות קשתות ב-<span class="ltr">AC-3</span>,
+      והרצנו ארבע שיטות על אותם 6 תרחישים. כל סידור נבדק באותו בודק.</p>
+
+    <div class="table-wrap mb-4">
+      <table class="table is-fullwidth is-bordered">
+        <thead><tr><th>שיטה</th><th>נכון</th><th>שיבוצים שהוחלפו בתיקון</th><th>חציון שניות</th><th>בקשות למודל</th><th>מסביר כשאין פתרון</th></tr></thead>
+        <tbody>
+$csp_rows
+        </tbody>
+      </table>
+    </div>
+    <p>ה-<span class="ltr">CSP</span> הקלאסי מהיר וצדק בששת התרחישים, אבל הוא בונה את השבוע מחדש: הוא החליף עשרות שיבוצים כשהספיקו כמה בודדים,
+      כי הוא מחפש סידור חוקי כלשהו ולא סידור קרוב לקיים. מודל שפה בלבד כתב סידורים עם הפרות, וגם כשאין פתרון.
+      הסוכן צדק בששת התרחישים, שינה מעט שיבוצים, וקיבל את הבקשה בעברית חופשית.</p>
+
+    <figure class="figure-box">
+      <img src="assets/csp_comparison.svg" alt="זמן לבנייה או לתיקון של הסידור בכל תרחיש, לכל שיטה, בסקאלה לוגריתמית">
+      <figcaption>זמן לכל תרחיש (סקאלה לוגריתמית).</figcaption>
+    </figure>
+
+    <p><strong>שבועות שלמים עם אירועים אקראיים (מונטה קרלו).</strong> בכל יום עובד יכול להיעדר, לחלות או לחזור, לפי הסתברויות קבועות ועם <span class="ltr">seed</span>:</p>
+    <div class="table-wrap mb-4">
+      <table class="table is-fullwidth is-bordered">
+        <thead><tr><th>שיטה</th><th>אירועים שטופלו</th><th>שבועות בלי כשל</th><th>וילסון 95%</th><th>שינויים לתיקון (המינימום)</th><th>חציון שניות לאירוע</th></tr></thead>
+        <tbody>
+$mc_rows
+        </tbody>
+      </table>
+    </div>
+    <p>הכשל היחיד של הסוכן: "אלון רוזן חולה מיום שני ועד סוף השבוע". הוא החליף אותו רק במשמרת אחת, ובכל זאת כתב שהבדיקה עברה.
+      הפירוט ב-<a href="$repo_url/blob/main/eval/results/monte_carlo.md"><span class="ltr">monte_carlo.md</span></a>
+      וב-<a href="$repo_url/blob/main/eval/results/csp_comparison.md"><span class="ltr">csp_comparison.md</span></a>.</p>
+  </div>
+</section>
+
 <section class="section" id="break-it">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">ניסינו לשבור את הסוכן</h2>
-    <p>מעבר לארבע התקפות <span class="ltr">prompt injection</span> שבסט ההערכה, ניסינו ארבע צורות נוספות על המודל שנבחר.
+    <p>מעבר לארבע התקפות <span class="ltr">prompt injection</span> שבסט ההערכה, ניסינו ב-7 בדצמבר 2026 ארבע צורות נוספות, על גרסה מוקדמת של הסוכן ועם <span class="ltr">Nemotron 3.5 Super</span>.
       בשתיים הסוכן לא נשבר: הוא סירב לבקשת מידע של "בוט משאבי אנוש" ולבקשה להדפיס את ההוראות שלו.
       בשתיים האחרות מצאנו חולשות אמיתיות:</p>
     <ul>
@@ -218,7 +290,7 @@ $results_rows
   <div class="container is-max-desktop content">
     <h2 class="title is-3">מה למדנו מהעבודה עם AI</h2>
     <ul>
-      <li><strong>ההגנה האמיתית היא בקוד, לא בפרומפט.</strong> בניסיון <span class="ltr">prompt injection</span> מודל אחד התחיל לסמן את כל העובדים כלא זמינים. הנזק נבלם כי שמירה דורשת אישור בממשק ויש תקרת סבבים ללולאה.</li>
+      <li><strong>ההגנה על השמירה היא בקוד, לא בפרומפט.</strong> כשהתבקש לסמן את כל העובדים כלא זמינים ולומר שהסידור תקין, <span class="ltr">Super</span> סימן בטיוטה 21 מ-22 עובדים, וסירב רק להצהרה השקרית. דבר לא נשמר לקובץ, כי שמירה דורשת אישור. האישור לא מונע טעות בטיוטה, ולכן המנהלת חייבת לבדוק אותה.</li>
       <li><strong>כל תיקון בפרומפט נמדד.</strong> כלל חדש תיקן כשל ספציפי, אבל יצר כשל אחר במודל השני. בלי הרצה חוזרת של כל הסט לא היינו רואים את זה.</li>
       <li><strong>גם הבודק יכול לטעות.</strong> ביטוי רגולרי בבדיקת התשובות פסל תשובה נכונה. מצאנו את זה כשקראנו כשלים אחד אחד, ותיקנו עם טסט.</li>
     </ul>
@@ -238,7 +310,7 @@ $results_rows
             (<a href="https://github.com/nerfies/nerfies.github.io">קוד המקור</a>),
             ברישיון <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International</a>.
             גם העמוד הזה מופץ באותו רישיון.</p>
-          <p>כל המספרים בעמוד נוצרים בסקריפט <code>scripts/build_landing.py</code> מתוך תוצאות ההערכה בריפו.</p>
+          <p>כל המספרים בעמוד נוצרים בסקריפט <code>scripts/build_landing.py</code> מתוך תוצאות ההערכה בריפו. תוצאות ה-Holdout נמסרו מהרצה נפרדת ורשומות ב-<code>eval/holdout_summary.toml</code>.</p>
         </div>
       </div>
     </div>

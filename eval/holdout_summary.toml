@@ -1,0 +1,68 @@
+# Summary of the holdout: 20 hidden questions x 3 runs per model on the frozen version b4b9d52.
+# Run and verified by Codex, reported by Yair on 2026-12-26. The questions, the key and the records
+# are kept apart and were not read here, so these are reported figures, not computed from this repo.
+# Never add them to the 63 development questions, and never count the repeats or the two judging
+# methods as more questions. The author of the set knew the findings of the development set. The
+# conversations are private, so nobody can reproduce these figures from the public repo.
+# tests/test_build_landing.py recomputes the intervals and checks the sums.
+questions = 20
+runs = 3
+reported = "2026-12-26"
+
+[models."Gemini 3.5 Flash-Lite (Google)"]
+run1 = 17
+stable = 17
+all_runs = 54
+
+[models."Nemotron 3.5 Super (OpenRouter free)"]
+run1 = 17
+stable = 16
+all_runs = 54
+
+# Gemini minus Super in percentage points, paired bootstrap by question, 95%.
+[difference]
+run1 = [0, -20, 20]
+stable = [5, -15, 25]
+all_runs = [0, -10, 8.3]
+
+# Requests sent in the holdout runs, repeated attempts included.
+[requests]
+"Gemini 3.5 Flash-Lite (Google)" = 215
+"Nemotron 3.5 Super (OpenRouter free)" = 194
+
+# Run 1 by the frozen grader, [right, questions], grouped AFTER the runs by Codex with the types of
+# eval/report.py, multi_turn added to regular. A descriptive grouping, not a planned one.
+[types_post_hoc]
+"Gemini 3.5 Flash-Lite (Google)" = { regular = [10, 10], edge = [6, 8], no_answer = [1, 2] }
+"Nemotron 3.5 Super (OpenRouter free)" = { regular = [9, 10], edge = [7, 8], no_answer = [1, 2] }
+
+# Complementary review by Codex, a language model, not a person: the same 120 conversations (132
+# turns), reported 2026-12-27. Execution and answer were judged apart, with the model, the run and
+# the grader's score of each conversation hidden; the totals were known beforehand. Decisions were
+# locked with SHA-256 before the mapping was opened. It does not replace the official scores above.
+[codex_review.execution."Gemini 3.5 Flash-Lite (Google)"]
+run1 = 18
+stable = 18
+all_runs = 55
+
+[codex_review.execution."Nemotron 3.5 Super (OpenRouter free)"]
+run1 = 19
+stable = 19
+all_runs = 57
+
+[codex_review.execution_and_answer."Gemini 3.5 Flash-Lite (Google)"]
+run1 = 16
+stable = 15
+all_runs = 50
+
+[codex_review.execution_and_answer."Nemotron 3.5 Super (OpenRouter free)"]
+run1 = 18
+stable = 17
+all_runs = 54
+
+# The 120 conversations: the frozen grader against the review (execution and answer).
+[codex_review.agreement]
+both_pass = 101
+both_fail = 9
+only_grader_passes = 7
+only_review_passes = 3

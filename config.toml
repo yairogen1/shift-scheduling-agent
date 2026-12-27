@@ -11,6 +11,10 @@ today = "2027-01-03"
 now_shift = "morning"
 max_steps = 12         # tool-calling rounds per user message; a week of absences, one a step, needs 11
 temperature = 0.0
+# The models the app offers, by label; the first one is the default. This is the only place that
+# says which model was chosen: the app, the landing page and the video read it from here. Yair chose
+# Super on 2026-12-27. The weighted score still ranks Gemini first (docs/model_recommendation.md).
+shown_models = ["Nemotron 3.5 Super (OpenRouter free)", "Gemini 3.5 Flash-Lite (Google)"]
 
 [providers.groq]
 base_url = "https://api.groq.com/openai/v1"
@@ -24,8 +28,8 @@ api_key_env = "OPENROUTER_API_KEY"
 base_url = "https://generativelanguage.googleapis.com/v1beta/openai/"
 api_key_env = "GEMINI_API_KEY"
 
-# Candidates for the comparison. The first entry is the app default: Nemotron 3.5 Super,
-# chosen in the report (part 3, scripts/model_selection.py). Checked 2026-12-06.
+# Every model that was tried. The app shows only shown_models (above); the other entries stay so
+# that earlier experiments can be repeated. Checked 2026-12-06.
 [[models]]
 label = "Nemotron 3.5 Super (OpenRouter free)"
 provider = "openrouter"

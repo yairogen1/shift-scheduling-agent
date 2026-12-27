@@ -24,6 +24,7 @@ from agent.prompt import build_system_prompt
 from tools.data import week_start_of
 from tools.state import SchedulingState
 from tools.validate import validate_schedule
+from ui.model_choice import first_with_key, shown_models
 from ui.schedule_view import (
     employee_html,
     hover_css,
@@ -362,11 +363,14 @@ def _sidebar(cfg):
     with st.sidebar:
         st.subheader("מוקד שיבוץ", icon=":material/warehouse:")
         st.caption("סוכן עם 4 כלים: קריאת סידור, עדכון זמינות, פותר אופטימיזציה ובדיקת חוקים.")
-        labels = [m.label for m in cfg.models]
-        has_key = {m.label: bool(get_api_key(m)) for m in cfg.models}
-        default = next((i for i, m in enumerate(labels) if has_key[m]), 0)
-        label = st.selectbox("מודל", labels, index=default,
+        shown = shown_models()
+        labels = [m.label for m in shown]
+        has_key = {m.label: bool(get_api_key(m)) for m in shown}
+        label = st.selectbox("מודל", labels, index=first_with_key(labels, has_key),
                              format_func=lambda m: m if has_key[m] else f"{m} (אין מפתח)")
+        if not has_key[label]:
+            st.warning(f"אין מפתח למודל הזה. יש להגדיר `{cfg.model(label).api_key_env}` "
+                       "ב-Secrets או לבחור מודל אחר.")
         st.button("שיחה חדשה", icon=":material/add_comment:", width="stretch",
                   on_click=_new_chat)
         st.caption("שיחה חדשה מאפסת גם שינויים שלא אושרו.")

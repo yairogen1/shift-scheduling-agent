@@ -35,12 +35,12 @@
     <text x="545" y="68" font-family="Menlo, monospace" font-size="11">agent/loop.py</text>
     <text x="545" y="88">system prompt + history</text>
     <text x="545" y="104">+ 4 tool definitions;</text>
-    <text x="545" y="120">stops on answer or 8 steps</text>
+    <text x="545" y="120">stops on answer or 12 rounds</text>
 
     <text x="780" y="52" font-weight="bold">LLM</text>
     <text x="780" y="72">Nemotron 3.5 Super</text>
-    <text x="780" y="88">(default; or Ultra)</text>
-    <text x="780" y="108">OpenRouter, free tier,</text>
+    <text x="780" y="88">or Gemini 3.5 Flash-Lite</text>
+    <text x="780" y="108">free tiers,</text>
     <text x="780" y="122">OpenAI-compatible API</text>
 
     <text x="545" y="222" font-weight="bold">4 tools</text>

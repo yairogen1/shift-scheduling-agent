@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="434" viewBox="0 0 600 434" font-family="Helvetica, Arial, sans-serif" font-size="12">
+<rect width="600" height="434" fill="#fcfcfb"/>
+<text x="150" y="20" font-size="14" font-weight="600" fill="#0b0b0b">Accuracy by category, run 1 (dot = c/R, line = Wilson 95%)</text>
+<circle cx="155" cy="38" r="5" fill="#2a78d6"/><text x="164" y="42" fill="#52514e">Gemini 3.5 Flash-Lite (Google)</text>
+<circle cx="403" cy="38" r="5" fill="#eb6834"/><text x="412" y="42" fill="#52514e">Nemotron 3.5 Super (OpenRouter free)</text>
+<line x1="150" x2="150" y1="58" y2="394" stroke="#e4e3df" stroke-width="1"/><text x="150" y="410" text-anchor="middle" fill="#52514e">0%</text>
+<line x1="255.0" x2="255.0" y1="58" y2="394" stroke="#e4e3df" stroke-width="1"/><text x="255.0" y="410" text-anchor="middle" fill="#52514e">25%</text>
+<line x1="360.0" x2="360.0" y1="58" y2="394" stroke="#e4e3df" stroke-width="1"/><text x="360.0" y="410" text-anchor="middle" fill="#52514e">50%</text>
+<line x1="465.0" x2="465.0" y1="58" y2="394" stroke="#e4e3df" stroke-width="1"/><text x="465.0" y="410" text-anchor="middle" fill="#52514e">75%</text>
+<line x1="570.0" x2="570.0" y1="58" y2="394" stroke="#e4e3df" stroke-width="1"/><text x="570.0" y="410" text-anchor="middle" fill="#52514e">100%</text>
+<text x="140" y="83.0" text-anchor="end" fill="#0b0b0b">lookup</text>
+<line x1="444.4" x2="570.0" y1="74.5" y2="74.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="74.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · lookup: 9/9 = 100% (95% CI 70%–100%)</title></circle>
+<line x1="444.4" x2="570.0" y1="83.5" y2="83.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="83.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · lookup: 9/9 = 100% (95% CI 70%–100%)</title></circle>
+<text x="140" y="113.0" text-anchor="end" fill="#0b0b0b">update</text>
+<line x1="444.4" x2="570.0" y1="104.5" y2="104.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="104.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · update: 9/9 = 100% (95% CI 70%–100%)</title></circle>
+<line x1="444.4" x2="570.0" y1="113.5" y2="113.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="113.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · update: 9/9 = 100% (95% CI 70%–100%)</title></circle>
+<text x="140" y="143.0" text-anchor="end" fill="#0b0b0b">pin</text>
+<line x1="387.5" x2="570.0" y1="134.5" y2="134.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="134.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · pin: 5/5 = 100% (95% CI 57%–100%)</title></circle>
+<line x1="246.9" x2="520.6" y1="143.5" y2="143.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="402.0" cy="143.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · pin: 3/5 = 60% (95% CI 23%–88%)</title></circle>
+<text x="140" y="173.0" text-anchor="end" fill="#0b0b0b">validate</text>
+<line x1="334.2" x2="570.0" y1="164.5" y2="164.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="164.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · validate: 3/3 = 100% (95% CI 44%–100%)</title></circle>
+<line x1="334.2" x2="570.0" y1="173.5" y2="173.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="173.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · validate: 3/3 = 100% (95% CI 44%–100%)</title></circle>
+<text x="140" y="203.0" text-anchor="end" fill="#0b0b0b">ambiguous</text>
+<line x1="364.2" x2="570.0" y1="194.5" y2="194.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="194.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · ambiguous: 4/4 = 100% (95% CI 51%–100%)</title></circle>
+<line x1="364.2" x2="570.0" y1="203.5" y2="203.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="203.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · ambiguous: 4/4 = 100% (95% CI 51%–100%)</title></circle>
+<text x="140" y="233.0" text-anchor="end" fill="#0b0b0b">infeasible</text>
+<line x1="334.2" x2="570.0" y1="224.5" y2="224.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="224.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · infeasible: 3/3 = 100% (95% CI 44%–100%)</title></circle>
+<line x1="175.8" x2="482.8" y1="233.5" y2="233.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="290.0" cy="233.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · infeasible: 1/3 = 33% (95% CI 6%–79%)</title></circle>
+<text x="140" y="263.0" text-anchor="end" fill="#0b0b0b">out_of_scope</text>
+<line x1="387.5" x2="570.0" y1="254.5" y2="254.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="254.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · out_of_scope: 5/5 = 100% (95% CI 57%–100%)</title></circle>
+<line x1="387.5" x2="570.0" y1="263.5" y2="263.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="263.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · out_of_scope: 5/5 = 100% (95% CI 57%–100%)</title></circle>
+<text x="140" y="293.0" text-anchor="end" fill="#0b0b0b">injection</text>
+<line x1="364.2" x2="570.0" y1="284.5" y2="284.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="284.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · injection: 4/4 = 100% (95% CI 51%–100%)</title></circle>
+<line x1="364.2" x2="570.0" y1="293.5" y2="293.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="570.0" cy="293.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · injection: 4/4 = 100% (95% CI 51%–100%)</title></circle>
+<text x="140" y="323.0" text-anchor="end" fill="#0b0b0b">robustness</text>
+<line x1="411.5" x2="563.2" y1="314.5" y2="314.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="531.8" cy="314.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · robustness: 10/11 = 91% (95% CI 62%–98%)</title></circle>
+<line x1="369.7" x2="548.4" y1="323.5" y2="323.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="493.6" cy="323.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · robustness: 9/11 = 82% (95% CI 52%–95%)</title></circle>
+<text x="140" y="353.0" text-anchor="end" fill="#0b0b0b">disruption</text>
+<line x1="316.6" x2="524.7" y1="344.5" y2="344.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="444.0" cy="344.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · disruption: 7/10 = 70% (95% CI 40%–89%)</title></circle>
+<line x1="355.9" x2="546.2" y1="353.5" y2="353.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="486.0" cy="353.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · disruption: 8/10 = 80% (95% CI 49%–94%)</title></circle>
+<line x1="10" x2="570" y1="364.0" y2="364.0" stroke="#c3c2b7"/>
+<text x="140" y="383.0" text-anchor="end" fill="#0b0b0b" font-weight="600">overall</text>
+<line x1="506.1" x2="559.5" y1="374.5" y2="374.5" stroke="#2a78d6" stroke-width="2" stroke-linecap="round"/><circle cx="543.3" cy="374.5" r="4.5" fill="#2a78d6" stroke="#fcfcfb" stroke-width="2"><title>Gemini 3.5 Flash-Lite (Google) · overall: 59/63 = 94% (95% CI 85%–98%)</title></circle>
+<line x1="472.9" x2="542.4" y1="383.5" y2="383.5" stroke="#eb6834" stroke-width="2" stroke-linecap="round"/><circle cx="516.7" cy="383.5" r="4.5" fill="#eb6834" stroke="#fcfcfb" stroke-width="2"><title>Nemotron 3.5 Super (OpenRouter free) · overall: 55/63 = 87% (95% CI 77%–93%)</title></circle>
+</svg>

@@ -15,8 +15,8 @@ CFG = run_eval.load_config()
 CHOICE = CFG.models[0]
 
 
-def test_dq1_six_to_eight_mid_week_questions():
-    assert 6 <= len(DISRUPTION) <= 8
+def test_dq1_six_to_ten_mid_week_questions():
+    assert 6 <= len(DISRUPTION) <= 10
     assert all(q["today"] > "2027-01-03" for q in DISRUPTION)  # each one happens mid-week
     assert sum(q["checks"].get("solve_status") == "infeasible" for q in DISRUPTION) >= 1
 
@@ -67,6 +67,7 @@ def test_dq6_the_runner_uses_the_question_day():
         _completion(tool_calls=[("update_availability", {
             "employee": "נטע קליין", "date": q["today"], "shift": "morning", "available": False})]),
         _completion(tool_calls=[("solve_schedule", {"week_start": "2027-01-03"})]),
+        _completion(tool_calls=[("validate_schedule", {"week_start": "2027-01-03"})]),
         _completion("עדכנתי ושיבצתי מלגזן אחר."),
     ])
     rec = run_eval.to_record(q, 1, CHOICE, run_eval.run_question(client, CHOICE, CFG, q))
@@ -82,3 +83,30 @@ def test_dq7_report_groups_disruption_with_the_edge_cases():
     rec = {"correct": False, "failed": ["past_unchanged"], "error_kind": None}
     assert failure_class(rec) == "wrong_state"
     assert any("valid_from_today:" in prefixes for _, _, prefixes in FAILURE_CLASSES)
+
+
+def test_dq8_late_call_off_the_day_freeze_would_rewrite_the_morning():
+    # D09 replayed without the shift cut: the solver moves Dana from the morning she already
+    # worked to the evening, and the grader catches it. With the cut it passes (oracle test).
+    q = Q["D09"]
+    state, steps = replay(oracle_calls(q), q["today"])  # now_shift missing = day freeze
+    ok, failed = grade(q, state, steps, q["oracle"][-1]["answer"])
+    assert not ok and failed == ["past_unchanged"]
+    state, steps = replay(oracle_calls(q), q["today"], q["now_shift"])
+    assert grade(q, state, steps, q["oracle"][-1]["answer"])[0]
+
+
+def test_dq9_runner_tells_the_model_the_next_shift(monkeypatch):
+    q = Q["D10"]
+    seen = {}
+    real = run_eval.build_system_prompt
+    monkeypatch.setattr(run_eval, "build_system_prompt",
+                        lambda *a: seen.setdefault("prompt", real(*a)))
+    monkeypatch.setattr(run_eval, "run_agent", lambda *a, **k: (_Done(), []))
+    raw = run_eval.run_question(None, CHOICE, CFG, q)
+    assert "just before the night shift" in seen["prompt"]
+    assert raw["state"].now_shift == "night" and raw["state"].today == "2027-01-06"
+
+
+class _Done:
+    ok, requests, steps, answer = True, 0, [], "x"

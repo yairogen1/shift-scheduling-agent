@@ -9,6 +9,8 @@ import pytest
 
 from agent.config import load_config
 from agent.prompt import build_system_prompt
+from eval.grading import grade
+from sim.run_week import changed_count, past_changed
 from tools.availability import update_availability
 from tools.solver import solve_schedule
 from tools.state import SchedulingState
@@ -312,3 +314,22 @@ def test_f26_config_now_shift(tmp_path):
                     encoding="utf-8")
     assert load_config(path).now_shift == "evening"
     assert load_config().now_shift == "morning"  # the app's config.toml
+
+
+def test_f27_sim_and_grader_agree_on_the_cut(state):
+    before = list(state.current[WEEK])
+    morning = next(a for a in before if a["date"] == WED and a["shift"] == "morning")
+    evening = next(a for a in before if a["date"] == WED and a["shift"] == "evening")
+    moved_morning = [a for a in before if a is not morning] + [{**morning, "employee_id": "E99"}]
+    moved_evening = [a for a in before if a is not evening] + [{**evening, "employee_id": "E99"}]
+    assert past_changed(before, moved_morning, WED, "evening") == 2
+    assert past_changed(before, moved_evening, WED, "evening") == 0
+    assert changed_count(before, moved_evening, WED, "evening") == 1
+    assert past_changed(before, moved_morning, WED) == 0  # day cut: Wednesday is open
+
+    question = {"id": "X", "today": WED, "now_shift": "evening",
+                "checks": {"past_unchanged": True}}
+    state.current[WEEK] = moved_morning
+    assert grade(question, state, [], "done")[1] == ["past_unchanged"]
+    state.current[WEEK] = moved_evening
+    assert grade(question, state, [], "done")[0]

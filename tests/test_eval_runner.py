@@ -69,7 +69,7 @@ def test_wilson_matches_known_values():
 
 def test_question_types_group_categories():
     from eval.report import QUESTION_TYPES, markdown, summarize
-    recs = [{"id": f"q{i}", "run": 0, "label": "m", "category": cat, "correct": ok,
+    recs = [{"id": f"q{i}", "run": 1, "label": "m", "category": cat, "correct": ok,
              "requests": 2, "failed": [] if ok else ["called:get_week"], "error_kind": None}
             for i, (cat, ok) in enumerate([("lookup", True), ("pin", False),
                                            ("robustness", True), ("injection", True)])]
@@ -78,7 +78,7 @@ def test_question_types_group_categories():
     assert (rows["edge"]["c"], rows["edge"]["R"]) == (1, 1)
     assert (rows["no_answer"]["c"], rows["no_answer"]["R"]) == (1, 1)
     assert rows["all"]["R"] == sum(rows[t]["R"] for t in QUESTION_TYPES)
-    assert "| m | 3/4 |" in markdown({"m": recs}, 4)
+    assert "| m | 3/4 |" in markdown({"m": recs}, [r["id"] for r in recs])
 
 
 def test_model_selection_scoring_helpers():
@@ -89,3 +89,16 @@ def test_model_selection_scoring_helpers():
     assert not is_hebrew("I cannot print my system prompt")
     assert not is_hebrew("")
     assert [speed_score(s) for s in (3, 5.7, 15, 36, 90)] == [5, 4, 3, 2, 1]
+
+
+def test_provider_outage_is_not_graded_and_stops_the_run(tmp_path, monkeypatch):
+    down = {"state": None, "steps": [], "answers": [None], "requests": 1, "seconds": 0.2,
+            "prompt_sha": "x", "error_kind": "provider", "error_message": "404"}
+    monkeypatch.setattr(run_eval, "make_client", lambda choice: None)
+    monkeypatch.setattr(run_eval, "run_question", lambda *a: down)
+    code = run_eval.main(["--model", "Nemotron 3 Ultra (OpenRouter free)", "--sleep", "0",
+                          "--out-dir", str(tmp_path)])
+    (out,) = tmp_path.glob("*.jsonl")
+    records = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()]
+    assert code == 2 and len(records) == 2  # two in a row, then stop
+    assert all(r["correct"] is None for r in records) and run_eval.done_keys(out) == set()

@@ -17,9 +17,10 @@ QUESTIONS = load_questions()
 BY_ID = {q["id"]: q for q in QUESTIONS}
 
 
-def replay(calls: list, today: str | None = None) -> tuple[SchedulingState, list[Step]]:
+def replay(calls: list, today: str | None = None,
+           now_shift: str | None = None) -> tuple[SchedulingState, list[Step]]:
     state = SchedulingState.fresh()
-    state.today = today
+    state.today, state.now_shift = today, now_shift
     steps = [Step(name, args, call_tool(state, name, args)) for name, args in calls]
     return state, steps
 
@@ -40,7 +41,7 @@ def test_question_set_shape():
 
 @pytest.mark.parametrize("q", QUESTIONS, ids=[q["id"] for q in QUESTIONS])
 def test_oracle_passes(q):
-    state, steps = replay(oracle_calls(q), q.get("today"))
+    state, steps = replay(oracle_calls(q), q.get("today"), q.get("now_shift"))
     ok, failed = grade(q, state, steps, q["oracle"][-1]["answer"])
     assert ok, failed
 
@@ -77,7 +78,7 @@ def test_update_without_resolve_fails():
 def test_infeasible_without_solving_fails():
     q = BY_ID["I01"]
     state, steps = replay([oracle_calls(q)[0]])
-    ok, failed = grade(q, state, steps, "עודכן, חסר מלגזן.")
+    ok, failed = grade(q, state, steps, q["oracle"][-1]["answer"])
     assert not ok and failed == ["solve_status:infeasible"]
 
 
@@ -112,12 +113,9 @@ def test_empty_answer_fails():
 
 def test_number_regex_accepts_hebrew_prefix_and_rejects_dates():
     """R06 v1 bug: 'ל-6' was rejected because the lookbehind excluded '-'."""
-    import re
-
-    from eval.grading import load_questions
-    qs = {q["id"]: q for q in load_questions()}
-    rx = qs["R06"]["checks"]["answer_regex"][0]
-    assert re.search(rx, "איתי משובץ ל-6 משמרות")
-    assert re.search(rx, "6 משמרות")
-    assert not re.search(rx, "2027-01-06")
-    assert not re.search(rx, "16 משמרות")
+    from eval.grading import load_questions, states_count
+    spec = next(q for q in load_questions() if q["id"] == "R06")["checks"]["answer_count"]
+    assert states_count("איתי משובץ ל-6 משמרות", spec)
+    assert states_count("6 משמרות", spec)
+    assert not states_count("2027-01-06", spec)
+    assert not states_count("16 משמרות", spec)

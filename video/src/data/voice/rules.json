@@ -1,169 +1,170 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
  "text": "כל סידור חייב לעמוד בארבעה כללים: משבצים רק מי שזמין. כל משמרת מקבלת את הכישורים שהיא צריכה, כמו מלגזן. כל עובד במשמרת אחת ביום לכל היותר. ואף פעם לא בוקר אחרי לילה.",
  "spoken": "כל סידור חייב לעמוד בארבעה כללים: מְשַׁבְּצִים רק מי שֶׁזָּמִין. כל משמרת מקבלת את הכישורים שהיא צריכה, כמו מַלְגְּזָן. כל עובד במשמרת אחת ביום לכל היותר. ואף פעם לא בֹּקֶר אחרי לילה.",
  "words": [
   {
    "text": "כל",
-   "startMs": 101,
-   "endMs": 348
+   "startMs": 120,
+   "endMs": 480
   },
   {
    "text": "סידור",
-   "startMs": 348,
-   "endMs": 791
+   "startMs": 480,
+   "endMs": 740
   },
   {
    "text": "חייב",
-   "startMs": 791,
-   "endMs": 1234
+   "startMs": 740,
+   "endMs": 1040
   },
   {
    "text": "לעמוד",
-   "startMs": 1234,
-   "endMs": 1559
+   "startMs": 1040,
+   "endMs": 1360
   },
   {
    "text": "בארבעה",
-   "startMs": 1559,
-   "endMs": 1963
+   "startMs": 1360,
+   "endMs": 1960
   },
   {
-   "text": "כללים",
-   "startMs": 1963,
-   "endMs": 2588
+   "text": "כללים:",
+   "startMs": 1960,
+   "endMs": 2340
   },
   {
    "text": "משבצים",
-   "startMs": 2874,
-   "endMs": 3656
+   "startMs": 2740,
+   "endMs": 3420
   },
   {
    "text": "רק",
-   "startMs": 3656,
-   "endMs": 3955
+   "startMs": 3420,
+   "endMs": 3700
   },
   {
    "text": "מי",
-   "startMs": 3955,
-   "endMs": 4072
+   "startMs": 3700,
+   "endMs": 3980
   },
   {
-   "text": "שזמין",
-   "startMs": 4072,
-   "endMs": 4815
+   "text": "שזמין.",
+   "startMs": 3980,
+   "endMs": 4280
   },
   {
    "text": "כל",
-   "startMs": 5689,
-   "endMs": 5884
+   "startMs": 4620,
+   "endMs": 5020
   },
   {
    "text": "משמרת",
-   "startMs": 5884,
-   "endMs": 6431
+   "startMs": 5020,
+   "endMs": 5360
   },
   {
    "text": "מקבלת",
-   "startMs": 6431,
-   "endMs": 6900
+   "startMs": 5360,
+   "endMs": 5820
   },
   {
    "text": "את",
-   "startMs": 6900,
-   "endMs": 6965
+   "startMs": 5820,
+   "endMs": 5960
   },
   {
    "text": "הכישורים",
-   "startMs": 6965,
-   "endMs": 7473
+   "startMs": 5960,
+   "endMs": 6520
   },
   {
    "text": "שהיא",
-   "startMs": 7473,
-   "endMs": 7655
+   "startMs": 6520,
+   "endMs": 6740
   },
   {
-   "text": "צריכה",
-   "startMs": 7655,
-   "endMs": 8345
+   "text": "צריכה,",
+   "startMs": 6740,
+   "endMs": 7160
   },
   {
    "text": "כמו",
-   "startMs": 8541,
-   "endMs": 8801
+   "startMs": 7260,
+   "endMs": 7480
   },
   {
-   "text": "מלגזן",
-   "startMs": 8801,
-   "endMs": 9608
+   "text": "מלגזן.",
+   "startMs": 7480,
+   "endMs": 7940
   },
   {
    "text": "כל",
-   "startMs": 9608,
-   "endMs": 9856
+   "startMs": 8300,
+   "endMs": 8780
   },
   {
    "text": "עובד",
-   "startMs": 9856,
-   "endMs": 10142
+   "startMs": 8780,
+   "endMs": 8980
   },
   {
    "text": "במשמרת",
-   "startMs": 10142,
-   "endMs": 10715
+   "startMs": 8980,
+   "endMs": 9460
   },
   {
    "text": "אחת",
-   "startMs": 10715,
-   "endMs": 11106
+   "startMs": 9460,
+   "endMs": 9940
   },
   {
    "text": "ביום",
-   "startMs": 11106,
-   "endMs": 11509
+   "startMs": 9940,
+   "endMs": 10360
   },
   {
    "text": "לכל",
-   "startMs": 11509,
-   "endMs": 11783
+   "startMs": 10440,
+   "endMs": 10740
   },
   {
-   "text": "היותר",
-   "startMs": 11783,
-   "endMs": 12447
+   "text": "היותר.",
+   "startMs": 10740,
+   "endMs": 11120
   },
   {
    "text": "ואף",
-   "startMs": 13319,
-   "endMs": 13788
+   "startMs": 11240,
+   "endMs": 12060
   },
   {
    "text": "פעם",
-   "startMs": 13788,
-   "endMs": 14166
+   "startMs": 12060,
+   "endMs": 12260
   },
   {
    "text": "לא",
-   "startMs": 14166,
-   "endMs": 14322
+   "startMs": 12260,
+   "endMs": 12400
   },
   {
    "text": "בוקר",
-   "startMs": 14322,
-   "endMs": 14686
+   "startMs": 12400,
+   "endMs": 12760
   },
   {
    "text": "אחרי",
-   "startMs": 14686,
-   "endMs": 15090
+   "startMs": 12760,
+   "endMs": 13100
   },
   {
-   "text": "לילה",
-   "startMs": 15090,
-   "endMs": 15650
+   "text": "לילה.",
+   "startMs": 13100,
+   "endMs": 13400
   }
  ],
- "endMs": 15650
+ "heard": "כל סידור חייב לעמוד בארבעה כללים. משבצים רק מי שזמין. כל משמרת מקבלת את הכישורים שהיא צריכה, כמו מלגזן. כל עובד במשמרת אחת ביום, לכל היותר, ואף פעם לא בוקר אחרי לילה.",
+ "match": 1.0,
+ "endMs": 13400
 }

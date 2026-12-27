@@ -21,17 +21,17 @@ const R = {
   typing: { x: 980, y: 170, w: 760, h: 428 },
   steps: { x: 780, y: 230, w: 800, h: 450 },
   answerTop: { x: 1000, y: 380, w: 760, h: 428 },
-  candidates: { x: 1000, y: 520, w: 760, h: 428 },
   options: { x: 1000, y: 652, w: 760, h: 428 },
 } satisfies Record<string, Rect>;
 
 const TAIL = 12;
+const NOTE_TAIL = 45; // the voice now explains the wrong option while the note is on screen
 export const edgeShots = (fps: number) => {
   const sec = (s: number) => Math.round(s * fps);
   const typeAt = Math.max(0, makeCue(vType.words, fps)("נבקש") - sec(shots.typeStart));
   const a = Math.max(typeAt + sec(shots.submit), msToFrame(vType.endMs, fps) + TAIL);
   const b = Math.max(Math.round(sec(shots.answer + 0.6 - shots.submit) / RATE), msToFrame(vAgent.endMs, fps) + TAIL);
-  const c = msToFrame(vAnswer.endMs, fps) + TAIL + 10;
+  const c = msToFrame(vAnswer.endMs, fps) + NOTE_TAIL;
   return { typeAt, a, b, c, total: a + b + c };
 };
 
@@ -81,16 +81,17 @@ const ShotAnswer: React.FC = () => {
   const frame = useCurrentFrame();
   const cue = makeCue(vAnswer.words, fps);
   const atMissing = cue("מלגזן");
-  const atCandidates = cue("עובר", 0, -6);
-  const atOptions = cue("ומציע", 0, -6);
+  const atOptions = cue("אבל", 0, -8); // the camera is on the options when "ההצעה השנייה" is said
+  const atBox = cue("להצעה");
+  const atNote = cue("העברת");
+  const box = interpolate(frame, [atBox, atBox + 8], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const note = interpolate(frame, [atNote, atNote + 10], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <>
       <Camera
         keys={[
           { at: 0, rect: R.answerTop },
-          { at: atCandidates - 6, rect: R.answerTop },
-          { at: atCandidates + 18, rect: R.candidates },
-          { at: atOptions - 4, rect: R.candidates },
+          { at: atOptions - 4, rect: R.answerTop },
           { at: atOptions + 20, rect: R.options },
         ]}
       >
@@ -98,7 +99,42 @@ const ShotAnswer: React.FC = () => {
         {/* the bold "מלגזן אחד / למשמרת בוקר ביום שישי" in the answer, measured on the frame */}
         <Underline x={1142} y={500} w={60} at={atMissing} />
         <Underline x={1096} y={527} w={266} at={atMissing + 6} />
+        {/* option 2 of the answer: moving someone who already works that day only moves the gap */}
+        <div
+          style={{
+            position: "absolute",
+            left: 1112,
+            top: 864,
+            width: 438,
+            height: 48,
+            border: `2px solid ${colors.red}`,
+            borderRadius: 6,
+            opacity: box,
+          }}
+        />
       </Camera>
+      <div
+        dir="rtl"
+        style={{
+          position: "absolute",
+          top: 150,
+          left: 310,
+          width: 1300,
+          padding: "20px 32px",
+          borderRadius: 16,
+          background: colors.ink,
+          borderInlineStart: `10px solid ${colors.red}`,
+          color: colors.paper,
+          fontFamily: fonts.body,
+          fontSize: 38,
+          lineHeight: 1.35,
+          opacity: note,
+        }}
+      >
+        <b style={{ color: "#ff8a80" }}>הצעה 2 שגויה.</b> הזזה באותו יום רק מעבירה את המחסור.
+        <br />
+        נדרשת זמינות נוספת, בהסכמת העובד.
+      </div>
       <div
         dir="rtl"
         style={{

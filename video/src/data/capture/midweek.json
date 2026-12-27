@@ -1,0 +1,2333 @@
+{
+ "take": "midweek",
+ "today": "2027-01-06",
+ "now_shift": "evening",
+ "requests": [
+  "רועי בן דוד התקשר עכשיו, הוא לא יכול להגיע למשמרת הערב שמתחילה עוד מעט."
+ ],
+ "scale": 2,
+ "events": [
+  {
+   "t": 1.78,
+   "kind": "grid",
+   "cells": [
+    {
+     "day": 0,
+     "shift": "morning",
+     "x": 789.5,
+     "y": 392.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 1,
+     "shift": "morning",
+     "x": 670.921875,
+     "y": 392.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 2,
+     "shift": "morning",
+     "x": 552.34375,
+     "y": 392.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 3,
+     "shift": "morning",
+     "x": 433.765625,
+     "y": 392.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 4,
+     "shift": "morning",
+     "x": 315.1875,
+     "y": 392.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 5,
+     "shift": "morning",
+     "x": 196.609375,
+     "y": 392.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 6,
+     "shift": "morning",
+     "x": 77.984375,
+     "y": 392.515625,
+     "width": 115.625,
+     "height": 67.8125
+    },
+    {
+     "day": 0,
+     "shift": "morning",
+     "x": 789.5,
+     "y": 463.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 1,
+     "shift": "morning",
+     "x": 670.921875,
+     "y": 463.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 2,
+     "shift": "morning",
+     "x": 552.34375,
+     "y": 463.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 3,
+     "shift": "morning",
+     "x": 433.765625,
+     "y": 463.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 4,
+     "shift": "morning",
+     "x": 315.1875,
+     "y": 463.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 5,
+     "shift": "morning",
+     "x": 196.609375,
+     "y": 463.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 6,
+     "shift": "morning",
+     "x": 77.984375,
+     "y": 463.328125,
+     "width": 115.625,
+     "height": 96.71875
+    },
+    {
+     "day": 0,
+     "shift": "morning",
+     "x": 789.5,
+     "y": 563.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "morning",
+     "x": 670.921875,
+     "y": 563.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "morning",
+     "x": 552.34375,
+     "y": 563.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "morning",
+     "x": 433.765625,
+     "y": 563.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "morning",
+     "x": 315.1875,
+     "y": 563.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "morning",
+     "x": 196.609375,
+     "y": 563.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "morning",
+     "x": 77.984375,
+     "y": 563.046875,
+     "width": 115.625,
+     "height": 38.90625
+    },
+    {
+     "day": 0,
+     "shift": "evening",
+     "x": 789.5,
+     "y": 604.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "evening",
+     "x": 670.921875,
+     "y": 604.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "evening",
+     "x": 552.34375,
+     "y": 604.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "evening",
+     "x": 433.765625,
+     "y": 604.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "evening",
+     "x": 315.1875,
+     "y": 604.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "evening",
+     "x": 196.609375,
+     "y": 604.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "evening",
+     "x": 77.984375,
+     "y": 604.953125,
+     "width": 115.625,
+     "height": 38.90625
+    },
+    {
+     "day": 0,
+     "shift": "evening",
+     "x": 789.5,
+     "y": 646.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 1,
+     "shift": "evening",
+     "x": 670.921875,
+     "y": 646.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 2,
+     "shift": "evening",
+     "x": 552.34375,
+     "y": 646.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 3,
+     "shift": "evening",
+     "x": 433.765625,
+     "y": 646.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 4,
+     "shift": "evening",
+     "x": 315.1875,
+     "y": 646.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 5,
+     "shift": "evening",
+     "x": 196.609375,
+     "y": 646.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 6,
+     "shift": "evening",
+     "x": 77.984375,
+     "y": 646.859375,
+     "width": 115.625,
+     "height": 96.71875
+    },
+    {
+     "day": 0,
+     "shift": "evening",
+     "x": 789.5,
+     "y": 746.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "evening",
+     "x": 670.921875,
+     "y": 746.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "evening",
+     "x": 552.34375,
+     "y": 746.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "evening",
+     "x": 433.765625,
+     "y": 746.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "evening",
+     "x": 315.1875,
+     "y": 746.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "evening",
+     "x": 196.609375,
+     "y": 746.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "evening",
+     "x": 77.984375,
+     "y": 746.578125,
+     "width": 115.625,
+     "height": 38.90625
+    },
+    {
+     "day": 0,
+     "shift": "night",
+     "x": 789.5,
+     "y": 788.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "night",
+     "x": 670.921875,
+     "y": 788.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "night",
+     "x": 552.34375,
+     "y": 788.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "night",
+     "x": 433.765625,
+     "y": 788.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "night",
+     "x": 315.1875,
+     "y": 788.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "night",
+     "x": 196.609375,
+     "y": 788.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "night",
+     "x": 77.984375,
+     "y": 788.484375,
+     "width": 115.625,
+     "height": 38.90625
+    },
+    {
+     "day": 0,
+     "shift": "night",
+     "x": 789.5,
+     "y": 830.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 1,
+     "shift": "night",
+     "x": 670.921875,
+     "y": 830.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 2,
+     "shift": "night",
+     "x": 552.34375,
+     "y": 830.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 3,
+     "shift": "night",
+     "x": 433.765625,
+     "y": 830.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 4,
+     "shift": "night",
+     "x": 315.1875,
+     "y": 830.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 5,
+     "shift": "night",
+     "x": 196.609375,
+     "y": 830.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 6,
+     "shift": "night",
+     "x": 77.984375,
+     "y": 830.390625,
+     "width": 115.625,
+     "height": 67.8125
+    },
+    {
+     "day": 0,
+     "shift": "night",
+     "x": 789.5,
+     "y": 901.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "night",
+     "x": 670.921875,
+     "y": 901.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "night",
+     "x": 552.34375,
+     "y": 901.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "night",
+     "x": 433.765625,
+     "y": 901.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "night",
+     "x": 315.1875,
+     "y": 901.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "night",
+     "x": 196.609375,
+     "y": 901.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "night",
+     "x": 77.984375,
+     "y": 901.203125,
+     "width": 115.625,
+     "height": 38.90625
+    }
+   ],
+   "msg": -1
+  },
+  {
+   "t": 1.801,
+   "kind": "confirm_box",
+   "box": {
+    "x": 558.28125,
+    "y": 987.609375,
+    "width": 468.296875,
+    "height": 37.5
+   },
+   "n": 0
+  },
+  {
+   "t": 2.794,
+   "kind": "confirm",
+   "n": 0
+  },
+  {
+   "t": 5.805,
+   "kind": "chat_box",
+   "box": {
+    "x": 1140.078125,
+    "y": 222.328125,
+    "width": 400.171875,
+    "height": 25.875
+   },
+   "msg": 0
+  },
+  {
+   "t": 5.837,
+   "kind": "type_start",
+   "msg": 0
+  },
+  {
+   "t": 9.879,
+   "kind": "type_end",
+   "msg": 0
+  },
+  {
+   "t": 10.386,
+   "kind": "submit",
+   "msg": 0
+  },
+  {
+   "t": 10.388,
+   "kind": "assistant",
+   "text": "",
+   "msg": 0
+  },
+  {
+   "t": 10.544,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down",
+   "msg": 0
+  },
+  {
+   "t": 16.876,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nעדכון זמינות: רועי בן דוד 2027-01-06\n\n— complete",
+   "msg": 0
+  },
+  {
+   "t": 19.393,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nעדכון זמינות: רועי בן דוד 2027-01-06\n\n— complete\ncheck_circle\n\nבניית סידור בפותר: 94 שיבוצים, 2 חדשים\n\n— complete",
+   "msg": 0
+  },
+  {
+   "t": 21.76,
+   "kind": "assistant",
+   "text": "smart_toy\n\nהסוכן עובד\n\nkeyboard_arrow_down\ncheck_circle\n\nעדכון זמינות: רועי בן דוד 2027-01-06\n\n— complete\ncheck_circle\n\nבניית סידור בפותר: 94 שיבוצים, 2 חדשים\n\n— complete\ncheck_circle\n\nבדיקת חוקים: תקין\n\n— complete",
+   "msg": 0
+  },
+  {
+   "t": 28.54,
+   "kind": "assistant",
+   "text": "smart_toy\ncheck\n\n3 צעדים · 18 שניות · 4 בקשות למודל\n\nchevron_right",
+   "msg": 0
+  },
+  {
+   "t": 28.542,
+   "kind": "answer",
+   "msg": 0
+  },
+  {
+   "t": 31.045,
+   "kind": "answer_text",
+   "text": "smart_toy\ncheck\n\n3 צעדים · 18 שניות · 4 בקשות למודל\n\nchevron_right\n\nעדכנתי את רועי בן דוד כלא זמין למשמרת הערב היום (רביעי, 2027-01-06) ובניתי מחדש את השבוע.\n\nמה השתנה:\n\nהוסר: רועי בן דוד ממשמרת ערב היום (מלגזן). • הוסף: E08 למשמרת ערב היום כמלגזן (מחליף את רועי). • בנוסף, בוצע חילוף בליל שבת (2027-01-09): E16 נכנס כמלקט ו-E08 ירד ממשמרת זו.\n\nבדיקת אימות עברה בהצלחה — אין חריגות מהכללים. משמרות הימים הקודמים נותרו קפואות כפי שהיו.",
+   "msg": 0
+  },
+  {
+   "t": 31.048,
+   "kind": "answer_box",
+   "box": {
+    "x": 1086.578125,
+    "y": 370.515625,
+    "width": 477.171875,
+    "height": 334.5
+   },
+   "msg": 0
+  },
+  {
+   "t": 31.064,
+   "kind": "changed_cells",
+   "count": 2,
+   "msg": 0,
+   "boxes": [
+    {
+     "x": 433.765625,
+     "y": 640.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "x": 77.984375,
+     "y": 866.390625,
+     "width": 115.625,
+     "height": 67.8125
+    }
+   ]
+  },
+  {
+   "t": 31.074,
+   "kind": "board_box",
+   "box": {
+    "x": 74.984375,
+    "y": 390.265625,
+    "width": 951.59375,
+    "height": 588.84375
+   },
+   "msg": 0
+  },
+  {
+   "t": 31.077,
+   "kind": "grid",
+   "cells": [
+    {
+     "day": 0,
+     "shift": "morning",
+     "x": 789.5,
+     "y": 428.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 1,
+     "shift": "morning",
+     "x": 670.921875,
+     "y": 428.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 2,
+     "shift": "morning",
+     "x": 552.34375,
+     "y": 428.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 3,
+     "shift": "morning",
+     "x": 433.765625,
+     "y": 428.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 4,
+     "shift": "morning",
+     "x": 315.1875,
+     "y": 428.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 5,
+     "shift": "morning",
+     "x": 196.609375,
+     "y": 428.515625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 6,
+     "shift": "morning",
+     "x": 77.984375,
+     "y": 428.515625,
+     "width": 115.625,
+     "height": 67.8125
+    },
+    {
+     "day": 0,
+     "shift": "morning",
+     "x": 789.5,
+     "y": 499.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 1,
+     "shift": "morning",
+     "x": 670.921875,
+     "y": 499.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 2,
+     "shift": "morning",
+     "x": 552.34375,
+     "y": 499.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 3,
+     "shift": "morning",
+     "x": 433.765625,
+     "y": 499.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 4,
+     "shift": "morning",
+     "x": 315.1875,
+     "y": 499.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 5,
+     "shift": "morning",
+     "x": 196.609375,
+     "y": 499.328125,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 6,
+     "shift": "morning",
+     "x": 77.984375,
+     "y": 499.328125,
+     "width": 115.625,
+     "height": 96.71875
+    },
+    {
+     "day": 0,
+     "shift": "morning",
+     "x": 789.5,
+     "y": 599.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "morning",
+     "x": 670.921875,
+     "y": 599.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "morning",
+     "x": 552.34375,
+     "y": 599.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "morning",
+     "x": 433.765625,
+     "y": 599.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "morning",
+     "x": 315.1875,
+     "y": 599.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "morning",
+     "x": 196.609375,
+     "y": 599.046875,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "morning",
+     "x": 77.984375,
+     "y": 599.046875,
+     "width": 115.625,
+     "height": 38.90625
+    },
+    {
+     "day": 0,
+     "shift": "evening",
+     "x": 789.5,
+     "y": 640.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "evening",
+     "x": 670.921875,
+     "y": 640.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "evening",
+     "x": 552.34375,
+     "y": 640.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "evening",
+     "x": 433.765625,
+     "y": 640.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "evening",
+     "x": 315.1875,
+     "y": 640.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "evening",
+     "x": 196.609375,
+     "y": 640.953125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "evening",
+     "x": 77.984375,
+     "y": 640.953125,
+     "width": 115.625,
+     "height": 38.90625
+    },
+    {
+     "day": 0,
+     "shift": "evening",
+     "x": 789.5,
+     "y": 682.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 1,
+     "shift": "evening",
+     "x": 670.921875,
+     "y": 682.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 2,
+     "shift": "evening",
+     "x": 552.34375,
+     "y": 682.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 3,
+     "shift": "evening",
+     "x": 433.765625,
+     "y": 682.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 4,
+     "shift": "evening",
+     "x": 315.1875,
+     "y": 682.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 5,
+     "shift": "evening",
+     "x": 196.609375,
+     "y": 682.859375,
+     "width": 115.578125,
+     "height": 96.71875
+    },
+    {
+     "day": 6,
+     "shift": "evening",
+     "x": 77.984375,
+     "y": 682.859375,
+     "width": 115.625,
+     "height": 96.71875
+    },
+    {
+     "day": 0,
+     "shift": "evening",
+     "x": 789.5,
+     "y": 782.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "evening",
+     "x": 670.921875,
+     "y": 782.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "evening",
+     "x": 552.34375,
+     "y": 782.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "evening",
+     "x": 433.765625,
+     "y": 782.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "evening",
+     "x": 315.1875,
+     "y": 782.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "evening",
+     "x": 196.609375,
+     "y": 782.578125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "evening",
+     "x": 77.984375,
+     "y": 782.578125,
+     "width": 115.625,
+     "height": 38.90625
+    },
+    {
+     "day": 0,
+     "shift": "night",
+     "x": 789.5,
+     "y": 824.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "night",
+     "x": 670.921875,
+     "y": 824.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "night",
+     "x": 552.34375,
+     "y": 824.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "night",
+     "x": 433.765625,
+     "y": 824.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "night",
+     "x": 315.1875,
+     "y": 824.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "night",
+     "x": 196.609375,
+     "y": 824.484375,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "night",
+     "x": 77.984375,
+     "y": 824.484375,
+     "width": 115.625,
+     "height": 38.90625
+    },
+    {
+     "day": 0,
+     "shift": "night",
+     "x": 789.5,
+     "y": 866.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 1,
+     "shift": "night",
+     "x": 670.921875,
+     "y": 866.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 2,
+     "shift": "night",
+     "x": 552.34375,
+     "y": 866.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 3,
+     "shift": "night",
+     "x": 433.765625,
+     "y": 866.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 4,
+     "shift": "night",
+     "x": 315.1875,
+     "y": 866.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 5,
+     "shift": "night",
+     "x": 196.609375,
+     "y": 866.390625,
+     "width": 115.578125,
+     "height": 67.8125
+    },
+    {
+     "day": 6,
+     "shift": "night",
+     "x": 77.984375,
+     "y": 866.390625,
+     "width": 115.625,
+     "height": 67.8125
+    },
+    {
+     "day": 0,
+     "shift": "night",
+     "x": 789.5,
+     "y": 937.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 1,
+     "shift": "night",
+     "x": 670.921875,
+     "y": 937.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 2,
+     "shift": "night",
+     "x": 552.34375,
+     "y": 937.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 3,
+     "shift": "night",
+     "x": 433.765625,
+     "y": 937.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 4,
+     "shift": "night",
+     "x": 315.1875,
+     "y": 937.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 5,
+     "shift": "night",
+     "x": 196.609375,
+     "y": 937.203125,
+     "width": 115.578125,
+     "height": 38.90625
+    },
+    {
+     "day": 6,
+     "shift": "night",
+     "x": 77.984375,
+     "y": 937.203125,
+     "width": 115.625,
+     "height": 38.90625
+    }
+   ],
+   "msg": 0
+  },
+  {
+   "t": 31.389,
+   "kind": "confirm_box",
+   "box": {
+    "x": 558.28125,
+    "y": 1023.609375,
+    "width": 468.296875,
+    "height": 37.5
+   },
+   "n": 1
+  },
+  {
+   "t": 32.374,
+   "kind": "confirm",
+   "n": 1
+  },
+  {
+   "t": 36.378,
+   "kind": "end"
+  }
+ ],
+ "approved": [
+  {
+   "week_start": "2027-01-03",
+   "assignments": [
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E04"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E17"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E15"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E12"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E13"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E18"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E12"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E11"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E15"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E18"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E13"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E16"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E12"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E15"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E11"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E16"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E18"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E04"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E15"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E16"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E18"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E13"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E13"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E16"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E04"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E12"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E04"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E18"
+    }
+   ],
+   "availability_overrides": []
+  },
+  {
+   "week_start": "2027-01-03",
+   "assignments": [
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E04"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E17"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E15"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E12"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E13"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-03",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E18"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E12"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E11"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E15"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-04",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E18"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E13"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E16"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E12"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E15"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-05",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E11"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E18"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E04"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E15"
+    },
+    {
+     "date": "2027-01-06",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E16"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E18"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E13"
+    },
+    {
+     "date": "2027-01-07",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E08"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E20"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E22"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E21"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E09"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E13"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E14"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E16"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-08",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E04"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "morning",
+     "skill": "forklift",
+     "employee_id": "E12"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E06"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "morning",
+     "skill": "picker",
+     "employee_id": "E10"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "morning",
+     "skill": "supervisor",
+     "employee_id": "E05"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "evening",
+     "skill": "forklift",
+     "employee_id": "E03"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E01"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "evening",
+     "skill": "picker",
+     "employee_id": "E02"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "evening",
+     "skill": "supervisor",
+     "employee_id": "E04"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "night",
+     "skill": "forklift",
+     "employee_id": "E19"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "night",
+     "skill": "picker",
+     "employee_id": "E16"
+    },
+    {
+     "date": "2027-01-09",
+     "shift": "night",
+     "skill": "supervisor",
+     "employee_id": "E18"
+    }
+   ],
+   "availability_overrides": [
+    {
+     "employee_id": "E16",
+     "date": "2027-01-06",
+     "shift": "evening",
+     "available": false
+    }
+   ]
+  }
+ ]
+}

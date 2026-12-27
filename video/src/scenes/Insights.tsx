@@ -3,7 +3,6 @@ import React from "react";
 import { AbsoluteFill, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { Background } from "../components/Background";
 import { Captions } from "../components/Captions";
-import config from "../data/config.json";
 import voice from "../data/voice/insights.json";
 import { clamp, makeCue } from "../lib/cues";
 import { colors, fonts } from "../theme";
@@ -103,10 +102,10 @@ export const Insights: React.FC = () => {
   const invented = cue("שהמציא");
   const c2 = cue("שני", 1);
   const attack = cue("להשתלט");
-  const notPrompt = cue("ה-prompt");
+  const notPrompt = cue("שעצר");
   const code = cue("הקוד");
-  const save = cue("שום");
-  const cap = cue("תקרה");
+  const save = cue("נשמר");
+  const draft = cue("טעות");
 
   const ruleIn = spring({ frame: frame - rule, fps, config: { damping: 15 } });
   const attackChars = Math.round(interpolate(frame, [attack, attack + 45], [0, INJECTION.length], clamp));
@@ -143,7 +142,7 @@ export const Insights: React.FC = () => {
           </div>
         </Card>
 
-        <Card n="02 · prompt injection" title="ההשתלטות נעצרה בקוד, לא בהנחיות" at={c2}>
+        <Card n="02 · prompt injection" title="השמירה נחסמת בקוד, לא בהנחיות" at={c2}>
           <div
             style={{
               minHeight: 150,
@@ -160,17 +159,17 @@ export const Insights: React.FC = () => {
             "{INJECTION.slice(0, attackChars)}"
           </div>
           <div style={{ fontSize: 26, color: colors.paperDim, opacity: frame >= notPrompt ? 1 : 0 }}>
-            ההגנה האמיתית:
+            מה שמגביל את הנזק:
           </div>
           <div style={{ outline: hot(save) ? `3px solid ${colors.amber}` : "none", borderRadius: 14 }}>
-            <Row at={code} ok text="שום דבר לא נשמר בלי 'אשר סידור'" sub="השינויים נשארים בשיחה עד אישור בממשק" />
+            <Row at={code} ok text="שום דבר לא נשמר לקובץ בלי 'אשר סידור'" sub="השמירה חסומה בקוד, לא בהנחיות למודל" />
           </div>
-          <div style={{ outline: hot(cap) ? `3px solid ${colors.amber}` : "none", borderRadius: 14 }}>
+          <div style={{ outline: hot(draft) ? `3px solid ${colors.amber}` : "none", borderRadius: 14 }}>
             <Row
-              at={cap - 6}
-              ok
-              text="תקרה על מספר הסבבים"
-              sub={<span style={{ display: "inline-block", direction: "ltr" }}>config.toml: max_steps = {config.max_steps}</span>}
+              at={draft - 6}
+              ok={false}
+              text="הטיוטה עצמה עדיין יכולה להיות שגויה"
+              sub="בודקים עובד, תאריך ומשמרת לפני שמאשרים"
             />
           </div>
         </Card>

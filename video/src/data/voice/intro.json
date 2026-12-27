@@ -1,133 +1,135 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
  "text": "כל שבוע, מנהל המשמרות במחסן בונה סידור לעשרים ושניים עובדים. שלוש משמרות ביום, שבעה ימים. ואז מישהו מתקשר: אני לא יכול בשישי. והכול מתחיל מחדש.",
+ "spoken": "כל שבוע, מנהל המשמרות במחסן בונה סידור לעשרים ושניים עובדים. שלוש משמרות ביום, שבעה ימים. ואז מישהו מתקשר: אני לא יכול בשישי. והכול מתחיל מחדש.",
  "words": [
   {
    "text": "כל",
-   "startMs": 101,
-   "endMs": 335
+   "startMs": 0,
+   "endMs": 140
   },
   {
-   "text": "שבוע",
-   "startMs": 335,
-   "endMs": 1026
+   "text": "שבוע,",
+   "startMs": 140,
+   "endMs": 600
   },
   {
    "text": "מנהל",
-   "startMs": 1247,
-   "endMs": 1598
+   "startMs": 600,
+   "endMs": 1220
   },
   {
    "text": "המשמרות",
-   "startMs": 1598,
-   "endMs": 2145
+   "startMs": 1220,
+   "endMs": 1660
   },
   {
    "text": "במחסן",
-   "startMs": 2145,
-   "endMs": 2705
+   "startMs": 1660,
+   "endMs": 2220
   },
   {
    "text": "בונה",
-   "startMs": 2705,
-   "endMs": 3174
+   "startMs": 2220,
+   "endMs": 2540
   },
   {
    "text": "סידור",
-   "startMs": 3174,
-   "endMs": 3604
+   "startMs": 2540,
+   "endMs": 2940
   },
   {
    "text": "לעשרים",
-   "startMs": 3604,
-   "endMs": 4098
+   "startMs": 2940,
+   "endMs": 3230
   },
   {
    "text": "ושניים",
-   "startMs": 4098,
-   "endMs": 4528
+   "startMs": 3230,
+   "endMs": 3520
   },
   {
-   "text": "עובדים",
-   "startMs": 4528,
-   "endMs": 5179
+   "text": "עובדים.",
+   "startMs": 3520,
+   "endMs": 4180
   },
   {
    "text": "שלוש",
-   "startMs": 6054,
-   "endMs": 6496
+   "startMs": 4340,
+   "endMs": 4860
   },
   {
    "text": "משמרות",
-   "startMs": 6496,
-   "endMs": 7004
+   "startMs": 4860,
+   "endMs": 5260
   },
   {
-   "text": "ביום",
-   "startMs": 7004,
-   "endMs": 7629
+   "text": "ביום,",
+   "startMs": 5260,
+   "endMs": 5620
   },
   {
    "text": "שבעה",
-   "startMs": 7838,
-   "endMs": 8267
+   "startMs": 5740,
+   "endMs": 6120
   },
   {
-   "text": "ימים",
-   "startMs": 8267,
-   "endMs": 8892
+   "text": "ימים.",
+   "startMs": 6120,
+   "endMs": 6260
   },
   {
    "text": "ואז",
-   "startMs": 9765,
-   "endMs": 10246
+   "startMs": 6600,
+   "endMs": 7320
   },
   {
    "text": "מישהו",
-   "startMs": 10246,
-   "endMs": 10546
+   "startMs": 7320,
+   "endMs": 7780
   },
   {
-   "text": "מתקשר",
-   "startMs": 10546,
-   "endMs": 11405
+   "text": "מתקשר:",
+   "startMs": 7780,
+   "endMs": 8240
   },
   {
    "text": "אני",
-   "startMs": 11666,
-   "endMs": 11913
+   "startMs": 8300,
+   "endMs": 8800
   },
   {
    "text": "לא",
-   "startMs": 11913,
-   "endMs": 12043
+   "startMs": 8800,
+   "endMs": 9000
   },
   {
    "text": "יכול",
-   "startMs": 12043,
-   "endMs": 12343
+   "startMs": 9000,
+   "endMs": 9260
   },
   {
-   "text": "בשישי",
-   "startMs": 12343,
-   "endMs": 13020
+   "text": "בשישי.",
+   "startMs": 9260,
+   "endMs": 9740
   },
   {
    "text": "והכול",
-   "startMs": 13891,
-   "endMs": 14555
+   "startMs": 10100,
+   "endMs": 10780
   },
   {
    "text": "מתחיל",
-   "startMs": 14555,
-   "endMs": 14972
+   "startMs": 10780,
+   "endMs": 11000
   },
   {
-   "text": "מחדש",
-   "startMs": 14972,
-   "endMs": 15831
+   "text": "מחדש.",
+   "startMs": 11000,
+   "endMs": 11500
   }
  ],
- "endMs": 15831
+ "heard": "כל שבוע מנהל המשמרות במחסן בונה סידור ל -22 עובדים. שלוש משמרות ביום, שבעה ימים. ואז מישהו מתקשר, אני לא יכול בשישי. והכול מתחיל מחדש.",
+ "match": 0.92,
+ "endMs": 11500
 }

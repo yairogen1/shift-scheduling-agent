@@ -1,123 +1,125 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
  "text": "הסוכן מסמן את דנה כלא זמינה, מפעיל את הפותר, ובודק את התוצאה. כל צעד הוא קריאה לכלי, ואפשר לראות אותם קורים בזמן אמת.",
+ "spoken": "הסוכן מסמן את דנה כלא זמינה, מפעיל את הפותר, ובודק את התוצאה. כל צעד הוא קריאה לכלי, ואפשר לראות אותם קורים בזמן אמת.",
  "words": [
   {
    "text": "הסוכן",
-   "startMs": 102,
-   "endMs": 584
+   "startMs": 120,
+   "endMs": 840
   },
   {
    "text": "מסמן",
-   "startMs": 584,
-   "endMs": 1066
+   "startMs": 840,
+   "endMs": 1200
   },
   {
    "text": "את",
-   "startMs": 1066,
-   "endMs": 1196
+   "startMs": 1200,
+   "endMs": 1320
   },
   {
    "text": "דנה",
-   "startMs": 1196,
-   "endMs": 1521
+   "startMs": 1320,
+   "endMs": 1620
   },
   {
    "text": "כלא",
-   "startMs": 1521,
-   "endMs": 1821
+   "startMs": 1620,
+   "endMs": 2020
   },
   {
-   "text": "זמינה",
-   "startMs": 1821,
-   "endMs": 2472
+   "text": "זמינה,",
+   "startMs": 2020,
+   "endMs": 2400
   },
   {
    "text": "מפעיל",
-   "startMs": 2719,
-   "endMs": 3136
+   "startMs": 2640,
+   "endMs": 3180
   },
   {
    "text": "את",
-   "startMs": 3136,
-   "endMs": 3227
+   "startMs": 3180,
+   "endMs": 3300
   },
   {
-   "text": "הפותר",
-   "startMs": 3227,
-   "endMs": 3969
+   "text": "הפותר,",
+   "startMs": 3300,
+   "endMs": 3740
   },
   {
    "text": "ובודק",
-   "startMs": 4204,
-   "endMs": 4698
+   "startMs": 3860,
+   "endMs": 4360
   },
   {
    "text": "את",
-   "startMs": 4698,
-   "endMs": 4777
+   "startMs": 4360,
+   "endMs": 4460
   },
   {
-   "text": "התוצאה",
-   "startMs": 4777,
-   "endMs": 5467
+   "text": "התוצאה.",
+   "startMs": 4460,
+   "endMs": 4860
   },
   {
    "text": "כל",
-   "startMs": 6340,
-   "endMs": 6588
+   "startMs": 5300,
+   "endMs": 5780
   },
   {
    "text": "צעד",
-   "startMs": 6588,
-   "endMs": 6978
+   "startMs": 5780,
+   "endMs": 6040
   },
   {
    "text": "הוא",
-   "startMs": 6978,
-   "endMs": 7069
+   "startMs": 6040,
+   "endMs": 6140
   },
   {
    "text": "קריאה",
-   "startMs": 7069,
-   "endMs": 7395
+   "startMs": 6140,
+   "endMs": 6500
   },
   {
-   "text": "לכלי",
-   "startMs": 7395,
-   "endMs": 8033
+   "text": "לכלי,",
+   "startMs": 6500,
+   "endMs": 6880
   },
   {
    "text": "ואפשר",
-   "startMs": 8306,
-   "endMs": 8775
+   "startMs": 7020,
+   "endMs": 7420
   },
   {
    "text": "לראות",
-   "startMs": 8775,
-   "endMs": 9140
+   "startMs": 7420,
+   "endMs": 7640
   },
   {
    "text": "אותם",
-   "startMs": 9140,
-   "endMs": 9478
+   "startMs": 7640,
+   "endMs": 7840
   },
   {
    "text": "קורים",
-   "startMs": 9478,
-   "endMs": 9908
+   "startMs": 7840,
+   "endMs": 8160
   },
   {
    "text": "בזמן",
-   "startMs": 9908,
-   "endMs": 10311
+   "startMs": 8160,
+   "endMs": 8520
   },
   {
-   "text": "אמת",
-   "startMs": 10311,
-   "endMs": 10871
+   "text": "אמת.",
+   "startMs": 8520,
+   "endMs": 8780
   }
  ],
- "endMs": 10871
+ "heard": "הסוכן מסמן את דנה כלא זמינה, מפעיל את הפוטר, ובודק את התוצאה. כל צעד הוא קריאה לכלי, ואפשר לראות אותם קורים בזמן אמת.",
+ "match": 0.957,
+ "endMs": 8780
 }

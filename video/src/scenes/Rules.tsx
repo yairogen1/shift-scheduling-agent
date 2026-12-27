@@ -184,8 +184,9 @@ export const Rules: React.FC = () => {
           <Slot label="בוקר" filled />
           <Slot label="ערב" />
           <Slot label="לילה" />
-          <div style={{ fontSize: 26, color: colors.paperDim, marginInlineStart: 10 }}>
-            + תקרה שבועית לכל עובד
+          <div style={{ fontSize: 28, fontWeight: 700, lineHeight: 1.25, color: colors.amber, marginInlineStart: 6 }}>
+            + מכסה שבועית לכל עובד
+            <div style={{ fontSize: 24, fontWeight: 400, color: colors.paper }}>4 עד 6 משמרות, לפי העובד</div>
           </div>
         </RuleCard>
         <RuleCard n={4} title="בלי בוקר אחרי לילה" at={c4} activeUntil={end}>

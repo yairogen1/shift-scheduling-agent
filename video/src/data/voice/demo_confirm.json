@@ -1,43 +1,45 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
  "text": "ורק כשהמנהל לוחץ על אישור, הסידור נשמר.",
+ "spoken": "ורק כשהמנהל לוחץ על אישור, הסידור נשמר.",
  "words": [
   {
    "text": "ורק",
-   "startMs": 101,
-   "endMs": 622
+   "startMs": 120,
+   "endMs": 620
   },
   {
    "text": "כשהמנהל",
-   "startMs": 622,
-   "endMs": 1234
+   "startMs": 620,
+   "endMs": 900
   },
   {
    "text": "לוחץ",
-   "startMs": 1234,
-   "endMs": 1598
+   "startMs": 900,
+   "endMs": 1200
   },
   {
    "text": "על",
-   "startMs": 1598,
-   "endMs": 1690
+   "startMs": 1200,
+   "endMs": 1320
   },
   {
-   "text": "אישור",
-   "startMs": 1690,
-   "endMs": 2302
+   "text": "אישור,",
+   "startMs": 1320,
+   "endMs": 1740
   },
   {
    "text": "הסידור",
-   "startMs": 2523,
-   "endMs": 3018
+   "startMs": 1860,
+   "endMs": 2260
   },
   {
-   "text": "נשמר",
-   "startMs": 3018,
-   "endMs": 3695
+   "text": "נשמר.",
+   "startMs": 2260,
+   "endMs": 2600
   }
  ],
- "endMs": 3695
+ "heard": "ורק כשהמנהל לוחץ על אישור, הסידור נשמר.",
+ "match": 1.0,
+ "endMs": 2600
 }

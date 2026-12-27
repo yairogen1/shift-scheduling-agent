@@ -15,6 +15,9 @@ import vEdgeAnswer from "./data/voice/edge_answer.json";
 import agentVoice from "./data/voice/agent.json";
 import archVoice from "./data/voice/arch.json";
 import evalVoice from "./data/voice/eval.json";
+import eventsVoice from "./data/voice/events.json";
+import vMid1 from "./data/voice/midweek_1.json";
+import vMid2 from "./data/voice/midweek_2.json";
 import insightsVoice from "./data/voice/insights.json";
 import introVoice from "./data/voice/intro.json";
 import outroVoice from "./data/voice/outro.json";
@@ -24,15 +27,18 @@ import { Architecture } from "./scenes/Architecture";
 import { Demo, demoShots } from "./scenes/Demo";
 import { EdgeCase, edgeShots } from "./scenes/EdgeCase";
 import { Evaluation } from "./scenes/Evaluation";
+import { Events } from "./scenes/Events";
+import { Midweek, midweekShots, midweekVoice2At } from "./scenes/Midweek";
 import { Insights } from "./scenes/Insights";
 import { Intro } from "./scenes/Intro";
 import { Outro } from "./scenes/Outro";
 import { Rules } from "./scenes/Rules";
+import { fonts } from "./theme";
 
 const FPS = 30;
 const T = 18; // transition length in frames
 // Narrated scenes last as long as their narration plus a short tail.
-const sceneFrames = (endMs: number, tailMs = 1400) =>
+const sceneFrames = (endMs: number, tailMs = 1000) =>
   Math.ceil(((endMs + tailMs) / 1000) * FPS);
 
 // Scene order and length. Every scene after the first gets T extra frames, eaten by the
@@ -41,6 +47,7 @@ const sceneFrames = (endMs: number, tailMs = 1400) =>
 type Clip = { at: number; words: Word[] };
 const demo = demoShots(FPS);
 const edge = edgeShots(FPS);
+const mid = midweekShots();
 const SCENES: {
   id: string;
   component: React.FC;
@@ -102,6 +109,21 @@ const SCENES: {
     slide: true,
   },
   {
+    id: "Midweek",
+    component: Midweek,
+    frames: mid.total,
+    voice: [
+      { at: 0, words: vMid1.words },
+      { at: mid.a + midweekVoice2At, words: vMid2.words },
+    ],
+  },
+  {
+    id: "Events",
+    component: Events,
+    frames: sceneFrames(eventsVoice.endMs, 1300),
+    voice: [{ at: 0, words: eventsVoice.words }],
+  },
+  {
     id: "Insights",
     component: Insights,
     frames: sceneFrames(insightsVoice.endMs),
@@ -140,6 +162,32 @@ const SPEECH: Interval[] = SCENES.flatMap((s, i) =>
 }, []);
 const MUSIC_RESTART = START[SCENES.findIndex((s) => s.id === "Architecture")];
 
+// The app takes and the CSP comparison predate the frozen version; say so on screen.
+const EARLIER: Record<string, string> = {
+  Demo: "צולם בדצמבר 2026, גרסה מוקדמת, עם Nemotron 3.5 Super",
+  EdgeCase: "צולם בדצמבר 2026, גרסה מוקדמת, עם Nemotron 3.5 Super",
+  Midweek: "צולם בדצמבר 2026, גרסה מוקדמת, עם Nemotron 3.5 Super",
+  Events: "ניסוי משלים מדצמבר 2026, גרסה מוקדמת, עם Nemotron 3.5 Super",
+};
+const EarlierVersion: React.FC<{ text: string }> = ({ text }) => (
+  <div
+    dir="rtl"
+    style={{
+      position: "absolute",
+      bottom: 4,
+      left: 24,
+      padding: "2px 16px",
+      borderRadius: 10,
+      background: "rgba(22,24,27,0.88)",
+      color: "#F2B544",
+      fontFamily: fonts.body,
+      fontSize: 22,
+    }}
+  >
+    {text}
+  </div>
+);
+
 export const Main: React.FC = () => (
   <AbsoluteFill>
     <TransitionSeries>
@@ -158,6 +206,7 @@ export const Main: React.FC = () => (
             durationInFrames={s.frames + (i > 0 ? T : 0)}
           >
             <s.component />
+            {EARLIER[s.id] && <EarlierVersion text={EARLIER[s.id]} />}
           </TransitionSeries.Sequence>
         </React.Fragment>
       ))}

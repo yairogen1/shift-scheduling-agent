@@ -1,29 +1,35 @@
 {
- "n_questions": 53,
+ "n_questions": 63,
  "runs_per_question": 3,
+ "holdout": {
+  "n": 20
+ },
  "models": [
   {
-   "label": "Nemotron 3 Ultra (OpenRouter free)",
-   "short": "Nemotron 3 Ultra",
-   "spoken": "נמוטרון אולטרה",
-   "c": 151,
-   "n": 159,
-   "lo": 0.9039,
-   "hi": 0.9743,
-   "median_s": 12.7,
-   "S": 4.52,
+   "label": "Gemini 3.5 Flash-Lite (Google)",
+   "short": "Gemini 3.5 Flash-Lite",
+   "spoken": "[גֶ'מִינַי|Gemini] [פְלֶאשׁ|Flash] [לַייט|Lite]",
+   "spoken_short": "[גֶ'מִינַי|Gemini]",
+   "c": 59,
+   "n": 63,
+   "lo": 0.847806,
+   "hi": 0.975035,
+   "median_s": 3.9,
+   "S": 4.86,
+   "holdout": 17,
+   "holdout_review": 16,
    "types": {
     "regular": {
-     "c": 75,
-     "R": 78
+     "c": 26,
+     "R": 26
     },
     "edge": {
-     "c": 52,
-     "R": 54
+     "c": 24,
+     "R": 28
     },
     "no_answer": {
-     "c": 24,
-     "R": 27
+     "c": 9,
+     "R": 9
     }
    }
   },
@@ -31,31 +37,85 @@
    "label": "Nemotron 3.5 Super (OpenRouter free)",
    "short": "Nemotron 3.5 Super",
    "spoken": "נמוטרון [סוּפֶּר|סופר]",
-   "c": 154,
-   "n": 159,
-   "lo": 0.9285,
-   "hi": 0.9865,
-   "median_s": 6.5,
-   "S": 4.76,
+   "spoken_short": "[סוּפֶּר|סופר]",
+   "c": 55,
+   "n": 63,
+   "lo": 0.768927,
+   "hi": 0.934228,
+   "median_s": 12.5,
+   "S": 4.4,
+   "holdout": 17,
+   "holdout_review": 18,
    "types": {
     "regular": {
-     "c": 78,
-     "R": 78
+     "c": 24,
+     "R": 26
     },
     "edge": {
-     "c": 52,
-     "R": 54
+     "c": 22,
+     "R": 28
     },
     "no_answer": {
-     "c": 24,
-     "R": 27
+     "c": 9,
+     "R": 9
     }
    }
   }
  ],
  "chosen": "Nemotron 3.5 Super",
+ "leader": "Gemini 3.5 Flash-Lite",
+ "faster": "Gemini 3.5 Flash-Lite",
  "overlap": true,
- "speedup": 2.0,
+ "speedup": 3.2,
+ "events": {
+  "methods": {
+   "csp": {
+    "c": 6,
+    "n": 6,
+    "median_s": 0.007,
+    "explains": "0/1"
+   },
+   "cpsat": {
+    "c": 6,
+    "n": 6,
+    "median_s": 0.0412,
+    "explains": "1/1"
+   },
+   "llm_only": {
+    "c": 1,
+    "n": 6,
+    "median_s": 598.0,
+    "explains": "0/1"
+   },
+   "agent": {
+    "c": 6,
+    "n": 6,
+    "median_s": 11.2,
+    "explains": "1/1"
+   }
+  },
+  "absent_changes": {
+   "csp": 40,
+   "cpsat": 2,
+   "llm_only": 3,
+   "agent": 2
+  },
+  "mc_agent": {
+   "handled": 22,
+   "events": 23,
+   "failed": 1,
+   "weeks": "9/10",
+   "wilson": "[0.60, 0.98]",
+   "failures": [
+    {
+     "type": "sick",
+     "message": "אלון רוזן חולה מיום שני, 2027-01-11, ועד סוף השבוע.",
+     "changes": 1,
+     "needed": 7
+    }
+   ]
+  }
+ },
  "links": {
   "repo": "https://github.com/yairogen1/shift-scheduling-agent",
   "demo": "https://shift-scheduling-agent.streamlit.app",

@@ -44,7 +44,7 @@ def main() -> None:
     # Config values the architecture scene shows (max_steps, the model entries it swaps).
     cfg = tomllib.loads((ROOT / "config.toml").read_text(encoding="utf-8"))
     by_label = {m["label"]: m for m in cfg["models"]}
-    compared = [cfg["models"][0], by_label["Nemotron 3 Ultra (OpenRouter free)"]]
+    compared = [by_label[label] for label in cfg["app"]["shown_models"]]  # default first
     config = {"max_steps": cfg["app"]["max_steps"], "today": cfg["app"]["today"],
               "models": [{k: m[k] for k in ("label", "provider", "model")} for m in compared]}
     (OUT.parent / "config.json").write_text(

@@ -45,6 +45,8 @@ Categories: **N** normal · **B** boundary · **E** empty or missing · **I** in
 | U7 | E | `employee=""` | `{"error": ...}` |
 | U8 | E | `date=None` | `{"error": ...}`, no exception. **Was a bug: TypeError** |
 | U9 | E | `available=None` | `{"error": ...}` and nothing changes. **Was a bug: silently marked unavailable** |
+| U10 | R | "דנה כהנ", "נטע קלין" (final letter, doubled yod) | the right employee, with `name_note` |
+| U11 | R | "דני כהן", "דינה כהן", "הילה וקנן" (only similar) | `unknown_name` with `did_you_mean`, nothing changes; the same in a pin. **Was a bug: applied to the closest employee** |
 
 ## `get_week`
 
@@ -54,6 +56,8 @@ Categories: **N** normal · **B** boundary · **E** empty or missing · **I** in
 | G2 | I | shift "noon" | error "unknown shift" |
 | G3 | I | date outside the week | error "is not in the week" |
 | G4 | E | `week_start=None` | error "no data for week" |
+| G5 | R | the stored schedule breaks a rule (RT09, RT19), every filter | availability, nobody assigned, no totals, `no_legal_schedule`. **Was a bug: returned as the schedule** |
+| G6 | B | only past violations | the normal output |
 
 ## `solve_schedule`
 
@@ -87,7 +91,7 @@ Spec: README "Mid-week changes". Days before today already happened and are kept
 |---|---|---|---|
 | F1 | N | Wednesday's morning forklift driver sick on Wednesday, freeze from Wednesday | `ok`, `frozen_days` = Sun–Tue, Sun–Tue unchanged |
 | F2 | R | the same | no added or removed assignment is dated before Wednesday |
-| F3 | B | freeze on the first day of the week | `frozen_days` = [], same cost as no freeze (changes, night spread) |
+| F3 | B | freeze on the first day of the week | `frozen_days` = [], the same optimum as no freeze (same number of changes and night spread; CP-SAT may return either of two tied optima, so the assignments themselves are not compared) |
 | F4 | B | freeze on Saturday | only Saturday can change |
 | F5 | B | freeze after the last day of the week | error "nothing left to plan" |
 | F6 | I | freeze date "Wednesday" | error naming `freeze_before` |
@@ -96,6 +100,48 @@ Spec: README "Mid-week changes". Days before today already happened and are kept
 | F9 | R3 | E01 worked Tuesday night (frozen); pin E01 Wednesday morning | `infeasible`: the rest rule crosses the freeze line |
 | F10 | E | no `freeze_before`, `state.today` = Wednesday | same as freeze from Wednesday |
 | F11 | R | someone reported unavailable for Monday after working it, freeze from Wednesday | `ok`, Monday's assignment kept (history), no violation on open days |
+
+Freeze by shift (the lecturer's case: the schedule was approved, and moments before a shift a
+worker calls off). `state.now_shift` is the next shift to start today; shifts of today before it
+already started and are kept exactly like past days. Shift order: morning < evening < night.
+`now_shift` = morning (or none) is the day freeze above. Not exposed to the model.
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| F12 | N | today Wednesday, `now_shift` = evening; a worker of Wednesday evening calls off | `ok`; Sun–Tue and Wednesday morning unchanged; `frozen_shifts` = [Wednesday morning]; the worker is off Wednesday evening |
+| F13 | R | the same | no added or removed assignment is before the cut (a past day or Wednesday morning) |
+| F14 | R2 | E01 worked Wednesday morning (frozen); pin E01 Wednesday evening | `infeasible`: one shift per day holds across the cut |
+| F15 | R2 | E01 (max 5) worked Sun–Wed morning (4, frozen, `now_shift` = evening); pin E01 on Thursday and Friday | `infeasible` (4 + 2 > 5): today's frozen morning counts toward the maximum; the same pins with `now_shift` = morning are not blocked by the maximum (3 frozen + 2) |
+| F16 | R3 | `now_shift` = night; E01 pinned Wednesday night, Thursday morning (open) | `infeasible`: the rest rule still applies after the cut |
+| F17 | B | `now_shift` = morning | the same optimum as the day freeze from Wednesday (`frozen_shifts` = []) |
+| F18 | B | `now_shift` = night | Wednesday morning and evening unchanged; only night onward may change |
+| F19 | I | `now_shift` = "noon" | error naming `now_shift` |
+| F20 | I | pin on Wednesday morning when `now_shift` = evening | error "frozen" |
+| F21 | R | the worker of Wednesday morning reports after the fact that they could not come, `now_shift` = evening | `ok`, the morning assignment kept (history), no violation from the cut on |
+| F22 | E | `now_shift` set, `today` not set | no freeze at all (a shift without a day means nothing) |
+| F23 | R | `is_past` (shared by the solver, `sim/run_week.py` and the grader) | a violation before the cut is past; Wednesday morning is past only when `now_shift` is evening or night; a rest violation dated Wednesday is a morning; a violation without a date is never past |
+| F24 | R | Wednesday night's forklift operator (E03) calls off before the night (`now_shift` = night) | `infeasible`: forklift missing Wednesday night, Dana (E01) "already works another shift that day". With the day freeze (`now_shift` = morning) the same call-off returned `ok` only by moving a shift that had already happened |
+| F25 | N | `build_system_prompt` with `now_shift` = evening; with none or morning | evening: says it is just before the evening shift and this morning is kept (`frozen_shifts`); none or morning: the same text as before (prompt unchanged for every existing question) |
+| F26 | N/E | `config.toml` `[app] now_shift`; a config without it | read into `AppConfig.now_shift`; missing → None |
+| F27 | R | `sim/run_week.py` `past_changed` / `changed_count` and the grader's `past_unchanged` with `now_shift` = evening | a change on Wednesday morning is past (counted in `past_changed`, fails `past_unchanged`); a change on Wednesday evening is not |
+
+## An approved schedule is the starting point: `SchedulingState.resume(runtime_dir)`
+
+Spec: "אשר סידור" saves `schedule_<week>_<stamp>.json` under `data/runtime/`; a new session must
+start from the latest approved schedule of each week, with the availability it was approved
+with. `fresh()` stays the published baseline (eval and simulation are reproducible). Tests use a
+temp dir, never the real `data/runtime/`.
+
+| # | Cat | Input | Expected |
+|---|---|---|---|
+| A1 | E | no runtime dir; an empty one | the same schedules and overrides as `fresh()`; nothing loaded |
+| A2 | N | a week re-solved after a call-off, approved, then `resume` | that week's schedule and its overrides as approved; `loaded` names the file |
+| A3 | R | two approvals of the same week | the latest wins |
+| A4 | R | an approval of week 1 only | week 2 is as published (no schedule yet); only week 1 is loaded |
+| A5 | R | the week-1 file also holds an override dated in week 2 | only overrides inside the approved week are restored |
+| A6 | I | a file that is not JSON; a file of an unknown week | skipped and listed in `skipped`, never raises; the other files still load |
+| A7 | N | resume, change, approve again, resume | the second approval keeps the first one's overrides (the chain holds) |
+| A8 | B | two approvals in the same second | two files, not one overwritten |
 
 ## Classic CSP baseline: `baselines.csp_backtracking.solve_csp`
 
@@ -190,22 +236,25 @@ Spec: module docstring (the model gets the data as text and returns the week as 
 | L11 | N | records: valid, no JSON, 429 | one table row, R = 2 (429 left out), valid 1/2 |
 | L12 | N/B | the valid schedule streamed in pieces; the same with a time cap already passed | `ok` (request sent with `stream`); `timeout`, nothing judged |
 
-## Disruption questions in the eval set: `eval/questions.jsonl` (D01-D08), `eval/grading.py`
+## Disruption questions in the eval set: `eval/questions.jsonl` (D01-D10), `eval/grading.py`
 
 Spec: a question may set `today`; the conversation happens that day. `past_unchanged`: days
 before today equal the published schedule. `valid_from_today`: no violation from today on.
 The expected outcome of each question was checked against CP-SAT (D02 and D06 have no valid
-schedule: a forklift operator is missing on Friday).
+schedule: a forklift operator is missing on Friday; D10 has none either: the night forklift
+operator calls off and every other one is unavailable or already worked that day).
 
 | # | Cat | Input | Expected |
 |---|---|---|---|
-| DQ1 | N | the question set | 6-8 `disruption` questions, all after Sunday, at least one with no valid schedule; every oracle passes (`test_oracle_passes`) |
+| DQ1 | N | the question set | 6-10 `disruption` questions, all after Sunday, at least one with no valid schedule; every oracle passes (`test_oracle_passes`) |
 | DQ2 | R | D02 (sick Wednesday to Saturday) with only Wednesday marked | wrong: `override:E03/2027-01-07/...` fails (the seed-9 failure of the Monte Carlo) |
 | DQ3 | R | D01 with the availability update but no re-solve | wrong: `called:solve_schedule` and `valid_from_today` fail |
 | DQ4 | R | D01 after a Monday assignment was changed | wrong: `past_unchanged` fails |
 | DQ5 | B | someone reported sick for Monday after the fact | `valid_from_today` passes, `valid_week` does not |
 | DQ6 | N | the runner on D01 with a fake model | the system prompt says "Today is 2027-01-06"; graded correct |
 | DQ7 | N | the report | `disruption` is in the edge-case group; `past_unchanged` is a wrong-state failure |
+| DQ8 | R | D09 (forklift operator calls off just before Wednesday evening, `now_shift` = evening) replayed without the shift cut | wrong: only `past_unchanged` fails (the day freeze moves Dana from this morning to the evening); with the cut the oracle passes |
+| DQ9 | N | the runner on D10 (`now_shift` = night) | the system prompt says "just before the night shift"; the state has today and now_shift |
 
 ## The comparison: `eval/csp_comparison.py` (task B4)
 

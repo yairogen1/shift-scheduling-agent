@@ -3,6 +3,7 @@ they are unit-tested)."""
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import date
 from html import escape
 
@@ -61,6 +62,13 @@ def schedule_grid(state: SchedulingState, week_start: str) -> tuple[pd.DataFrame
             pd.DataFrame(changed, index=index, columns=columns))
 
 
+def without_schedule(state: SchedulingState, week_start: str) -> SchedulingState:
+    """The same session with an empty board for this week, so only availability is drawn.
+    `state` itself keeps its schedule, for the next build and for undo."""
+    return replace(state, current={**state.current, week_start: []},
+                   previous={**state.previous, week_start: []})
+
+
 def schedule_html(state: SchedulingState, week_start: str) -> tuple[str, int]:
     """The weekly board as an HTML table with CSS classes (styled and animated in app.py).
 
@@ -95,6 +103,7 @@ def schedule_html(state: SchedulingState, week_start: str) -> tuple[str, int]:
     return table, int(changed.to_numpy().sum())
 
 
+DAY_LETTERS_HE = ["א׳", "ב׳", "ג׳", "ד׳", "ה׳", "ו׳", "ש׳"]  # how Israelis abbreviate days
 SHIFT_LETTERS_HE = {"morning": "ב", "evening": "ע", "night": "ל"}
 
 
@@ -109,8 +118,8 @@ def roster_html(state: SchedulingState, week_start: str) -> str:
     by_emp: dict[str, dict[str, dict]] = {}
     for a in state.current.get(week_start, []):
         by_emp.setdefault(a["employee_id"], {})[a["date"]] = a
-    head = "".join(f"<span>{escape(DAY_NAMES_HE[(date.fromisoformat(d).weekday() + 1) % 7][0])}"
-                   "</span>" for d in days)
+    head = "".join(f"<span>{DAY_LETTERS_HE[(date.fromisoformat(d).weekday() + 1) % 7]}</span>"
+                   for d in days)
     rows = []
     for emp in state.dataset.employees.to_dict("records"):
         eid, cap = emp["employee_id"], int(emp["max_shifts_per_week"])
@@ -144,6 +153,72 @@ def roster_html(state: SchedulingState, week_start: str) -> str:
             f'</div><ul>{"".join(rows)}</ul></div>')
 
 
+SKILL_SHORT_HE = {"forklift": "מלגזן", "picker": "מלקט", "supervisor": "אחראי"}
+
+
+def employee_html(state: SchedulingState, week_start: str) -> str:
+    """The weekly schedule as the course spec describes it: a row per employee, columns by day
+    and shift, cells coloured by skill.
+
+    Slot classes: `on skill-<id>` (assigned), `off` (unavailable), `changed` (assigned here,
+    but not in the version before the latest solve) and `removed` (the opposite).
+    """
+    days = week_dates(week_start)
+    slot = lambda a: (a["employee_id"], a["date"], a["shift"])  # noqa: E731
+    now = {slot(a): a["skill"] for a in state.current.get(week_start, [])}
+    # A first build (empty previous version) is not a "change": mark nothing.
+    previous = state.previous.get(week_start) or None
+    before = {slot(a): a["skill"] for a in previous} if previous else None
+
+    day_head = "".join(f'<th class="day" scope="colgroup" colspan="{len(SHIFTS)}">'
+                       f"{escape(day_label(d))}</th>" for d in days)
+    shift_head = "".join(
+        f'<th class="sh{" day-start" if s == SHIFTS[0] else ""}" scope="col">'
+        f"{escape(SHIFT_NAMES_HE[s])}</th>" for _ in days for s in SHIFTS)
+    rows = []
+    for emp in state.dataset.employees.to_dict("records"):
+        eid, cap = emp["employee_id"], int(emp["max_shifts_per_week"])
+        dots = "".join(f'<i class="dot skill-{k}" title="{escape(SKILL_NAMES_HE[k])}"></i>'
+                       for k in emp["skills"].split(";"))
+        cells, n = [], 0
+        for di, d in enumerate(days):
+            for s in SHIFTS:
+                key = (eid, d, s)
+                skill, old = now.get(key), before.get(key) if before else None
+                cls, text = "slot", ""
+                tip = [f'{emp["name"]} ({eid})', day_label(d), SHIFT_NAMES_HE[s]]
+                if s == SHIFTS[0]:
+                    cls += " day-start"
+                if skill:
+                    n += 1
+                    cls += f" on skill-{skill}"
+                    text = SKILL_SHORT_HE[skill]
+                    tip.append(SKILL_NAMES_HE[skill])
+                    if before is not None and old != skill:
+                        cls += " changed"
+                        tip.append("חדש בבנייה האחרונה")
+                else:
+                    if not state.is_available(eid, d, s):
+                        cls += " off"
+                        tip.append("לא זמין")
+                    if old:
+                        cls += " removed"
+                        text = f"<s>{SKILL_SHORT_HE[old]}</s>"
+                        tip.append("הוסר בבנייה האחרונה")
+                cells.append(f'<td class="{cls}" data-day="{d}" data-shift="{s}" '
+                             f'style="--i:{di}" title="{escape(" · ".join(tip))}">{text}</td>')
+        load = " full" if n >= cap else " idle" if n == 0 else ""
+        rows.append(f'<tr class="emp e-{escape(eid)}{load}"><th class="who" scope="row" '
+                    f'title="{escape(eid)}">{dots}<span class="nm">{escape(emp["name"])}</span>'
+                    f'</th>{"".join(cells)}<td class="load">{n}/{cap}</td></tr>')
+    return ('<table class="emp-board" aria-label="סידור שבועי לפי עובד"><colgroup>'
+            f'<col class="c-who">{"<col>" * (len(days) * len(SHIFTS))}<col class="c-load">'
+            f'</colgroup><thead><tr><th class="corner" rowspan="2" scope="col">עובד</th>'
+            f'{day_head}<th class="corner" rowspan="2" scope="col" '
+            f'title="משמרות השבוע מתוך המקסימום">סה״כ</th></tr><tr>{shift_head}</tr></thead>'
+            f'<tbody>{"".join(rows)}</tbody></table>')
+
+
 def hover_css(state: SchedulingState) -> str:
     """CSS that links a roster row and the same person on the board (no JavaScript)."""
     rules = []
@@ -166,6 +241,12 @@ def step_summary(name: str, arguments: dict | str, result: dict) -> tuple[str, b
         return f"{base}: שגיאה", True
     if name == "solve_schedule":
         if result.get("status") == "infeasible":
+            short = result.get("day_shortages") or []
+            if short:
+                x = short[0]
+                return (f"{base}: אין פתרון חוקי ({day_label(x['date'])}: "
+                        f"{x['slots']} משמרות {SKILL_NAMES_HE[x['skill']]}, "
+                        f"{x['people_available']} זמינים)"), True
             return f"{base}: אין פתרון חוקי", True
         ch = result.get("changes_vs_previous", {})
         n = len(ch.get("added", [])) if isinstance(ch, dict) else 0

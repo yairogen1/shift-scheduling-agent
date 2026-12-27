@@ -32,7 +32,8 @@ class AgentResult:
     answer: str | None
     steps: list[ToolStep] = field(default_factory=list)
     requests: int = 0  # M: model calls made for this user message
-    error_kind: str | None = None  # rate_limit | auth | connection | model_error | max_steps
+    # rate_limit | auth | connection | provider | model_error | max_steps
+    error_kind: str | None = None
     error_message: str | None = None  # safe to show to the user (Hebrew)
 
     @property
@@ -45,6 +46,7 @@ ERROR_TEXT = {
                   "או בחרו מודל אחר בסרגל הצד.",
     "auth": "מפתח ה-API של הספק חסר או לא תקין. בדקו את ההגדרות (Secrets).",
     "connection": "אין חיבור לספק המודל כרגע. נסו שוב בעוד רגע.",
+    "provider": "השירות שמריץ את המודל לא זמין כרגע. נסו שוב בעוד כמה דקות או בחרו מודל אחר.",
     "model_error": "המודל החזיר שגיאה ולא הצליח להשלים את הבקשה. נסו לנסח מחדש או לבחור מודל אחר.",
     "max_steps": "הסוכן לא הגיע לתשובה בתוך מספר הצעדים המותר. נסו לפצל את הבקשה.",
 }
@@ -55,6 +57,18 @@ def _parse_args(raw: str | None) -> dict | str:
         return json.loads(raw or "{}")
     except json.JSONDecodeError:
         return raw or ""
+
+
+def _echo_call(call: Any) -> dict:
+    """The model's tool call, as it goes back to the model with the next request."""
+    echo = {"id": call.id, "type": "function",
+            "function": {"name": call.function.name,
+                         "arguments": call.function.arguments or "{}"}}
+    # Gemini signs its calls here and answers 400 when the signature does not come back.
+    extra = (call.model_extra or {}).get("extra_content")
+    if extra:
+        echo["extra_content"] = extra
+    return echo
 
 
 def run_agent(client: Any, model: str, state: SchedulingState, system_prompt: str,
@@ -85,6 +99,11 @@ def run_agent(client: Any, model: str, state: SchedulingState, system_prompt: st
         except openai.APIConnectionError:
             return _fail(result, "connection"), history
         except openai.APIError as exc:
+            # A 5xx, or OpenRouter's wording when the company behind the model failed: an
+            # outage, not the model's answer.
+            status = getattr(exc, "status_code", None) or 0
+            if status >= 500 or "Provider returned error" in str(exc):
+                return _fail(result, "provider", detail=str(exc)), history
             return _fail(result, "model_error", detail=str(exc)), history
 
         msg = resp.choices[0].message
@@ -97,10 +116,7 @@ def run_agent(client: Any, model: str, state: SchedulingState, system_prompt: st
 
         messages.append({
             "role": "assistant", "content": msg.content or "",
-            "tool_calls": [{"id": c.id, "type": "function",
-                            "function": {"name": c.function.name,
-                                         "arguments": c.function.arguments or "{}"}}
-                           for c in calls],
+            "tool_calls": [_echo_call(c) for c in calls],
         })
         for c in calls:
             out = call_tool(state, c.function.name, c.function.arguments or "{}")

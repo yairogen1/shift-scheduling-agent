@@ -249,7 +249,9 @@ def test_s4_pins_that_break_the_rest_rule(state):
     pins = [{k: p[k] for k in ("employee_id", "date", "shift")} for p in pins]
     result = solve_schedule(state, WEEK, pins=pins)
     assert result["status"] == "infeasible"
-    assert result["pin_conflicts"] == pins
+    conflict, = result["pin_conflicts"]
+    assert conflict["rule"] == "rest_after_night"
+    assert [{k: p[k] for k in pins[0]} for p in conflict["pins"]] == pins
 
 
 def test_s8_solver_respects_a_night_in_the_previous_week(state):

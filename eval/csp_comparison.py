@@ -245,7 +245,8 @@ def load_runs(runs_dir: Path = RUNS_DIR) -> dict[str, dict[str, dict]]:
     return out
 
 
-PROVIDER_ERRORS = ("rate_limit", "auth", "connection", "RateLimitError", "APIConnectionError")
+PROVIDER_ERRORS = ("rate_limit", "auth", "connection", "provider", "RateLimitError",
+                   "APIConnectionError")
 
 
 def run(method: str, scenarios: list[dict], runs_dir: Path = RUNS_DIR, **kwargs) -> None:

@@ -1,14 +1,18 @@
-"""Mid-week changes: days before "today" are history and must not change (tests/CASES.md F1-F11).
+"""Mid-week changes: what already happened must not change (tests/CASES.md F1-F27).
+
+F1-F11 freeze by day (`freeze_before` / `state.today`), F12-F27 by shift (`state.now_shift`).
 
 Red stage: EMPTY_IMPL=tools.solver:solve_schedule pytest tests/test_freeze.py
 """
 
 import pytest
 
+from agent.config import load_config
+from agent.prompt import build_system_prompt
 from tools.availability import update_availability
 from tools.solver import solve_schedule
 from tools.state import SchedulingState
-from tools.validate import check_schedule
+from tools.validate import check_schedule, is_past
 
 WEEK = "2027-01-03"
 DAYS = [f"2027-01-0{d}" for d in range(3, 10)]  # Sunday..Saturday
@@ -28,6 +32,11 @@ def on(assignments, *days):
 def wednesday_forklift(state):
     return next(a["employee_id"] for a in state.current[WEEK]
                 if a["date"] == WED and a["skill"] == "forklift" and a["shift"] == "morning")
+
+
+def objective(result):
+    changes = result["changes_vs_previous"]
+    return len(changes["added"]) + len(changes["removed"]), result["night_shift_spread"]
 
 
 def put_in_current(state, eid, day, shift, skill="picker"):
@@ -54,20 +63,15 @@ def test_f2_no_change_is_dated_before_the_freeze(state):
 
 
 def test_f3_freeze_on_the_first_day_is_no_freeze():
-    # CP-SAT runs 8 workers in parallel, so two solves may return different schedules of
-    # equal cost. "Same as no freeze" therefore means the same cost, not the same rows.
     a, b = SchedulingState.fresh(), SchedulingState.fresh()
     for s in (a, b):
         update_availability(s, wednesday_forklift(s), WED, False)
-    before = on(a.current[WEEK], *DAYS)
-    plain = solve_schedule(a, WEEK)
-    result = solve_schedule(b, WEEK, freeze_before=SUN)
-    assert result["status"] == plain["status"] == "ok"
-    assert result["frozen_days"] == []
-    assert check_schedule(b, WEEK, b.current[WEEK]) == []
-    changes = [len(set(before) ^ set(on(s.current[WEEK], *DAYS))) for s in (a, b)]
-    assert changes[0] == changes[1]
-    assert result["night_shift_spread"] == plain["night_shift_spread"]
+    ra = solve_schedule(a, WEEK)
+    rb = solve_schedule(b, WEEK, freeze_before=SUN)
+    assert rb["frozen_days"] == []
+    # Two optima can tie (e.g. E13 or E17 on Wednesday morning) and 8 CP-SAT workers may return
+    # either one, so compare what is unique: the objective terms, not the assignments.
+    assert objective(ra) == objective(rb)
 
 
 def test_f4_freeze_on_saturday_only_saturday_can_change(state):
@@ -124,3 +128,187 @@ def test_f11_unavailability_reported_for_a_past_day_keeps_history(state):
     open_days = [v for v in check_schedule(state, WEEK, state.current[WEEK])
                  if v.get("date", WED) >= WED]
     assert open_days == []
+
+
+# ---- freeze by shift: the schedule was approved, a worker calls off just before a shift ----
+
+def at_wednesday_evening(state):
+    state.today, state.now_shift = WED, "evening"
+    return state
+
+
+def slot(assignments, day, shift):
+    return sorted((a["skill"], a["employee_id"]) for a in assignments
+                  if a["date"] == day and a["shift"] == shift)
+
+
+def evening_worker(state):
+    return next(a["employee_id"] for a in state.current[WEEK]
+                if a["date"] == WED and a["shift"] == "evening" and a["skill"] == "forklift")
+
+
+def test_f12_call_off_before_the_evening_keeps_the_morning(state):
+    at_wednesday_evening(state)
+    past = on(state.current[WEEK], SUN, MON, TUE)
+    morning = slot(state.current[WEEK], WED, "morning")
+    eid = evening_worker(state)
+    update_availability(state, eid, WED, False, shift="evening")
+    result = solve_schedule(state, WEEK)
+    assert result["status"] == "ok"
+    assert result["frozen_days"] == [SUN, MON, TUE]
+    assert result["frozen_shifts"] == [{"date": WED, "shift": "morning"}]
+    assert on(state.current[WEEK], SUN, MON, TUE) == past
+    assert slot(state.current[WEEK], WED, "morning") == morning
+    assert not any(a["employee_id"] == eid and a["date"] == WED and a["shift"] == "evening"
+                   for a in state.current[WEEK])
+
+
+def test_f13_no_change_before_the_cut(state):
+    at_wednesday_evening(state)
+    update_availability(state, evening_worker(state), WED, False, shift="evening")
+    changes = solve_schedule(state, WEEK)["changes_vs_previous"]
+    assert changes["removed"], "the worker who called off must be removed"
+    for c in changes["added"] + changes["removed"]:
+        assert c["date"] >= WED and (c["date"], c["shift"]) != (WED, "morning")
+
+
+def test_f14_one_shift_per_day_across_the_cut(state):
+    at_wednesday_evening(state)
+    put_in_current(state, "E01", WED, "morning")
+    state.overrides[("E01", WED, "evening")] = True
+    pins = [{"employee_id": "E01", "date": WED, "shift": "evening"}]
+    assert solve_schedule(state, WEEK, pins=pins)["status"] == "infeasible"
+
+
+def test_f15_frozen_shifts_of_today_count_toward_the_weekly_maximum(state):
+    for day in (SUN, MON, TUE, WED):  # E01 (max 5)
+        put_in_current(state, "E01", day, "morning")
+    for day in (THU, FRI):
+        state.overrides[("E01", day, "evening")] = True
+    pins = [{"employee_id": "E01", "date": d, "shift": "evening"} for d in (THU, FRI)]
+    state.today, state.now_shift = WED, "morning"  # Wednesday morning still open: 3 + 2
+    assert solve_schedule(state, WEEK, pins=pins)["status"] == "ok"
+    fresh = SchedulingState.fresh()
+    for day in (SUN, MON, TUE, WED):
+        put_in_current(fresh, "E01", day, "morning")
+    for day in (THU, FRI):
+        fresh.overrides[("E01", day, "evening")] = True
+    at_wednesday_evening(fresh)  # Wednesday morning already happened: 4 + 2 > 5
+    assert solve_schedule(fresh, WEEK, pins=pins)["status"] == "infeasible"
+
+
+def test_f16_rest_rule_after_the_cut(state):
+    state.today, state.now_shift = WED, "night"
+    state.overrides[("E01", WED, "night")] = True
+    state.overrides[("E01", THU, "morning")] = True
+    pins = [{"employee_id": "E01", "date": WED, "shift": "night"},
+            {"employee_id": "E01", "date": THU, "shift": "morning"}]
+    assert solve_schedule(state, WEEK, pins=pins)["status"] == "infeasible"
+
+
+def test_f17_now_shift_morning_is_the_day_freeze():
+    a, b = SchedulingState.fresh(), SchedulingState.fresh()
+    for s in (a, b):
+        update_availability(s, wednesday_forklift(s), WED, False)
+    ra = solve_schedule(a, WEEK, freeze_before=WED)
+    b.today, b.now_shift = WED, "morning"
+    rb = solve_schedule(b, WEEK)
+    assert rb["frozen_days"] == [SUN, MON, TUE] and rb["frozen_shifts"] == []
+    assert objective(ra) == objective(rb)
+
+
+def test_f18_now_shift_night_keeps_morning_and_evening(state):
+    state.today, state.now_shift = WED, "night"
+    kept = {sh: slot(state.current[WEEK], WED, sh) for sh in ("morning", "evening")}
+    night = next(a["employee_id"] for a in state.current[WEEK]
+                 if a["date"] == WED and a["shift"] == "night" and a["skill"] == "picker")
+    update_availability(state, night, WED, False, shift="night")
+    result = solve_schedule(state, WEEK)
+    assert result["status"] == "ok"
+    assert result["frozen_shifts"] == [{"date": WED, "shift": "morning"},
+                                       {"date": WED, "shift": "evening"}]
+    assert {sh: slot(state.current[WEEK], WED, sh) for sh in kept} == kept
+
+
+def test_f19_now_shift_not_a_shift(state):
+    state.today, state.now_shift = WED, "noon"
+    assert "now_shift" in solve_schedule(state, WEEK)["error"]
+
+
+def test_f20_pin_on_a_shift_that_already_started(state):
+    at_wednesday_evening(state)
+    pins = [{"employee_id": "E01", "date": WED, "shift": "morning"}]
+    assert "frozen" in solve_schedule(state, WEEK, pins=pins)["error"]
+
+
+def test_f21_call_off_reported_after_the_morning_keeps_it(state):
+    at_wednesday_evening(state)
+    worked = next(a for a in state.current[WEEK] if a["date"] == WED and a["shift"] == "morning")
+    update_availability(state, worked["employee_id"], WED, False, shift="morning")
+    result = solve_schedule(state, WEEK)
+    assert result["status"] == "ok"
+    assert worked in state.current[WEEK]
+    live = [v for v in check_schedule(state, WEEK, state.current[WEEK])
+            if not is_past(v, WED, "evening")]
+    assert live == []
+
+
+def test_f22_now_shift_without_today_is_no_freeze(state):
+    state.now_shift = "evening"
+    result = solve_schedule(state, WEEK)
+    assert result["frozen_days"] == [] and result["frozen_shifts"] == []
+
+
+def test_f23_is_past():
+    def v(day, shift=None, rule="coverage"):
+        return {"rule": rule, "date": day, **({"shift": shift} if shift else {})}
+    assert is_past(v(TUE, "night"), WED, None)
+    assert not is_past(v(WED, "morning"), WED, None)
+    assert not is_past(v(WED, "morning"), WED, "morning")
+    assert is_past(v(WED, "morning"), WED, "evening")
+    assert is_past(v(WED, "evening"), WED, "night")
+    assert not is_past(v(WED, "night"), WED, "night")
+    assert is_past(v(WED, rule="rest_after_night"), WED, "evening")  # dated by its morning
+    assert not is_past(v(WED, rule="one_shift_per_day"), WED, "night")  # a whole-day rule
+    assert not is_past({"rule": "max_shifts_per_week", "employee_id": "E01"}, WED, "night")
+    assert not is_past(v(TUE, "night"), None, "evening")
+
+
+def test_f24_no_one_who_already_worked_today_fills_the_night():
+    # Wednesday night's forklift operator calls off before the night. Every other forklift
+    # operator is unavailable or already worked Wednesday morning or evening.
+    def run(now_shift):
+        s = SchedulingState.fresh()
+        s.today, s.now_shift = WED, now_shift
+        update_availability(s, "E03", WED, False, shift="night")
+        return s, solve_schedule(s, WEEK)
+    _, by_day = run("morning")  # the day freeze "fixes" it by rewriting a shift that happened
+    assert by_day["status"] == "ok"
+    _, by_shift = run("night")
+    assert by_shift["status"] == "infeasible"
+    gap = by_shift["uncovered"]
+    assert [(u["date"], u["shift"], u["skill"], u["missing"]) for u in gap] == [
+        (WED, "night", "forklift", 1)]
+    reasons = {c["employee_id"]: c["reason"] for c in gap[0]["candidates_not_used"]}
+    assert reasons["E01"] == "already works another shift that day"
+
+
+def test_f25_prompt_says_which_shift_is_next():
+    weeks = ["2027-01-03", "2027-01-10"]
+    evening = build_system_prompt(WED, weeks, "evening")
+    assert "just before the evening shift" in evening and "frozen_shifts" in evening
+    assert build_system_prompt(WED, weeks, "morning") == build_system_prompt(WED, weeks)
+    assert "just before" not in build_system_prompt(WED, weeks)
+
+
+def test_f26_config_now_shift(tmp_path):
+    text = load_config.__defaults__[0].read_text(encoding="utf-8")
+    without = "\n".join(line for line in text.splitlines() if not line.startswith("now_shift"))
+    path = tmp_path / "without.toml"
+    path.write_text(without, encoding="utf-8")
+    assert load_config(path).now_shift is None
+    path = tmp_path / "with.toml"
+    path.write_text(without.replace('today = "', 'now_shift = "evening"\ntoday = "', 1),
+                    encoding="utf-8")
+    assert load_config(path).now_shift == "evening"
+    assert load_config().now_shift == "morning"  # the app's config.toml

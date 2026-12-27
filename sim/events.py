@@ -109,7 +109,10 @@ def apply_event(state: SchedulingState, event: dict) -> dict:
     if kind == "absence":
         return update_availability(state, eid, day, False, event["shift"])
     if kind == "return":
-        return update_availability(state, eid, day, True, event["shift"])
+        result = update_availability(state, eid, day, True, event["shift"])
+        if result.get("still_unavailable"):  # the event says the employee CAN work this shift
+            result = update_availability(state, eid, day, True, event["shift"])
+        return result
     days = [d for d in week_dates(week_start_of(day)) if d >= day]
     results = [update_availability(state, eid, d, False) for d in days]
     return {"updated": all(r.get("updated") for r in results), "employee_id": eid,

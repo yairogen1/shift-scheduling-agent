@@ -9,7 +9,7 @@ interval on the weeks where every event was handled.
 
 | method | weeks R | all events handled c/R | Wilson 95% | events | events handled | no valid schedule (reported) | failed | mean changes per repair (CP-SAT minimum) | median s per event | requests per event |
 |---|---|---|---|---|---|---|---|---|---|---|
-| cpsat | 30 | 30/30 | [0.89, 1.00] | 73 | 73/73 | 1 (1) | 0 | 1.46 (1.46) | 0.035 | 0 |
+| cpsat | 30 | 30/30 | [0.89, 1.00] | 73 | 73/73 | 1 (1) | 0 | 1.47 (1.47) | 0.038 | 0 |
 | backtracking | 30 | 30/30 | [0.89, 1.00] | 73 | 73/73 | 1 (1) | 0 | 24.82 (1.38) | 0.005 | 0 |
 | agent | 10 | 9/10 | [0.60, 0.98] | 23 | 22/23 | 0 (0) | 1 | 1.14 (1.14) | 12.786 | 4.09 |
 

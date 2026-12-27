@@ -41,7 +41,7 @@ from sim.events import apply_event, sample_day_events
 from tools.data import Dataset, load_dataset, week_dates
 from tools.solver import solve_schedule
 from tools.state import SchedulingState
-from tools.validate import check_schedule
+from tools.validate import before_cut, check_schedule, is_past
 
 METHODS = ("cpsat", "backtracking", "agent")
 OUTCOMES = ("repaired", "reported_infeasible", "failed", "provider_error")
@@ -60,24 +60,28 @@ def _key(a: dict) -> tuple:
     return a["date"], a["shift"], a["skill"], a["employee_id"]
 
 
-def changed_count(before: list[dict], after: list[dict], today: str) -> int:
-    """Assignments from `today` on that were in `before` and are gone in `after`."""
+def changed_count(before: list[dict], after: list[dict], today: str,
+                  now_shift: str | None = None) -> int:
+    """Assignments from the cut on (`today`, `now_shift`) that were in `before` and are gone
+    in `after`."""
     new = {_key(a) for a in after}
-    return sum(1 for a in before if a["date"] >= today and _key(a) not in new)
+    return sum(1 for a in before
+               if not before_cut(a["date"], a["shift"], today, now_shift) and _key(a) not in new)
 
 
-def past_changed(before: list[dict], after: list[dict], today: str) -> int:
-    """Assignments before `today` that differ between the two schedules (must stay 0)."""
-    old = {_key(a) for a in before if a["date"] < today}
-    new = {_key(a) for a in after if a["date"] < today}
-    return len(old ^ new)
+def past_changed(before: list[dict], after: list[dict], today: str,
+                 now_shift: str | None = None) -> int:
+    """Assignments before the cut that differ between the two schedules (must stay 0)."""
+    def past(s):
+        return {_key(a) for a in s if before_cut(a["date"], a["shift"], today, now_shift)}
+    return len(past(before) ^ past(after))
 
 
 def live_violations(state: SchedulingState, week_start: str) -> list[dict]:
-    """Rule violations of the current schedule, without the days that already happened."""
+    """Rule violations of the current schedule, without what already happened."""
     today = state.today or week_dates(week_start)[0]
     return [v for v in check_schedule(state, week_start, state.current.get(week_start, []))
-            if v.get("date") is None or v["date"] >= today]
+            if not is_past(v, today, state.now_shift)]
 
 
 def _accept_shortage(state: SchedulingState, uncovered: list[dict]) -> None:
@@ -114,14 +118,14 @@ def handle_event(state: SchedulingState, week_start: str, event: dict, method: s
         raise ValueError(f"unknown method {method!r}; expected one of {METHODS}")
     if method == "agent" and agent is None:
         raise ValueError("method 'agent' needs an AgentSetup")
-    today = state.today
+    today, now_shift = state.today, state.now_shift
     before = list(state.current.get(week_start, []))
     truth, info = _ground_truth(state, week_start, event)
 
     work = copy.deepcopy(state)
     rec = {k: event[k] for k in ("type", "employee_id", "date", "message_he")}
     rec.update(method=method, feasible=info["feasible"], uncovered=info["uncovered"],
-               truth_changes=changed_count(before, truth.current[week_start], today),
+               truth_changes=changed_count(before, truth.current[week_start], today, now_shift),
                requests=0, status=None, error_kind=None)
     t0 = time.perf_counter()
     if method == "cpsat":
@@ -139,7 +143,7 @@ def handle_event(state: SchedulingState, week_start: str, event: dict, method: s
             work.current[week_start] = res["assignments"]
         reported_infeasible = rec["status"] == "infeasible"
     else:
-        prompt = build_system_prompt(today, work.dataset.weeks)
+        prompt = build_system_prompt(today, work.dataset.weeks, now_shift)
         result, _ = run_agent(agent.client, agent.model, work, prompt, [],
                               event["message_he"] + AGENT_INSTRUCTION, max_steps=agent.max_steps)
         rec["requests"] = result.requests
@@ -156,10 +160,10 @@ def handle_event(state: SchedulingState, week_start: str, event: dict, method: s
     rec["seconds"] = round(time.perf_counter() - t0, 4)
 
     after = work.current.get(week_start, [])
-    rec["changes"] = changed_count(before, after, today)
-    rec["past_changed"] = past_changed(before, after, today)
+    rec["changes"] = changed_count(before, after, today, now_shift)
+    rec["past_changed"] = past_changed(before, after, today, now_shift)
     rec["valid"] = not live_violations(work, week_start)
-    if rec["error_kind"] in ("rate_limit", "auth", "connection"):
+    if rec["error_kind"] in ("rate_limit", "auth", "connection", "provider"):
         rec["outcome"] = "provider_error"
     elif info["feasible"]:
         rec["outcome"] = "repaired" if rec["valid"] and not rec["past_changed"] else "failed"

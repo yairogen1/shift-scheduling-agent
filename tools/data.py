@@ -36,6 +36,11 @@ def week_start_of(day: str) -> str:
     return (d - timedelta(days=(d.weekday() + 1) % 7)).isoformat()
 
 
+def day_name(day: str) -> str:
+    """Hebrew day name of an ISO date (tools return it so the model never computes it)."""
+    return DAY_NAMES_HE[(date.fromisoformat(day).weekday() + 1) % 7]
+
+
 def week_dates(week_start: str) -> list[str]:
     start = date.fromisoformat(week_start)
     return [(start + timedelta(days=i)).isoformat() for i in range(7)]

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 
-from tools.data import SHIFTS, week_dates
+from tools.data import SHIFTS, day_name, week_dates
 from tools.state import SchedulingState
 
 
@@ -111,5 +111,42 @@ def validate_schedule(state: SchedulingState, week_start: str,
         violations = check_schedule(state, week_start, assignments)
     except (KeyError, TypeError) as exc:
         return {"error": f"schedule has a malformed assignment: {exc}"}
-    return {"week_start": week_start, "valid": not violations,
-            "violation_count": len(violations), "violations": violations}
+    for v in violations:
+        if emp := state.employee(v.get("employee_id", "")):
+            v["name"] = emp["name"]
+        if v.get("date"):
+            v["day"] = day_name(v["date"])
+    # What already happened cannot be repaired, so it does not decide whether the plan is valid
+    # (same rule as the solver, the simulation and the grader).
+    past = [v for v in violations if is_past(v, state.today, state.now_shift)]
+    live = [v for v in violations if v not in past]
+    return {"week_start": week_start, "valid": not live,
+            "violation_count": len(live), "violations": live,
+            **({"past_violations": past, "past_note": "already happened, kept as it was; the "
+                "schedule from now on is judged without them"} if past else {})}
+
+
+def before_cut(day: str, shift: str | None, today: str | None, now_shift: str | None) -> bool:
+    """True when the slot (day, shift) already started: a day before `today`, or a shift of
+    `today` before `now_shift` (the next shift to start). Order: morning < evening < night.
+    `shift` None means the whole day, which is past only when the day is before today."""
+    if today is None:
+        return False
+    if day < today:
+        return True
+    if day > today or shift is None or now_shift not in SHIFTS or shift not in SHIFTS:
+        return False
+    return SHIFTS.index(shift) < SHIFTS.index(now_shift)
+
+
+def is_past(violation: dict, today: str | None, now_shift: str | None) -> bool:
+    """A violation that lies in what already happened (history is not re-judged).
+
+    Shared by the solver, sim/run_week.py and the eval grader so all three agree. A rest
+    violation is dated by its morning; one without a date (weekly maximum) is never past."""
+    day = violation.get("date")
+    if day is None:
+        return False
+    shift = violation.get("shift") or (
+        "morning" if violation.get("rule") == "rest_after_night" else None)
+    return before_cut(day, shift, today, now_shift)

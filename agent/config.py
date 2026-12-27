@@ -29,6 +29,9 @@ class AppConfig:
     max_steps: int
     temperature: float
     models: list[ModelChoice]
+    # The next shift to start today (morning/evening/night); shifts of today before it
+    # already started. None: nothing of today has started yet.
+    now_shift: str | None = None
 
     def model(self, label_or_id: str | None = None) -> ModelChoice:
         if label_or_id is None:
@@ -48,7 +51,8 @@ def load_config(path: Path = CONFIG_PATH) -> AppConfig:
         for m in raw["models"]
     ]
     app = raw["app"]
-    return AppConfig(app["today"], int(app["max_steps"]), float(app["temperature"]), models)
+    return AppConfig(app["today"], int(app["max_steps"]), float(app["temperature"]), models,
+                     app.get("now_shift"))
 
 
 def get_api_key(choice: ModelChoice) -> str | None:

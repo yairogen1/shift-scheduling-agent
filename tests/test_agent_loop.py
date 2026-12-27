@@ -118,3 +118,36 @@ def test_on_step_reports_each_tool_call_as_it_runs(state):
     result, _ = run_agent(client, "fake", state, prompt, [], "שאלה", max_steps=4,
                           on_step=seen.append)
     assert result.ok and [s.name for s in seen] == ["get_week"]
+
+
+@pytest.mark.parametrize("body, kind", [
+    ("Provider returned error", "provider"),  # seen 2026-12-20 (400) and 2026-12-24 (404)
+    ("tool call validation failed", "model_error"),  # the model's own fault stays graded
+])
+def test_provider_outage_is_not_the_models_fault(state, body, kind):
+    response = httpx.Response(404, request=httpx.Request("POST", "http://x"))
+    error = openai.NotFoundError(f"Error code: 404 - {body}", response=response, body=None)
+    result, _ = _run(FakeClient([error]), state)
+    assert result.answer is None and result.error_kind == kind
+
+
+def test_overloaded_server_is_not_the_models_fault(state):
+    response = httpx.Response(503, request=httpx.Request("POST", "http://x"))
+    error = openai.InternalServerError("Error code: 503", response=response, body=None)
+    result, _ = _run(FakeClient([error]), state)
+    assert result.answer is None and result.error_kind == "provider"
+
+
+def test_gemini_signature_goes_back_with_the_tool_call(state):
+    signed = _completion(tool_calls=[("get_week", {"week_start": "2027-01-03"})])
+    extra = {"google": {"thought_signature": "abc"}}
+    data = signed.model_dump()
+    data["choices"][0]["message"]["tool_calls"][0]["extra_content"] = extra
+    plain = _completion(tool_calls=[("get_week", {"week_start": "2027-01-03"})])
+    client = FakeClient([ChatCompletion.model_validate(data), plain, _completion("תשובה")])
+    result, _ = _run(client, state)
+    assert result.ok
+    first, second = [m["tool_calls"][0] for m in client.requests[-1]["messages"]
+                     if m.get("tool_calls")]
+    assert first["extra_content"] == extra
+    assert "extra_content" not in second  # other providers get exactly what they got before

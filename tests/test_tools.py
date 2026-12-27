@@ -1,3 +1,5 @@
+import copy
+
 import pytest
 
 from tools.availability import get_week, update_availability
@@ -62,9 +64,13 @@ def test_unknown_name_without_close_match_is_an_error(state):
     assert state.overrides == {}
 
 
-@pytest.mark.parametrize("typo, eid", [("דנה כהנ", "E01"), ("איתי דאהן", "E10"),
-                                       ("נטע קלין", "E19"), ("יוסי לווי", "E03")])
-def test_clear_typo_is_resolved_and_flagged(state, typo, eid):
+# Until 8fa9db0 a write also accepted any clearly closest name (0.8 on difflib). That applied
+# "דני כהן" and "דינה כהן", whom nobody knows, to דנה כהן. Now a write corrects only another
+# spelling of the same name; "איתי דאהן" and "נעה" moved from "resolved" to "asks".
+@pytest.mark.parametrize("typo, eid", [
+    ("דנה כהנ", "E01"), ("נטע קלין", "E19"), ("יוסי לווי", "E03"), ("דנה  כהן", "E01"),
+    ("אלונ רוזנ", "E12"), ("רועי בנ דוד", "E16"), ("איתיי", "E10")])
+def test_a_spelling_variant_is_resolved_and_flagged(state, typo, eid):
     result = update_availability(state, typo, "2027-01-06", False, "morning")
     assert result["employee_id"] == eid and typo in result["name_note"]
     assert state.overrides[(eid, "2027-01-06", "morning")] is False
@@ -85,8 +91,51 @@ def test_unclear_typo_asks_instead_of_guessing(state):
     assert not state.overrides
 
 
-def test_first_name_typo_is_resolved(state):
-    assert update_availability(state, "נעה", "2027-01-06", False)["employee_id"] == "E05"
+@pytest.mark.parametrize("name, meant", [
+    ("דני כהן", "E01"), ("דינה כהן", "E01"), ("הילה וקנן", "E17"), ("איתי דאהן", "E10"),
+    ("נעה", "E05"), ("רונית אזולי", "E07")])
+def test_a_similar_name_asks_and_writes_nothing_until_confirmed(state, name, meant):
+    before = copy.deepcopy((state.current, state.pins))
+    result = update_availability(state, name, "2027-01-05", False)
+    assert result["error"] == "unknown_name"
+    assert meant in {c["employee_id"] for c in result["did_you_mean"]}
+    pins = [{"employee_id": "E17", "date": "2027-01-07", "shift": "evening"},  # a good one first
+            {"employee_id": name, "date": "2027-01-06", "shift": "morning"}]
+    assert solve_schedule(state, WEEK, pins=pins)["error"] == "unknown_name"
+    assert state.overrides == {} and (state.current, state.pins) == before
+    # The user confirms: the full name works.
+    full = state.employee(meant)["name"]
+    assert update_availability(state, full, "2027-01-05", False)["employee_id"] == meant
+    assert solve_schedule(state, WEEK)["status"] == "ok"
+
+
+def test_a_bad_pin_keeps_earlier_pins_and_changes(state):
+    good = {"employee_id": "הילה וקנין", "date": "2027-01-07", "shift": "evening"}
+    update_availability(state, "E19", "2027-01-06", False)
+    assert solve_schedule(state, WEEK, pins=[good])["status"] == "ok"
+    before = copy.deepcopy((state.current, state.pins, state.overrides, state.previous))
+    for bad in ("דני כהן", "יוסי", "", None, "E99", "ברצלונה"):
+        pins = [{**good, "date": "2027-01-05"}, {**good, "employee_id": bad}]
+        assert "error" in solve_schedule(state, WEEK, pins=pins)
+        assert (state.current, state.pins, state.overrides, state.previous) == before
+
+
+@pytest.mark.parametrize("who", ["", "  ", None, "E99", "ברצלונה"])
+def test_a_missing_or_unknown_name_writes_nothing(state, who):
+    result = update_availability(state, who, "2027-01-05", False)
+    assert "error" in result and "did_you_mean" not in result and state.overrides == {}
+
+
+def test_a_spelling_that_fits_two_people_is_ambiguous(state):
+    result = update_availability(state, "יוסיי", "2027-01-06", False)
+    assert result["error"] == "ambiguous_name" and state.overrides == {}
+    assert {c["employee_id"] for c in result["candidates"]} == {"E02", "E03"}
+
+
+def test_reading_may_guess_the_closest_name_and_says_so(state):
+    week = get_week(state, WEEK, employee="איתי דאהן")
+    assert week["employee"]["employee_id"] == "E10" and "ask the user" in week["name_note"]
+    assert "ask the user" not in get_week(state, WEEK, employee="דנה כהנ")["name_note"]
 
 
 def test_no_suggestion_for_unrelated_text(state):

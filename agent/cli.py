@@ -26,9 +26,10 @@ def main() -> None:
         client = make_client(choice)
     except MissingKeyError as exc:
         raise SystemExit(str(exc)) from None
-    state = SchedulingState.fresh()
-    state.today = cfg.today  # days before today are kept as they are
-    prompt = build_system_prompt(cfg.today, state.dataset.weeks)
+    state = SchedulingState.resume()  # from the latest approved schedule, if any
+    state.today = cfg.today  # what already happened is kept as it is
+    state.now_shift = cfg.now_shift
+    prompt = build_system_prompt(cfg.today, state.dataset.weeks, cfg.now_shift)
     history: list[dict] = []
     print(f"model: {choice.label}. Empty line to quit.")
     while (text := input("\n> ").strip()):

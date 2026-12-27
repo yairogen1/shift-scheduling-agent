@@ -1,6 +1,7 @@
 """First tool-calling check for every model in config.toml (the c/R for the registration form).
 
-    python scripts/smoke_tool_calling.py
+    python scripts/smoke_tool_calling.py                  # every model
+    python scripts/smoke_tool_calling.py "GLM 5.3 (OpenRouter free)"
 
 For each probe, a run counts as correct when the model's FIRST action is the expected tool
 with the expected key argument. Models whose API key is missing are skipped.
@@ -58,7 +59,8 @@ def main() -> None:
     state = SchedulingState.fresh()
     prompt = build_system_prompt(cfg.today, state.dataset.weeks)
     print(f"tool-calling smoke test, {date.today().isoformat()}, {len(PROBES)} probes per model\n")
-    for choice in cfg.models:
+    wanted = sys.argv[1:]
+    for choice in [cfg.model(w) for w in wanted] if wanted else cfg.models:
         if not get_api_key(choice):
             print(f"- {choice.label}: skipped ({choice.api_key_env} not set)")
             continue

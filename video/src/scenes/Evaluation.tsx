@@ -14,8 +14,12 @@ const mono = loadMono("normal", { weights: ["400", "600"], subsets: ["latin"] })
 // Everything on this slide comes from src/data/eval.json (tools/export_eval.py).
 const TYPE_NAMES: Record<string, string> = { regular: "רגילות", edge: "מקרי קצה", no_answer: "בלי תשובה" };
 const chosen = ev.models.find((m) => m.short === ev.chosen)!;
+const leader = ev.models.find((m) => m.short === ev.leader)!; // highest weighted score
 const others = ev.models.filter((m) => m.short !== ev.chosen);
 const rows = [chosen, ...others];
+
+// Short name for the small cards: "Flash-Lite", "Super".
+const brief = (short: string) => short.split(" ").slice(-1)[0];
 
 const AX = { x0: 330, x1: 1430, y: 820 };
 const lo = Math.floor(Math.min(...ev.models.map((m) => m.lo)) * 20) / 20; // round down to 0.05
@@ -26,21 +30,19 @@ export const Evaluation: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const cue = makeCue(voice.words, fps);
-  const cueOr = (needle: string, nth: number, fallback: number) => {
-    try {
-      return cue(needle, nth);
-    } catch {
-      return fallback;
-    }
-  };
   const atQuestions = cue("שאלות");
   const atTypes = cue("רגילות");
   const atCode = cue("בקוד");
   const atFirst = cue("הצליח", 0, -10);
   const atSecond = cue("מתוך", 1, -24);
-  const atBand = cueOr("חופפים", 0, cue("רווחי"));
+  const atBand = cue("חופפים");
+  const atHoldout = cue("סמויות");
+  const atScore = cue("מוביל");
+  const atSpeed = cue("מהיר");
   const atChoose = cue("בחרנו");
-  const atSpeed = cueOr("מהיר", 0, atChoose + 30);
+  const atFault = cue("מוקדם");
+  const atLong = cue("ארוכה");
+  const atDecision = cue("תפעולית");
 
   const appear = (at: number) => spring({ frame: frame - at, fps, config: { damping: 15 } });
   const bandLo = Math.max(...ev.models.map((m) => m.lo));
@@ -51,7 +53,7 @@ export const Evaluation: React.FC = () => {
       <Background />
       <div dir="rtl" style={{ position: "absolute", top: 60, right: 110 }}>
         <div style={{ fontSize: 30, color: colors.amber, fontWeight: 500 }}>
-          {ev.n_questions} שאלות · כל שאלה {ev.runs_per_question === 1 ? "פעם אחת" : `${ev.runs_per_question} פעמים`}
+          {ev.n_questions} שאלות פיתוח · כל שאלה {ev.runs_per_question === 1 ? "פעם אחת" : `${ev.runs_per_question} פעמים`}
         </div>
         <div style={{ fontFamily: fonts.heading, fontSize: 72, lineHeight: 1.1 }}>השוואה בין מודלים</div>
       </div>
@@ -89,7 +91,7 @@ export const Evaluation: React.FC = () => {
                   <span style={{ fontFamily: mono, direction: "ltr" }}>
                     {m.types[t as keyof typeof m.types].c}/{m.types[t as keyof typeof m.types].R}
                   </span>
-                  <span style={{ direction: "ltr" }}>{m.short.replace("Nemotron ", "")}</span>
+                  <span style={{ direction: "ltr" }}>{brief(m.short)}</span>
                 </div>
               ))}
             </div>
@@ -147,7 +149,7 @@ export const Evaluation: React.FC = () => {
           opacity: appear(atQuestions),
         }}
       >
-        p̂ = c / R · Wilson 95%
+        p̂ = c / R · run 1 · Wilson 95%
       </div>
       {ev.overlap && (
         <div
@@ -266,9 +268,115 @@ export const Evaluation: React.FC = () => {
             key={m.short}
             style={{ display: "inline-block", direction: "ltr", fontFamily: mono, color: m === chosen ? colors.amber : colors.paperDim }}
           >
-            {m.short.replace("Nemotron ", "")}: {m.median_s.toFixed(1)}s
+            {brief(m.short)}: {m.median_s.toFixed(1)}s
           </span>
         ))}
+      </div>
+
+      <div
+        dir="rtl"
+        style={{
+          position: "absolute",
+          right: 110,
+          top: 430,
+          padding: "14px 22px",
+          borderRadius: 16,
+          background: "#202327",
+          border: `1px solid ${colors.panelEdge}`,
+          fontSize: 26,
+          display: "flex",
+          gap: 24,
+          opacity: appear(atHoldout),
+        }}
+      >
+        <span>{ev.holdout.n} שאלות סמויות</span>
+        {rows.map((m) => (
+          <span
+            key={m.short}
+            style={{ display: "inline-block", direction: "ltr", fontFamily: mono, color: m === chosen ? colors.amber : colors.paperDim }}
+          >
+            {brief(m.short)}: {m.holdout}/{ev.holdout.n}
+          </span>
+        ))}
+      </div>
+      <div
+        dir="rtl"
+        style={{
+          position: "absolute",
+          right: 110,
+          top: 510,
+          padding: "10px 22px",
+          borderRadius: 16,
+          background: "#3a2020",
+          border: "1px solid #ff8a80",
+          fontSize: 26,
+          opacity: appear(atFault),
+        }}
+      >
+        <span style={{ display: "inline-block", direction: "ltr" }}>{brief(leader.short)}</span>: "לא יגיע היום" נרשם יום מוקדם מדי
+      </div>
+      <div
+        dir="rtl"
+        style={{
+          position: "absolute",
+          right: 110,
+          top: 772,
+          padding: "8px 20px",
+          borderRadius: 16,
+          background: "#202327",
+          border: `1px solid ${colors.amber}`,
+          fontSize: 24,
+          lineHeight: 1.3,
+          opacity: appear(atLong),
+        }}
+      >
+        <span style={{ display: "inline-block", direction: "ltr", color: colors.amber }}>{brief(chosen.short)}</span>: שיחה ארוכה ומורכבת
+        <br />
+        <span style={{ color: colors.paperDim }}>תצפית מהתנסות, לא מדידה</span>
+      </div>
+      {/* the ranking and the choice are two different things, and they differ here */}
+      <div
+        dir="rtl"
+        style={{
+          position: "absolute",
+          left: 110,
+          top: 510,
+          padding: "10px 22px",
+          borderRadius: 16,
+          background: "#202327",
+          border: `1px solid ${colors.panelEdge}`,
+          fontSize: 26,
+          display: "flex",
+          gap: 24,
+          opacity: appear(atScore),
+        }}
+      >
+        <span>ציון משוקלל</span>
+        {[leader, ...ev.models.filter((m) => m !== leader)].map((m) => (
+          <span
+            key={m.short}
+            style={{ display: "inline-block", direction: "ltr", fontFamily: mono, color: m === chosen ? colors.amber : colors.paper, fontWeight: m === leader ? 600 : 400 }}
+          >
+            {brief(m.short)}: {m.S.toFixed(2)}
+          </span>
+        ))}
+      </div>
+      <div
+        dir="rtl"
+        style={{
+          position: "absolute",
+          left: 110,
+          top: 110,
+          padding: "12px 26px",
+          borderRadius: 999,
+          background: colors.amber,
+          color: colors.ink,
+          fontSize: 30,
+          fontWeight: 700,
+          opacity: appear(atDecision),
+        }}
+      >
+        החלטה תפעולית, לא הוכחה סטטיסטית
       </div>
 
       <Captions words={voice.words} />

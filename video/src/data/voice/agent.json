@@ -1,149 +1,150 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
  "text": "אז בנינו סוכן. המנהל כותב בשפה חופשית, והסוכן מפעיל ארבעה כלים: קורא את השבוע, מעדכן זמינות, בונה סידור, ובודק אותו. המודל מחליט מה לעשות. כל החישוב נעשה בכלים.",
  "spoken": "אז בנינו סוכן. המנהל כותב בשפה חופשית, והסוכן מפעיל ארבעה כלים: קורא את השבוע, מעדכן זמינות, בונה סידור, ובודק אותו. המודל מחליט מה לעשות. כל החישוב נעשה בַּכֵּלִים.",
  "words": [
   {
    "text": "אז",
-   "startMs": 100,
-   "endMs": 386
+   "startMs": 120,
+   "endMs": 620
   },
   {
    "text": "בנינו",
-   "startMs": 386,
-   "endMs": 751
+   "startMs": 620,
+   "endMs": 900
   },
   {
-   "text": "סוכן",
-   "startMs": 751,
-   "endMs": 1493
+   "text": "סוכן.",
+   "startMs": 900,
+   "endMs": 1240
   },
   {
    "text": "המנהל",
-   "startMs": 2370,
-   "endMs": 2839
+   "startMs": 1400,
+   "endMs": 1840
   },
   {
    "text": "כותב",
-   "startMs": 2839,
-   "endMs": 3216
+   "startMs": 1840,
+   "endMs": 2160
   },
   {
    "text": "בשפה",
-   "startMs": 3216,
-   "endMs": 3607
+   "startMs": 2160,
+   "endMs": 2500
   },
   {
-   "text": "חופשית",
-   "startMs": 3607,
-   "endMs": 4310
+   "text": "חופשית,",
+   "startMs": 2500,
+   "endMs": 2900
   },
   {
    "text": "והסוכן",
-   "startMs": 4518,
-   "endMs": 5091
+   "startMs": 2900,
+   "endMs": 3520
   },
   {
    "text": "מפעיל",
-   "startMs": 5091,
-   "endMs": 5417
+   "startMs": 3520,
+   "endMs": 3860
   },
   {
    "text": "ארבעה",
-   "startMs": 5417,
-   "endMs": 5755
+   "startMs": 3860,
+   "endMs": 4300
   },
   {
-   "text": "כלים",
-   "startMs": 5755,
-   "endMs": 6341
+   "text": "כלים:",
+   "startMs": 4300,
+   "endMs": 4540
   },
   {
    "text": "קורא",
-   "startMs": 6628,
-   "endMs": 6927
+   "startMs": 4640,
+   "endMs": 5100
   },
   {
    "text": "את",
-   "startMs": 6927,
-   "endMs": 6992
+   "startMs": 5100,
+   "endMs": 5220
   },
   {
-   "text": "השבוע",
-   "startMs": 6992,
-   "endMs": 7760
+   "text": "השבוע,",
+   "startMs": 5220,
+   "endMs": 5580
   },
   {
    "text": "מעדכן",
-   "startMs": 7969,
-   "endMs": 8451
+   "startMs": 5760,
+   "endMs": 6180
   },
   {
-   "text": "זמינות",
-   "startMs": 8451,
-   "endMs": 9206
+   "text": "זמינות,",
+   "startMs": 6180,
+   "endMs": 6560
   },
   {
    "text": "בונה",
-   "startMs": 9388,
-   "endMs": 9727
+   "startMs": 6800,
+   "endMs": 7160
   },
   {
-   "text": "סידור",
-   "startMs": 9727,
-   "endMs": 10404
+   "text": "סידור,",
+   "startMs": 7160,
+   "endMs": 7580
   },
   {
    "text": "ובודק",
-   "startMs": 10599,
-   "endMs": 11081
+   "startMs": 7660,
+   "endMs": 8220
   },
   {
-   "text": "אותו",
-   "startMs": 11081,
-   "endMs": 11497
+   "text": "אותו.",
+   "startMs": 8220,
+   "endMs": 8380
   },
   {
    "text": "המודל",
-   "startMs": 12370,
-   "endMs": 12878
+   "startMs": 9020,
+   "endMs": 9740
   },
   {
    "text": "מחליט",
-   "startMs": 12878,
-   "endMs": 13464
+   "startMs": 9740,
+   "endMs": 10080
   },
   {
    "text": "מה",
-   "startMs": 13464,
-   "endMs": 13633
+   "startMs": 10080,
+   "endMs": 10240
   },
   {
-   "text": "לעשות",
-   "startMs": 13633,
-   "endMs": 14388
+   "text": "לעשות.",
+   "startMs": 10240,
+   "endMs": 10580
   },
   {
    "text": "כל",
-   "startMs": 15259,
-   "endMs": 15481
+   "startMs": 10780,
+   "endMs": 11140
   },
   {
    "text": "החישוב",
-   "startMs": 15481,
-   "endMs": 16067
+   "startMs": 11140,
+   "endMs": 11520
   },
   {
    "text": "נעשה",
-   "startMs": 16067,
-   "endMs": 16457
+   "startMs": 11520,
+   "endMs": 11840
   },
   {
-   "text": "בכלים",
-   "startMs": 16457,
-   "endMs": 17134
+   "text": "בכלים.",
+   "startMs": 11840,
+   "endMs": 12180
   }
  ],
- "endMs": 17134
+ "heard": "אז בנינו סוכן. המנהל כותב בשפה חופשית, והסוכן מפעיל ארבעה כלים. קורא את השבוע, מעדכן זמינות, בונה סידור, ובודק אותו. המודל מחליט מה לעשות. כל החישוב נעשה בכלים.",
+ "match": 1.0,
+ "endMs": 12180
 }

@@ -11,6 +11,8 @@ import { colors, fonts } from "../theme";
 
 const mono = loadMono("normal", { weights: ["400", "600"], subsets: ["latin"] }).fontFamily;
 
+const PROVIDERS: Record<string, string> = { openrouter: "OpenRouter", google: "Google" };
+
 type P = { x: number; y: number };
 const N = {
   user: { x: 1700, y: 290 },
@@ -159,10 +161,12 @@ const ConfigCard: React.FC<{ at: number; swapAt: number }> = ({ at, swapAt }) =>
         boxShadow: "0 30px 70px rgba(0,0,0,0.5)",
       }}
     >
-      <div style={{ color: "#6b6f76", fontSize: 20, marginBottom: 8 }}>config.toml</div>
+      <div style={{ color: "#6b6f76", fontSize: 20, marginBottom: 8 }}>
+        config.toml · {frame >= swapAt + 12 ? "alternative" : "default"}
+      </div>
       <div style={{ color: "#c792ea" }}>[[models]]</div>
       {line("label", swapped ? retype(a.label, b.label, swapAt) : a.label)}
-      {line("provider", a.provider)}
+      {line("provider", swapped ? retype(a.provider, b.provider, swapAt) : a.provider)}
       {line("model", swapped ? retype(a.model, b.model, swapAt) : a.model, true)}
     </div>
   );
@@ -180,15 +184,16 @@ export const Architecture: React.FC = () => {
   const atRun = cue("מריצה");
   const atBack = cue("ומחזירה");
   const atStop = cue("נעצרת");
-  const atMax = cue("שמונה");
-  const atConfig = cue("שורה");
+  const atMax = cue("שנים");
+  const atConfig = cue("רשומה");
   const atSwap = cue("החלפת");
   const atNoCode = cue("בקוד", 0, 6);
   const noCode = spring({ frame: frame - atNoCode, fps, config: { damping: 12 } });
   const stop = spring({ frame: frame - atStop, fps, config: { damping: 14 } });
 
   const below = (p: P, dy: number) => ({ x: p.x, y: p.y + dy });
-  const shortModel = (id: string) => id.split("/")[1].replace(":free", "");
+  const shown = config.models[frame >= atSwap + 30 ? 1 : 0]; // the default first
+  const shortModel = (id: string) => id.split("/").slice(-1)[0].replace(":free", "");
 
   return (
     <AbsoluteFill style={{ fontFamily: fonts.body }}>
@@ -212,7 +217,7 @@ export const Architecture: React.FC = () => {
       <Node
         p={N.model}
         title="מודל שפה"
-        sub={`OpenRouter · ${shortModel(config.models[frame >= atSwap + 30 ? 1 : 0].model)}`}
+        sub={`${PROVIDERS[shown.provider]} · ${shortModel(shown.model)}`}
         at={atModel}
         w={540}
       />

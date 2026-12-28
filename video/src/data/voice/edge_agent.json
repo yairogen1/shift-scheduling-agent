@@ -1,53 +1,55 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
  "text": "הפותר לא מוצא סידור חוקי. והסוכן לא ממציא אחד.",
+ "spoken": "הפותר לא מוצא סידור חוקי. והסוכן לא ממציא אחד.",
  "words": [
   {
    "text": "הפותר",
-   "startMs": 101,
-   "endMs": 843
+   "startMs": 120,
+   "endMs": 780
   },
   {
    "text": "לא",
-   "startMs": 843,
-   "endMs": 1078
+   "startMs": 780,
+   "endMs": 920
   },
   {
    "text": "מוצא",
-   "startMs": 1078,
-   "endMs": 1390
+   "startMs": 920,
+   "endMs": 1120
   },
   {
    "text": "סידור",
-   "startMs": 1390,
-   "endMs": 1794
+   "startMs": 1120,
+   "endMs": 1420
   },
   {
-   "text": "חוקי",
-   "startMs": 1794,
-   "endMs": 2406
+   "text": "חוקי.",
+   "startMs": 1420,
+   "endMs": 1740
   },
   {
    "text": "והסוכן",
-   "startMs": 3280,
-   "endMs": 4153
+   "startMs": 1960,
+   "endMs": 2620
   },
   {
    "text": "לא",
-   "startMs": 4153,
-   "endMs": 4374
+   "startMs": 2620,
+   "endMs": 2760
   },
   {
    "text": "ממציא",
-   "startMs": 4374,
-   "endMs": 4778
+   "startMs": 2760,
+   "endMs": 3060
   },
   {
-   "text": "אחד",
-   "startMs": 4778,
-   "endMs": 5364
+   "text": "אחד.",
+   "startMs": 3060,
+   "endMs": 3280
   }
  ],
- "endMs": 5364
+ "heard": "הפוטר לא מוצא סידור חוקי, והסוכן לא ממציא אחד.",
+ "match": 0.889,
+ "endMs": 3280
 }

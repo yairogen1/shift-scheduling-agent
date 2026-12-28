@@ -1,83 +1,85 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
  "text": "עכשיו באפליקציה האמיתית, מול מודל אמיתי. המנהל כותב: דנה כהן לא יכולה לעבוד ביום חמישי.",
+ "spoken": "עכשיו באפליקציה האמיתית, מול מודל אמיתי. המנהל כותב: דנה כהן לא יכולה לעבוד ביום חמישי.",
  "words": [
   {
    "text": "עכשיו",
-   "startMs": 101,
-   "endMs": 557
+   "startMs": 120,
+   "endMs": 780
   },
   {
    "text": "באפליקציה",
-   "startMs": 557,
-   "endMs": 1234
+   "startMs": 780,
+   "endMs": 1340
   },
   {
-   "text": "האמיתית",
-   "startMs": 1234,
-   "endMs": 2041
+   "text": "האמיתית,",
+   "startMs": 1340,
+   "endMs": 1760
   },
   {
    "text": "מול",
-   "startMs": 2276,
-   "endMs": 2575
+   "startMs": 1760,
+   "endMs": 2120
   },
   {
    "text": "מודל",
-   "startMs": 2575,
-   "endMs": 2914
+   "startMs": 2120,
+   "endMs": 2520
   },
   {
-   "text": "אמיתי",
-   "startMs": 2914,
-   "endMs": 3473
+   "text": "אמיתי.",
+   "startMs": 2520,
+   "endMs": 2900
   },
   {
    "text": "המנהל",
-   "startMs": 4349,
-   "endMs": 4831
+   "startMs": 3160,
+   "endMs": 3660
   },
   {
-   "text": "כותב",
-   "startMs": 4831,
-   "endMs": 5534
+   "text": "כותב:",
+   "startMs": 3660,
+   "endMs": 4200
   },
   {
    "text": "דנה",
-   "startMs": 5781,
-   "endMs": 6159
+   "startMs": 4320,
+   "endMs": 4640
   },
   {
    "text": "כהן",
-   "startMs": 6159,
-   "endMs": 6602
+   "startMs": 4640,
+   "endMs": 4960
   },
   {
    "text": "לא",
-   "startMs": 6602,
-   "endMs": 6797
+   "startMs": 4960,
+   "endMs": 5120
   },
   {
    "text": "יכולה",
-   "startMs": 6797,
-   "endMs": 7266
+   "startMs": 5120,
+   "endMs": 5500
   },
   {
    "text": "לעבוד",
-   "startMs": 7266,
-   "endMs": 7708
+   "startMs": 5500,
+   "endMs": 5860
   },
   {
    "text": "ביום",
-   "startMs": 7708,
-   "endMs": 8008
+   "startMs": 5860,
+   "endMs": 6100
   },
   {
-   "text": "חמישי",
-   "startMs": 8008,
-   "endMs": 8672
+   "text": "חמישי.",
+   "startMs": 6100,
+   "endMs": 6500
   }
  ],
- "endMs": 8672
+ "heard": "עכשיו באפליקציה האמיתית מול מודל אמיתי. המנהל כותב, דנה כהן לא יכולה לעבוד ביום חמישי.",
+ "match": 1.0,
+ "endMs": 6500
 }

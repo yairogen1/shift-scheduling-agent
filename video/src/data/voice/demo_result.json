@@ -1,109 +1,110 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
- "text": "הפרות",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
+ "text": "והתוצאה: רק שני שינויים. דנה עבדה בערב על המלגזה, אז רועי עובר מהבוקר לערב, ושירה נכנסת במקומו לבוקר. אפס הפרות.",
  "spoken": "והתוצאה: רק שני שינויים. דנה עבדה בערב על הַמַּלְגֵּזָה, אז רועי עובר מהבוקר לערב, ושירה נכנסת במקומו לבוקר. אפס הפרות.",
  "words": [
   {
-   "text": "והתוצאה",
-   "startMs": 100,
-   "endMs": 1194
+   "text": "והתוצאה:",
+   "startMs": 120,
+   "endMs": 840
   },
   {
    "text": "רק",
-   "startMs": 1467,
-   "endMs": 1793
+   "startMs": 1160,
+   "endMs": 1560
   },
   {
    "text": "שני",
-   "startMs": 1793,
-   "endMs": 2066
+   "startMs": 1560,
+   "endMs": 1840
   },
   {
-   "text": "שינויים",
-   "startMs": 2066,
-   "endMs": 2808
+   "text": "שינויים.",
+   "startMs": 1840,
+   "endMs": 2240
   },
   {
    "text": "דנה",
-   "startMs": 3684,
-   "endMs": 4101
+   "startMs": 3220,
+   "endMs": 3320
   },
   {
    "text": "עבדה",
-   "startMs": 4101,
-   "endMs": 4452
+   "startMs": 3320,
+   "endMs": 3560
   },
   {
    "text": "בערב",
-   "startMs": 4452,
-   "endMs": 4817
+   "startMs": 3560,
+   "endMs": 3860
   },
   {
    "text": "על",
-   "startMs": 4817,
-   "endMs": 4882
+   "startMs": 3860,
+   "endMs": 4000
   },
   {
-   "text": "המלגזה",
-   "startMs": 4882,
-   "endMs": 5715
+   "text": "המלגזה,",
+   "startMs": 4000,
+   "endMs": 4380
   },
   {
    "text": "אז",
-   "startMs": 5976,
-   "endMs": 6197
+   "startMs": 4520,
+   "endMs": 5020
   },
   {
    "text": "רועי",
-   "startMs": 6197,
-   "endMs": 6470
+   "startMs": 5020,
+   "endMs": 5220
   },
   {
    "text": "עובר",
-   "startMs": 6470,
-   "endMs": 6744
+   "startMs": 5220,
+   "endMs": 5480
   },
   {
    "text": "מהבוקר",
-   "startMs": 6744,
-   "endMs": 7226
+   "startMs": 5480,
+   "endMs": 6060
   },
   {
-   "text": "לערב",
-   "startMs": 7226,
-   "endMs": 7877
+   "text": "לערב,",
+   "startMs": 6060,
+   "endMs": 6560
   },
   {
    "text": "ושירה",
-   "startMs": 8137,
-   "endMs": 8632
+   "startMs": 6700,
+   "endMs": 7280
   },
   {
    "text": "נכנסת",
-   "startMs": 8632,
-   "endMs": 9192
+   "startMs": 7280,
+   "endMs": 7640
   },
   {
    "text": "במקומו",
-   "startMs": 9192,
-   "endMs": 9660
+   "startMs": 7640,
+   "endMs": 8100
   },
   {
-   "text": "לבוקר",
-   "startMs": 9660,
-   "endMs": 10377
+   "text": "לבוקר.",
+   "startMs": 8100,
+   "endMs": 8680
   },
   {
    "text": "אפס",
-   "startMs": 11248,
-   "endMs": 11691
+   "startMs": 9000,
+   "endMs": 9520
   },
   {
-   "text": "הפרות",
-   "startMs": 11691,
-   "endMs": 12433
+   "text": "הפרות.",
+   "startMs": 9520,
+   "endMs": 10000
   }
  ],
- "endMs": 12433
+ "heard": "והתוצאה? רק שני שינויים. דנה עבדה בערב על המלגזה, אז רועי עובר מהבוקר לערב, ושירה נכנסת במקומו לבוקר. אפס הפרות.",
+ "match": 1.0,
+ "endMs": 10000
 }

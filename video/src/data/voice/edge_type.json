@@ -1,58 +1,60 @@
 {
- "voice": "he-IL-AvriNeural",
- "rate": "-4%",
+ "voice": "gemini-flash-tts Puck (AI Studio)",
  "text": "ומה קורה כשאין פתרון? נבקש לבטל את דנה ביום שישי.",
+ "spoken": "ומה קורה כשאין פתרון? נבקש לבטל את דנה ביום שישי.",
  "words": [
   {
    "text": "ומה",
-   "startMs": 101,
-   "endMs": 440
+   "startMs": 120,
+   "endMs": 460
   },
   {
    "text": "קורה",
-   "startMs": 440,
-   "endMs": 804
+   "startMs": 460,
+   "endMs": 660
   },
   {
    "text": "כשאין",
-   "startMs": 804,
-   "endMs": 1169
+   "startMs": 660,
+   "endMs": 1040
   },
   {
-   "text": "פתרון",
-   "startMs": 1169,
-   "endMs": 1989
+   "text": "פתרון?",
+   "startMs": 1040,
+   "endMs": 1480
   },
   {
    "text": "נבקש",
-   "startMs": 2864,
-   "endMs": 3436
+   "startMs": 1900,
+   "endMs": 2460
   },
   {
    "text": "לבטל",
-   "startMs": 3436,
-   "endMs": 3918
+   "startMs": 2460,
+   "endMs": 2860
   },
   {
    "text": "את",
-   "startMs": 3918,
-   "endMs": 4101
+   "startMs": 2860,
+   "endMs": 2940
   },
   {
    "text": "דנה",
-   "startMs": 4101,
-   "endMs": 4556
+   "startMs": 2940,
+   "endMs": 3180
   },
   {
    "text": "ביום",
-   "startMs": 4556,
-   "endMs": 4895
+   "startMs": 3180,
+   "endMs": 3420
   },
   {
-   "text": "שישי",
-   "startMs": 4895,
-   "endMs": 5494
+   "text": "שישי.",
+   "startMs": 3420,
+   "endMs": 3740
   }
  ],
- "endMs": 5494
+ "heard": "ומה קורה כשאין פתרון? מבקש לבטל את דנה ביום שישי.",
+ "match": 0.9,
+ "endMs": 3740
 }
